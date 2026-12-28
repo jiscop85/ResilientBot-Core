@@ -1,0 +1,68 @@
+{
+  "model": "cartpole",
+  "control_dt": 0.002,
+  "duration": 10.0,
+  "scenarios": [
+    {"name": "nominal", "faults": []},
+    {"name": "angle_bias", "faults": [
+      {"kind": "sensor_bias", "channel": "theta", "index": [0], "severity": [0.03, 0.1], "severity_test": [0.02, 0.14], "signed": true, "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "angle_noise", "faults": [
+      {"kind": "sensor_noise", "channel": "theta", "index": [0], "severity": [0.01, 0.04], "severity_test": [0.008, 0.06], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "angle_dropout", "faults": [
+      {"kind": "sensor_dropout", "channel": "theta", "index": [0], "severity": [0.5, 1.0], "severity_test": [0.4, 1.0], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "angle_freeze", "faults": [
+      {"kind": "sensor_freeze", "channel": "theta", "index": [0], "severity": 1.0, "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "gyro_bias", "faults": [
+      {"kind": "sensor_bias", "channel": "gyro", "index": [0], "severity": [0.2, 1.0], "severity_test": [0.15, 1.4], "signed": true, "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "position_bias", "faults": [
+      {"kind": "sensor_bias", "channel": "x", "index": [0], "severity": [0.05, 0.25], "severity_test": [0.04, 0.3], "signed": true, "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "message_delay", "faults": [
+      {"kind": "comm_delay", "index": [0], "severity": [0.01, 0.03], "severity_test": [0.008, 0.04], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "message_loss", "faults": [
+      {"kind": "comm_loss", "index": [0], "severity": [0.5, 0.9], "severity_test": [0.4, 0.95], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "weak_motor", "faults": [
+      {"kind": "effectiveness", "index": [0], "severity": [0.2, 0.6], "severity_test": [0.15, 0.7], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "friction", "faults": [
+      {"kind": "friction", "index": [0], "severity": [1.0, 3.0], "severity_test": [0.8, 4.0], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "force_limit", "faults": [
+      {"kind": "saturation", "index": [0], "severity": [0.05, 0.12], "severity_test": [0.04, 0.15], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "external_force", "faults": [
+      {"kind": "external_torque", "index": [0], "severity": [2.0, 5.0], "severity_test": [1.5, 6.0], "signed": true, "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "payload", "faults": [
+      {"kind": "payload", "index": [0], "severity": [0.1, 0.3], "severity_test": [0.08, 0.4], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "push", "faults": [
+      {"kind": "push", "index": [0], "severity": [1.0, 3.0], "severity_test": [0.8, 4.0], "signed": true, "start": {"at": [2.5, 3.5]}, "duration": [0.08, 0.15]}
+    ]},
+    {"name": "bias_and_weak_motor", "faults": [
+      {"kind": "sensor_bias", "channel": "theta", "index": [0], "severity": [0.03, 0.1], "severity_test": [0.02, 0.14], "signed": true, "start": {"at": [2.5, 3.5]}},
+      {"kind": "effectiveness", "index": [0], "severity": [0.2, 0.6], "severity_test": [0.15, 0.7], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "temporary_bias", "faults": [
+      {"kind": "sensor_bias", "channel": "theta", "index": [0], "severity": [0.03, 0.1], "severity_test": [0.02, 0.14], "signed": true, "start": {"at": [2.5, 3.5]}, "duration": [1.5, 2.5]}
+    ]},
+    {"name": "motor_nearly_dead", "faults": [
+      {"kind": "effectiveness", "index": [0], "severity": [0.05, 0.15], "severity_test": [0.04, 0.18], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "delay_and_push", "held_out": true, "faults": [
+      {"kind": "comm_delay", "index": [0], "severity": [0.01, 0.03], "start": {"at": [2.5, 3.5]}},
+      {"kind": "push", "index": [0], "severity": [1.0, 3.0], "signed": true, "start": {"at": [4.0, 5.0]}, "duration": [0.08, 0.15]}
+    ]},
+    {"name": "freeze_and_friction", "held_out": true, "faults": [
+      {"kind": "sensor_freeze", "channel": "theta", "index": [0], "severity": 1.0, "start": {"at": [2.5, 3.5]}},
+      {"kind": "friction", "index": [0], "severity": [1.0, 3.0], "start": {"at": [2.5, 3.5]}}
+    ]}
+  ]
+}

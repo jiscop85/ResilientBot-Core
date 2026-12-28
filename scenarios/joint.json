@@ -1,0 +1,62 @@
+{
+  "model": "joint",
+  "control_dt": 0.002,
+  "duration": 8.0,
+  "scenarios": [
+    {"name": "nominal", "faults": []},
+    {"name": "encoder_bias", "faults": [
+      {"kind": "sensor_bias", "channel": "q_link", "index": [0], "severity": [0.05, 0.25], "severity_test": [0.04, 0.35], "signed": true, "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "encoder_noise", "faults": [
+      {"kind": "sensor_noise", "channel": "q_link", "index": [0], "severity": [0.01, 0.05], "severity_test": [0.008, 0.08], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "encoder_dropout", "faults": [
+      {"kind": "sensor_dropout", "channel": "q_link", "index": [0], "severity": [0.5, 1.0], "severity_test": [0.4, 1.0], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "encoder_freeze", "faults": [
+      {"kind": "sensor_freeze", "channel": "q_link", "index": [0], "severity": 1.0, "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "message_delay", "faults": [
+      {"kind": "comm_delay", "index": [0], "severity": [0.01, 0.03], "severity_test": [0.008, 0.04], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "message_loss", "faults": [
+      {"kind": "comm_loss", "index": [0], "severity": [0.5, 0.9], "severity_test": [0.4, 0.95], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "weak_motor", "faults": [
+      {"kind": "effectiveness", "index": [0], "severity": [0.5, 0.8], "severity_test": [0.45, 0.85], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "friction", "faults": [
+      {"kind": "friction", "index": [0], "severity": [0.8, 2.0], "severity_test": [0.6, 2.5], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "torque_limit", "faults": [
+      {"kind": "saturation", "index": [0], "severity": [0.25, 0.45], "severity_test": [0.22, 0.5], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "external_torque", "faults": [
+      {"kind": "external_torque", "index": [0], "severity": [1.0, 2.5], "severity_test": [0.8, 3.0], "signed": true, "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "payload", "faults": [
+      {"kind": "payload", "index": [0], "severity": [0.4, 1.0], "severity_test": [0.3, 1.2], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "blow", "faults": [
+      {"kind": "external_torque", "index": [0], "severity": [5.0, 12.0], "severity_test": [4.0, 15.0], "signed": true, "start": {"at": [2.5, 3.5]}, "duration": [0.05, 0.1]}
+    ]},
+    {"name": "bias_and_weak_motor", "faults": [
+      {"kind": "sensor_bias", "channel": "q_link", "index": [0], "severity": [0.05, 0.25], "severity_test": [0.04, 0.35], "signed": true, "start": {"at": [2.5, 3.5]}},
+      {"kind": "effectiveness", "index": [0], "severity": [0.5, 0.8], "severity_test": [0.45, 0.85], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "temporary_bias", "faults": [
+      {"kind": "sensor_bias", "channel": "q_motor", "index": [0], "severity": [0.05, 0.25], "severity_test": [0.04, 0.35], "signed": true, "start": {"at": [2.5, 3.5]}, "duration": [1.5, 2.5]}
+    ]},
+    {"name": "motor_nearly_dead", "faults": [
+      {"kind": "effectiveness", "index": [0], "severity": [0.08, 0.2], "severity_test": [0.05, 0.2], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "noise_and_payload", "held_out": true, "faults": [
+      {"kind": "sensor_noise", "channel": "q_link", "index": [0], "severity": [0.01, 0.05], "start": {"at": [2.5, 3.5]}},
+      {"kind": "payload", "index": [0], "severity": [0.4, 1.0], "start": {"at": [2.5, 3.5]}}
+    ]},
+    {"name": "freeze_and_friction", "held_out": true, "faults": [
+      {"kind": "sensor_freeze", "channel": "q_motor", "index": [0], "severity": 1.0, "start": {"at": [2.5, 3.5]}},
+      {"kind": "friction", "index": [0], "severity": [0.8, 2.0], "start": {"at": [2.5, 3.5]}}
+    ]}
+  ]
+}

@@ -1,0 +1,32 @@
+<mujoco model="smart joint">
+  <!-- One geared joint that carries a link against gravity. Own design. The payload body is almost massless until a fault adds mass. -->
+  <compiler angle="radian"/>
+  <option timestep="0.001" integrator="implicitfast"/>
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <quality offsamples="8" shadowsize="4096"/>
+  </visual>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.86 0.89 0.92" rgb2="0.97 0.98 0.99" width="64" height="64"/>
+    <material name="dark" rgba="0.13 0.16 0.20 1"/>
+    <material name="light" rgba="0.90 0.91 0.92 1"/>
+    <material name="accent" rgba="0.92 0.47 0.12 1"/>
+  </asset>
+  <worldbody>
+    <light pos="1 -2 3" dir="-0.3 0.6 -1" directional="true"/>
+    <geom type="box" size="0.09 0.05 0.30" pos="0 0.10 -0.05" material="dark"/>
+    <geom type="cylinder" size="0.075 0.05" euler="1.5708 0 0" material="dark"/>
+    <body name="link">
+      <!-- angle 0: hanging straight down -->
+      <joint name="q" type="hinge" axis="0 -1 0" armature="0.02" damping="0.05" frictionloss="0.15"/>
+      <inertial pos="0 0 -0.20" mass="1.5" diaginertia="0.018 0.018 0.002"/>
+      <geom type="cylinder" size="0.06 0.03" euler="1.5708 0 0" pos="0 -0.085 0" material="accent" contype="0" conaffinity="0" mass="0"/>
+      <geom type="capsule" fromto="0 -0.085 -0.03 0 -0.085 -0.33" size="0.028" material="light" contype="0" conaffinity="0" mass="0"/>
+      <body name="payload" pos="0 0 -0.35">
+        <inertial pos="0 0 0" mass="1e-6" diaginertia="1e-9 1e-9 1e-9"/>
+        <geom type="sphere" size="0.045" pos="0 -0.085 0" material="dark" contype="0" conaffinity="0" mass="0"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator><motor name="q" joint="q" ctrllimited="true" ctrlrange="-8 8"/></actuator>
+</mujoco>

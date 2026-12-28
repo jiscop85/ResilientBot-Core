@@ -1,0 +1,67 @@
+{
+  "model": "biped",
+  "control_dt": 0.002,
+  "duration": 7.0,
+  "scenarios": [
+    {"name": "nominal", "faults": []},
+    {"name": "push", "faults": [
+      {"kind": "push", "index": [0, 1], "severity": [40, 90], "severity_test": [30, 110], "signed": true, "start": {"at": [1.5, 2.5]}, "duration": [0.1, 0.15]}
+    ]},
+    {"name": "encoder_bias", "faults": [
+      {"kind": "sensor_bias", "channel": "q_link", "index": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "severity": [0.1, 0.3], "severity_test": [0.08, 0.4], "signed": true, "start": {"at": [1.5, 2.5]}}
+    ]},
+    {"name": "encoder_noise", "faults": [
+      {"kind": "sensor_noise", "channel": "q_link", "index": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "severity": [0.02, 0.08], "severity_test": [0.015, 0.1], "start": {"at": [1.5, 2.5]}}
+    ]},
+    {"name": "encoder_freeze_and_push", "faults": [
+      {"kind": "sensor_freeze", "channel": "q_link", "index": [1, 2, 3, 6, 7, 8], "severity": 1.0, "start": {"at": [1.5, 2.5]}},
+      {"kind": "push", "index": [0, 1], "severity": [40, 80], "severity_test": [30, 90], "signed": true, "start": {"at": [3.5, 4.0]}, "duration": [0.1, 0.15]}
+    ]},
+    {"name": "tilt_bias", "faults": [
+      {"kind": "sensor_bias", "channel": "tilt", "index": [0, 1], "severity": [0.05, 0.15], "severity_test": [0.04, 0.2], "signed": true, "start": {"at": [1.5, 2.5]}}
+    ]},
+    {"name": "message_delay", "faults": [
+      {"kind": "comm_delay", "index": [0], "severity": [0.006, 0.012], "severity_test": [0.005, 0.016], "start": {"at": [1.5, 2.5]}}
+    ]},
+    {"name": "message_loss", "faults": [
+      {"kind": "comm_loss", "index": [0], "severity": [0.5, 0.9], "severity_test": [0.4, 0.95], "start": {"at": [1.5, 2.5]}}
+    ]},
+    {"name": "weak_motor", "faults": [
+      {"kind": "effectiveness", "index": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "severity": [0.3, 0.6], "severity_test": [0.25, 0.7], "start": {"at": [1.5, 2.5]}}
+    ]},
+    {"name": "weak_motor_and_push", "faults": [
+      {"kind": "effectiveness", "index": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "severity": [0.3, 0.6], "severity_test": [0.25, 0.7], "start": {"at": [1.5, 2.5]}},
+      {"kind": "push", "index": [0, 1], "severity": [40, 80], "severity_test": [30, 90], "signed": true, "start": {"at": [3.5, 4.0]}, "duration": [0.1, 0.15]}
+    ]},
+    {"name": "torque_limit", "faults": [
+      {"kind": "saturation", "index": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "severity": [0.05, 0.2], "severity_test": [0.04, 0.25], "start": {"at": [1.5, 2.5]}}
+    ]},
+    {"name": "friction", "faults": [
+      {"kind": "friction", "index": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "severity": [5, 20], "severity_test": [4, 25], "start": {"at": [1.5, 2.5]}}
+    ]},
+    {"name": "payload", "faults": [
+      {"kind": "payload", "index": [0], "severity": [2, 5], "severity_test": [1.5, 6], "start": {"at": [1.5, 2.5]}}
+    ]},
+    {"name": "lasting_force", "faults": [
+      {"kind": "push", "index": [0, 1], "severity": [10, 25], "severity_test": [8, 30], "signed": true, "start": {"at": [1.5, 2.5]}}
+    ]},
+    {"name": "bias_and_weak_motor", "faults": [
+      {"kind": "sensor_bias", "channel": "q_link", "index": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "severity": [0.1, 0.3], "severity_test": [0.08, 0.4], "signed": true, "start": {"at": [1.5, 2.5]}},
+      {"kind": "effectiveness", "index": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "severity": [0.3, 0.6], "severity_test": [0.25, 0.7], "start": {"at": [1.5, 2.5]}}
+    ]},
+    {"name": "motor_dead", "faults": [
+      {"kind": "effectiveness", "index": [1, 2, 3, 6, 7, 8], "severity": [0.0, 0.1], "severity_test": [0.0, 0.12], "start": {"at": [1.5, 2.5]}}
+    ]},
+    {"name": "hard_push", "faults": [
+      {"kind": "push", "index": [0, 1], "severity": [140, 220], "severity_test": [130, 240], "signed": true, "start": {"at": [1.5, 2.5]}, "duration": [0.1, 0.15]}
+    ]},
+    {"name": "noise_and_push", "held_out": true, "faults": [
+      {"kind": "sensor_noise", "channel": "q_link", "index": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "severity": [0.02, 0.08], "start": {"at": [1.5, 2.5]}},
+      {"kind": "push", "index": [0, 1], "severity": [40, 80], "signed": true, "start": {"at": [3.5, 4.0]}, "duration": [0.1, 0.15]}
+    ]},
+    {"name": "tilt_bias_and_payload", "held_out": true, "faults": [
+      {"kind": "sensor_bias", "channel": "tilt", "index": [0, 1], "severity": [0.05, 0.15], "signed": true, "start": {"at": [1.5, 2.5]}},
+      {"kind": "payload", "index": [0], "severity": [2, 5], "start": {"at": [1.5, 2.5]}}
+    ]}
+  ]
+}

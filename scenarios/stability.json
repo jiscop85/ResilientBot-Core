@@ -1,0 +1,10 @@
+{
+  "model": "cartpole",
+  "control_dt": 0.002,
+  "duration": 4.0,
+  "scenarios": [
+    {"name": "nominal", "faults": []},
+    {"name": "weak_motor", "faults": [{"kind": "effectiveness", "severity": 0.3, "start": {"at": 0}}]},
+    {"name": "angle_bias", "faults": [{"kind": "sensor_bias", "channel": "theta", "severity": 0.08, "start": {"at": 1}}]}
+  ]
+}
