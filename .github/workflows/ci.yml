@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: sudo apt-get update && sudo apt-get install -y libeigen3-dev nlohmann-json3-dev libgtest-dev
+      - run: pip install -e .[dev]
+      - run: scripts/build.sh
+      - run: scripts/test.sh
+      - name: A small paired benchmark runs from start to end
+        run: build/runtime-rust/release/resilientbot bench joint --trials 2 --jobs 2 --out runs/ci.json
