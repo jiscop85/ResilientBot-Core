@@ -1,0 +1,16 @@
+[package]
+name = "resilientbot"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "MIT"
+description = "Supervisory runtime: fault injection, health monitoring, recovery state machine and experiments"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+debug = "line-tables-only"
