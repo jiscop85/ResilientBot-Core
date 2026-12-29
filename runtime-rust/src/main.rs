@@ -7,7 +7,7 @@ use resilientbot::scenario::{Split, Suite};
 use resilientbot::trial::{describe, run, Criterion, Rig, Trial};
 
 const USAGE: &str = "\
-resilientbot <command> <model> [options]      models: joint, cartpole, biped (files in scenarios/)
+resilientbot <command> <model> [options]      models: joint, cartpole, biped, or a scenario file of your own (.json)
 
   run    one trial                --scenario NAME [--seed N] [--controller baseline|fault_aware] [--trace FILE] [--initial a,b,..]
   bench  many paired trials       [--split dev|test] [--trials N] [--jobs N] [--scenario NAME] [--out FILE] [--traces FOLDER]
@@ -78,6 +78,10 @@ fn write(path: &Path, value: &serde_json::Value) -> Result<(), String> {
 }
 
 fn work() -> Result<(), String> {
+    if std::env::args().skip(1).any(|a| a == "--help" || a == "-h" || a == "help") {
+        println!("{USAGE}");
+        return Ok(());
+    }
     let args = Args::parse()?;
     let known = ["root", "scenario", "seed", "controller", "trace", "initial", "split", "trials", "jobs", "out", "traces", "grid"];
     if let Some(x) = args.options.keys().find(|k| !known.contains(&k.as_str())) {
@@ -85,7 +89,7 @@ fn work() -> Result<(), String> {
     }
     let [command, model] = args.words.as_slice() else { return Err(USAGE.into()) };
     let root = PathBuf::from(args.get("root").unwrap_or("."));
-    let suite = Suite::load(&root.join(format!("scenarios/{model}.json")))?;
+    let suite = Suite::load(&if model.ends_with(".json") { PathBuf::from(model) } else { root.join(format!("scenarios/{model}.json")) })?;
     let text = std::fs::read_to_string(root.join("benchmarks/criteria.json")).map_err(|e| format!("benchmarks/criteria.json: {e}"))?;
     let criteria: BTreeMap<String, Criterion> = serde_json::from_str(&text).map_err(|e| e.to_string())?;
     let criterion = criteria.get(&suite.model).ok_or("no criterion for this model")?;

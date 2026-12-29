@@ -1,5 +1,6 @@
 """Whole trials: runtime, simulation and control engine as separate processes."""
 
+import csv
 import json
 import os
 import stat
@@ -100,3 +101,25 @@ def test_garbage_from_the_engine_ends_in_an_error_not_in_a_wrong_result(tmp_path
     env = os.environ | {"RB_CONTROL": fake_engine(tmp_path, "reply = 'garbage\\n' if n > 1 else reply")}
     done = subprocess.run([RUNTIME, "run", "joint", "--root", ROOT], capture_output=True, text=True, env=env, timeout=60)
     assert done.returncode != 0 and "malformed" in done.stderr
+
+
+def test_help_and_the_example_with_its_own_scenario_file(tmp_path):
+    text = subprocess.run([RUNTIME, "--help"], capture_output=True, text=True, check=True).stdout
+    assert "scenario file of your own" in text
+    picture = tmp_path / "compare.png"
+    command = [sys.executable, ROOT / "examples/compare.py", ROOT / "examples/two_faults.json", "gyro_then_motor", "--seed", "1001", "--out", picture]
+    done = subprocess.run(command, capture_output=True, text=True, check=True, env=os.environ | {"MPLBACKEND": "Agg"})
+    assert picture.exists() and "recovered" in done.stdout
+
+
+@pytest.mark.parametrize("trial", [
+    ("joint", "encoder_bias", 900000, "fault_aware"), ("joint", "friction", 900001, "baseline"), ("cartpole", "gyro_bias", 900002, "fault_aware"),
+    ("cartpole", "weak_motor", 900003, "fault_aware"), ("biped", "tilt_bias", 900004, "fault_aware"), ("biped", "message_delay", 900005, "fault_aware")])
+def test_published_trials_can_be_repeated(runtime, trial):
+    with (ROOT / "results/trials.csv").open(newline="") as f:
+        row = next(r for r in csv.DictReader(f) if (r["model"], r["scenario"], int(r["seed"]), r["controller"]) == trial)
+    model, scenario, seed, controller = trial
+    report = runtime(model, scenario, controller, seed, split="test")["report"]
+    assert report["outcome"] == row["outcome"]
+    # Another processor or mathematical library may change the last digits, which contact and feedback pass on.
+    assert report["rmse"] == pytest.approx(float(row["rmse"]), rel=0.02)

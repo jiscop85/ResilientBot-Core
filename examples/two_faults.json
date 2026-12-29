@@ -1,0 +1,14 @@
+{
+  "model": "cartpole",
+  "control_dt": 0.002,
+  "duration": 9.0,
+  "scenarios": [
+    {
+      "name": "gyro_then_motor",
+      "faults": [
+        {"kind": "sensor_bias", "channel": "gyro", "index": [0], "severity": [0.4, 0.8], "signed": true, "start": {"at": 2.0}},
+        {"kind": "effectiveness", "index": [0], "severity": [0.2, 0.3], "start": {"at": 5.0}}
+      ]
+    }
+  ]
+}
