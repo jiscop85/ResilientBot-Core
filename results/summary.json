@@ -2,48 +2,48 @@
  "host": {
   "machine": "x86_64, Linux, Python 3.13.18",
   "joint": {
-   "control_median": 42.6315,
-   "control_p99": 108.7385,
-   "tick_median": 138.4615,
-   "tick_p99": 323.504,
+   "control_median": 40.418499999999995,
+   "control_p99": 95.385,
+   "tick_median": 132.50150000000002,
+   "tick_p99": 294.50350000000003,
    "memory": {
     "runtime": 9.78515625,
     "simulation": 66.81640625,
     "control": 4.14453125
    },
    "cpu_seconds": {
-    "simulation": 601.5899999999999,
-    "control": 208.82
+    "simulation": 793.04,
+    "control": 277.69
    }
   },
   "cartpole": {
-   "control_median": 46.359500000000004,
-   "control_p99": 116.8545,
-   "tick_median": 152.6755,
-   "tick_p99": 355.7435,
+   "control_median": 43.7845,
+   "control_p99": 105.847,
+   "tick_median": 144.98649999999998,
+   "tick_p99": 327.706,
    "memory": {
     "runtime": 11.28125,
     "simulation": 66.65234375,
     "control": 4.28125
    },
    "cpu_seconds": {
-    "simulation": 926.2,
-    "control": 331.53
+    "simulation": 1220.62,
+    "control": 438.81
    }
   },
   "biped": {
-   "control_median": 86.0695,
-   "control_p99": 143.1705,
-   "tick_median": 581.981,
-   "tick_p99": 733.2239999999999,
+   "control_median": 86.3375,
+   "control_p99": 144.902,
+   "tick_median": 582.7115,
+   "tick_p99": 745.3109999999999,
    "memory": {
     "runtime": 11.28515625,
-    "simulation": 69.99609375,
-    "control": 4.09375
+    "simulation": 70.0078125,
+    "control": 4.11328125
    },
    "cpu_seconds": {
-    "simulation": 2345.02,
-    "control": 368.85
+    "simulation": 3525.32,
+    "control": 555.06
    }
   }
  },
@@ -58,7 +58,35 @@
     "scenario": "nominal",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0,
+     1.0,
+     1.0
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006418369277131557,
+     "max_error_median": 0.001323124758215461,
+     "falls": 0,
+     "recovery_time_median": null,
+     "effort": 0.02660504349420942,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -92,17 +120,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     1.0,
-     1.0,
-     1.0
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "encoder_bias",
     "trials": 40,
     "p": 2.9802322387695312e-08,
+    "rmse_ratio": [
+     0.007961077407951779,
+     0.005094086014091065,
+     0.01169517312358825
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0,
+     1.0,
+     1.0
+    ],
     "baseline": {
      "success": 14,
      "interval": [
@@ -119,6 +153,23 @@
      "recovery_time_median": 0.0,
      "effort": 0.03145553312749633,
      "saturated": 0.003025,
+     "impact": null
+    },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006863905530212246,
+     "max_error_median": 0.0016206289972895693,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.02663656668499569,
+     "saturated": 0.0,
      "impact": null
     },
     "fault_aware": {
@@ -138,17 +189,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.007961077407951779,
-     0.005094086014091065,
-     0.01169517312358825
-    ],
     "p_holm": 4.470348358154297e-07
    },
    {
     "scenario": "encoder_noise",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.052867840338709615,
+     0.04349400046389755,
+     0.07282509101890065
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.9747970186359481,
+     0.9706295960602955,
+     0.9875238601890112
+    ],
     "baseline": {
      "success": 40,
      "interval": [
@@ -164,6 +221,23 @@
      "recovery_time_median": 0.0,
      "effort": 0.2846972553958774,
      "saturated": 0.1612125,
+     "impact": null
+    },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006788239659560368,
+     "max_error_median": 0.001716619830571628,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.026774037747533796,
+     "saturated": 0.0,
      "impact": null
     },
     "fault_aware": {
@@ -183,18 +257,41 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.052867840338709615,
-     0.04349400046389755,
-     0.07282509101890065
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "encoder_dropout",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     1.0273039344030401,
+     1.0073400848892236,
+     1.066047561487153
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0273039344030401,
+     1.0073400848892236,
+     1.066047561487153
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006344894937730476,
+     "max_error_median": 0.0014685443465343034,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.026637830425947955,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -228,17 +325,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     1.0273039344030401,
-     1.0073400848892236,
-     1.066047561487153
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "encoder_freeze",
     "trials": 40,
     "p": 1.8189894035458565e-12,
+    "rmse_ratio": [
+     0.0010053415533938872,
+     0.0008756402941268569,
+     0.0013435187320488256
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0,
+     1.0,
+     1.0
+    ],
     "baseline": {
      "success": 0,
      "interval": [
@@ -257,6 +360,23 @@
      "saturated": 0.0,
      "impact": 0.0
     },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006998732785654054,
+     "max_error_median": 0.001644240017934116,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.02669425406877133,
+     "saturated": 0.0,
+     "impact": null
+    },
     "fault_aware": {
      "success": 40,
      "interval": [
@@ -274,17 +394,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.0010053415533938872,
-     0.0008756402941268569,
-     0.0013435187320488256
-    ],
     "p_holm": 3.2741809263825417e-11
    },
    {
     "scenario": "message_delay",
     "trials": 40,
     "p": 0.0625,
+    "rmse_ratio": [
+     0.041225145744913795,
+     0.02751457719203389,
+     0.04829543330423499
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.041225145744913795,
+     0.02751457719203389,
+     0.04829543330423499
+    ],
     "baseline": {
      "success": 35,
      "interval": [
@@ -301,6 +427,24 @@
      "recovery_time_median": 0.0,
      "effort": 0.09793327624575524,
      "saturated": 0.042975,
+     "impact": null
+    },
+    "guarded": {
+     "success": 35,
+     "interval": [
+      0.7388788003201472,
+      0.9454049978360051
+     ],
+     "outcomes": {
+      "recovered": 35,
+      "off_target": 5
+     },
+     "rmse_median": 0.01828249326331846,
+     "max_error_median": 0.035211544138625206,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.09938265083067302,
+     "saturated": 0.0434125,
      "impact": null
     },
     "fault_aware": {
@@ -320,18 +464,41 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.041225145744913795,
-     0.02751457719203389,
-     0.04829543330423499
-    ],
     "p_holm": 0.875
    },
    {
     "scenario": "message_loss",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0,
+     1.0,
+     1.0
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0008680780128535594,
+     "max_error_median": 0.0022977790398616416,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.026744945066692127,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -365,18 +532,41 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     1.0,
-     1.0,
-     1.0
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "weak_motor",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.39737236887286986,
+     0.3140043536106582,
+     0.5666531869616342
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.39737236887286986,
+     0.3140043536106582,
+     0.5666531869616342
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.00833522811485202,
+     "max_error_median": 0.017054534229089036,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.054662055131136575,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -410,18 +600,41 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.39737236887286986,
-     0.3140043536106582,
-     0.5666531869616342
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "friction",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.26794440409650305,
+     0.25811078060524534,
+     0.2803059234741185
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.26794440409650305,
+     0.25811078060524534,
+     0.2803059234741185
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.022959360940904186,
+     "max_error_median": 0.05740249316316315,
+     "falls": 0,
+     "recovery_time_median": 1.8800000000000001,
+     "effort": 0.056766283719522095,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -455,18 +668,42 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.26794440409650305,
-     0.25811078060524534,
-     0.2803059234741185
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "torque_limit",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0,
+     1.0,
+     1.0
+    ],
     "baseline": {
+     "success": 35,
+     "interval": [
+      0.7388788003201472,
+      0.9454049978360051
+     ],
+     "outcomes": {
+      "recovered": 35,
+      "off_target": 5
+     },
+     "rmse_median": 0.0006790826188898817,
+     "max_error_median": 0.0013707647133865963,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.045587421195779174,
+     "saturated": 0.0124625,
+     "impact": null
+    },
+    "guarded": {
      "success": 35,
      "interval": [
       0.7388788003201472,
@@ -502,18 +739,41 @@
      "saturated": 0.009131249999999999,
      "impact": null
     },
-    "rmse_ratio": [
-     1.0,
-     1.0,
-     1.0
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "external_torque",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.456121466392231,
+     0.4482643866115878,
+     0.4637678959773499
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.456121466392231,
+     0.4482643866115878,
+     0.4637678959773499
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.008169326906448022,
+     "max_error_median": 0.02983177549919065,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.05709769005312883,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -547,18 +807,41 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.456121466392231,
-     0.4482643866115878,
-     0.4637678959773499
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "payload",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.3219361020465812,
+     0.2993181473174442,
+     0.3446085518105971
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.3219361020465812,
+     0.2993181473174442,
+     0.3446085518105971
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.01341915372413649,
+     "max_error_median": 0.026508913218685315,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.07091594148179296,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -592,17 +875,23 @@
      "saturated": 0.0001125,
      "impact": null
     },
-    "rmse_ratio": [
-     0.3219361020465812,
-     0.2993181473174442,
-     0.3446085518105971
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "blow",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.8564455634726958,
+     0.824790452462635,
+     0.8768942319270545
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.6278077597558153,
+     0.5996724417195871,
+     0.6877972831946513
+    ],
     "baseline": {
      "success": 40,
      "interval": [
@@ -618,6 +907,23 @@
      "recovery_time_median": 0.21900000000000008,
      "effort": 0.03917622049932484,
      "saturated": 0.01040625,
+     "impact": null
+    },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.039712752817389105,
+     "max_error_median": 0.2661261501128136,
+     "falls": 0,
+     "recovery_time_median": 0.24600000000000022,
+     "effort": 0.03987577348879488,
+     "saturated": 0.011612500000000001,
      "impact": null
     },
     "fault_aware": {
@@ -637,17 +943,23 @@
      "saturated": 0.01153125,
      "impact": null
     },
-    "rmse_ratio": [
-     0.8564455634726958,
-     0.824790452462635,
-     0.8768942319270545
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "bias_and_weak_motor",
     "trials": 40,
     "p": 2.9103830456733704e-11,
+    "rmse_ratio": [
+     0.04294490418333386,
+     0.03292118163787463,
+     0.052606582992121245
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.3962569820647008,
+     0.3290911968955331,
+     0.5713856168349818
+    ],
     "baseline": {
      "success": 4,
      "interval": [
@@ -664,6 +976,23 @@
      "recovery_time_median": 0.0,
      "effort": 0.06339813099138894,
      "saturated": 0.00331875,
+     "impact": null
+    },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.008991419499451987,
+     "max_error_median": 0.01928132223718909,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.05779314589746004,
+     "saturated": 0.0,
      "impact": null
     },
     "fault_aware": {
@@ -683,17 +1012,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.04294490418333386,
-     0.03292118163787463,
-     0.052606582992121245
-    ],
     "p_holm": 4.656612873077393e-10
    },
    {
     "scenario": "temporary_bias",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.01084282549453864,
+     0.009774526099725584,
+     0.013232537163921509
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0060833939838656,
+     0.9934801497642166,
+     1.0259897268599176
+    ],
     "baseline": {
      "success": 40,
      "interval": [
@@ -709,6 +1044,23 @@
      "recovery_time_median": 1.871,
      "effort": 0.03538380296093302,
      "saturated": 0.0062375,
+     "impact": null
+    },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.000557945106092029,
+     "max_error_median": 0.0013750028528028702,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.026618896562515926,
+     "saturated": 0.0,
      "impact": null
     },
     "fault_aware": {
@@ -728,18 +1080,41 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.01084282549453864,
-     0.009774526099725584,
-     0.013232537163921509
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "motor_nearly_dead",
     "trials": 40,
     "p": 0.25,
+    "rmse_ratio": [
+     1.1377725747527316,
+     1.0527401068386748,
+     1.300452930938484
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.1377725747527316,
+     1.0527401068386748,
+     1.300452930938484
+    ],
     "baseline": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "off_target": 40
+     },
+     "rmse_median": 0.23777425823842563,
+     "max_error_median": 0.5108669593102311,
+     "falls": 0,
+     "recovery_time_median": null,
+     "effort": 0.43180899436553266,
+     "saturated": 0.318225,
+     "impact": null
+    },
+    "guarded": {
      "success": 0,
      "interval": [
       0.0,
@@ -775,17 +1150,23 @@
      "saturated": 0.25648125000000005,
      "impact": null
     },
-    "rmse_ratio": [
-     1.1377725747527316,
-     1.0527401068386748,
-     1.300452930938484
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "noise_and_payload",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.24601925207396638,
+     0.23335744590055102,
+     0.27416733190125947
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.3071838896546164,
+     0.26873771873857705,
+     0.35322954756511943
+    ],
     "baseline": {
      "success": 40,
      "interval": [
@@ -801,6 +1182,23 @@
      "recovery_time_median": 0.0,
      "effort": 0.1762533960465456,
      "saturated": 0.049975,
+     "impact": null
+    },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.012407493588971051,
+     "max_error_median": 0.02515701082234445,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.06649570910247427,
+     "saturated": 0.0,
      "impact": null
     },
     "fault_aware": {
@@ -820,17 +1218,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.24601925207396638,
-     0.23335744590055102,
-     0.27416733190125947
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "freeze_and_friction",
     "trials": 40,
     "p": 1.8189894035458565e-12,
+    "rmse_ratio": [
+     0.008141418585756852,
+     0.007148329173117197,
+     0.0096305913911253
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.27220611316155396,
+     0.26284808982644553,
+     0.2885022303689518
+    ],
     "baseline": {
      "success": 0,
      "interval": [
@@ -849,6 +1253,23 @@
      "saturated": 0.0,
      "impact": 0.0
     },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.020550592707739575,
+     "max_error_median": 0.050350426051427366,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.05410188886756488,
+     "saturated": 0.0,
+     "impact": null
+    },
     "fault_aware": {
      "success": 40,
      "interval": [
@@ -866,11 +1287,6 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.008141418585756852,
-     0.007148329173117197,
-     0.0096305913911253
-    ],
     "p_holm": 3.2741809263825417e-11
    }
   ],
@@ -887,6 +1303,13 @@
       0.3395293295072866
      ]
     },
+    "guarded": {
+     "held": [
+      0.05459726271919313,
+      0.3395293295072866
+     ],
+     "lost": null
+    },
     "fault_aware": {
      "held": [
       0.05459726271919313,
@@ -898,6 +1321,16 @@
    {
     "scenario": "message_delay",
     "baseline": {
+     "held": [
+      0.00851932446118067,
+      0.03501652864989632
+     ],
+     "lost": [
+      0.036414404609360754,
+      0.039877918143378856
+     ]
+    },
+    "guarded": {
      "held": [
       0.00851932446118067,
       0.03501652864989632
@@ -927,6 +1360,16 @@
       0.2389374926700032
      ]
     },
+    "guarded": {
+     "held": [
+      0.22081469050301203,
+      0.4937008473999931
+     ],
+     "lost": [
+      0.2202091333942395,
+      0.2389374926700032
+     ]
+    },
     "fault_aware": {
      "held": [
       0.22081469050301203,
@@ -941,6 +1384,13 @@
    {
     "scenario": "motor_nearly_dead",
     "baseline": {
+     "held": null,
+     "lost": [
+      0.054503629333587655,
+      0.185805147403866
+     ]
+    },
+    "guarded": {
      "held": null,
      "lost": [
       0.054503629333587655,
@@ -1361,7 +1811,35 @@
     "scenario": "nominal",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     1.000866803430995,
+     0.9992776344915679,
+     1.0015993744228866
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.000866803430995,
+     0.9992776344915679,
+     1.0015993744228866
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.027233682767830763,
+     "max_error_median": 0.07986580265218299,
+     "falls": 0,
+     "recovery_time_median": null,
+     "effort": 0.00310746304868585,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -1395,17 +1873,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     1.000866803430995,
-     0.9992776344915679,
-     1.0015993744228866
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "angle_bias",
     "trials": 40,
     "p": 0.00048828125,
+    "rmse_ratio": [
+     0.13535543768532476,
+     0.11612918155908428,
+     0.24220890122800165
+    ],
+    "p_guarded": 0.00830078125,
+    "rmse_ratio_guarded": [
+     0.13555608988237347,
+     0.11634154129707451,
+     0.2429605834743461
+    ],
     "baseline": {
      "success": 28,
      "interval": [
@@ -1421,6 +1905,24 @@
      "falls": 0,
      "recovery_time_median": 2.118,
      "effort": 0.004373065679204055,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
+     "success": 28,
+     "interval": [
+      0.5456998105658182,
+      0.8192515484507963
+     ],
+     "outcomes": {
+      "off_target": 12,
+      "recovered": 28
+     },
+     "rmse_median": 0.09363504233263455,
+     "max_error_median": 0.2004692249299589,
+     "falls": 0,
+     "recovery_time_median": 2.135,
+     "effort": 0.004348808096373684,
      "saturated": 0.0,
      "impact": null
     },
@@ -1441,17 +1943,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.13535543768532476,
-     0.11612918155908428,
-     0.24220890122800165
-    ],
     "p_holm": 0.00732421875
    },
    {
     "scenario": "angle_noise",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     1.1173991449434966,
+     1.0310472383185458,
+     1.2505124172992983
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.9655474852109004,
+     0.8356449692327349,
+     1.077184270617184
+    ],
     "baseline": {
      "success": 40,
      "interval": [
@@ -1466,6 +1974,23 @@
      "falls": 0,
      "recovery_time_median": 0.0,
      "effort": 0.004331200490363755,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.019014910053646406,
+     "max_error_median": 0.038218351204629124,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.003524121678376324,
      "saturated": 0.0,
      "impact": null
     },
@@ -1486,18 +2011,41 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     1.1173991449434966,
-     1.0310472383185458,
-     1.2505124172992983
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "angle_dropout",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     1.1738886106949893,
+     1.072883083817501,
+     1.386349196708774
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.1738886106949893,
+     1.072883083817501,
+     1.386349196708774
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.013161230213651514,
+     "max_error_median": 0.026960697337342805,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.003107132314073701,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -1531,17 +2079,19 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     1.1738886106949893,
-     1.072883083817501,
-     1.386349196708774
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "angle_freeze",
     "trials": 40,
     "p": 1.8189894035458565e-12,
+    "rmse_ratio": null,
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.9721459359477003,
+     0.9550880263140417,
+     0.9878464701017414
+    ],
     "baseline": {
      "success": 0,
      "interval": [
@@ -1558,6 +2108,23 @@
      "effort": 0.30040645289341245,
      "saturated": 0.26403999999999994,
      "impact": 0.0
+    },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.018330302732237062,
+     "max_error_median": 0.03573501023111502,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.003106535500172674,
+     "saturated": 0.0,
+     "impact": null
     },
     "fault_aware": {
      "success": 40,
@@ -1576,13 +2143,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": null,
     "p_holm": 3.637978807091713e-11
    },
    {
     "scenario": "gyro_bias",
     "trials": 40,
     "p": 1.8189894035458565e-12,
+    "rmse_ratio": [
+     0.051883151955196515,
+     0.03210976691294562,
+     0.07852009379683687
+    ],
+    "p_guarded": 3.637978807091713e-11,
+    "rmse_ratio_guarded": [
+     0.052038331124932447,
+     0.03224809516893238,
+     0.07865265597799939
+    ],
     "baseline": {
      "success": 0,
      "interval": [
@@ -1599,6 +2176,24 @@
      "recovery_time_median": null,
      "effort": 0.05642332577065214,
      "saturated": 0.041365,
+     "impact": 0.0
+    },
+    "guarded": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "off_target": 18,
+      "failed": 22
+     },
+     "rmse_median": 1.0091553782212173,
+     "max_error_median": 1.3900507884444737,
+     "falls": 22,
+     "recovery_time_median": null,
+     "effort": 0.02434725561517854,
+     "saturated": 0.008955,
      "impact": 0.0
     },
     "fault_aware": {
@@ -1618,17 +2213,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.051883151955196515,
-     0.03210976691294562,
-     0.07852009379683687
-    ],
     "p_holm": 3.637978807091713e-11
    },
    {
     "scenario": "position_bias",
     "trials": 40,
     "p": 3.725290298461914e-09,
+    "rmse_ratio": [
+     0.08401043440590733,
+     0.06935249233916704,
+     0.10428598371999732
+    ],
+    "p_guarded": 7.078051567077637e-08,
+    "rmse_ratio_guarded": [
+     0.0836203184493012,
+     0.06906834053510022,
+     0.1039756457976369
+    ],
     "baseline": {
      "success": 11,
      "interval": [
@@ -1645,6 +2246,24 @@
      "recovery_time_median": 0.782,
      "effort": 0.014201828701949703,
      "saturated": 0.008835,
+     "impact": null
+    },
+    "guarded": {
+     "success": 11,
+     "interval": [
+      0.16108016177777446,
+      0.4283495593285342
+     ],
+     "outcomes": {
+      "recovered": 11,
+      "off_target": 29
+     },
+     "rmse_median": 0.18200165048579914,
+     "max_error_median": 0.2253546278541038,
+     "falls": 0,
+     "recovery_time_median": 0.8460000000000001,
+     "effort": 0.013019557683910523,
+     "saturated": 0.006995000000000001,
      "impact": null
     },
     "fault_aware": {
@@ -1664,17 +2283,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.08401043440590733,
-     0.06935249233916704,
-     0.10428598371999732
-    ],
     "p_holm": 6.332993507385254e-08
    },
    {
     "scenario": "message_delay",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.7978929839102247,
+     0.7485870196332235,
+     0.8200274831767437
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.7978929839102247,
+     0.7485870196332235,
+     0.8200274831767437
+    ],
     "baseline": {
      "success": 40,
      "interval": [
@@ -1689,6 +2314,23 @@
      "falls": 0,
      "recovery_time_median": 0.0,
      "effort": 0.0037641915368522697,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.01802522902560739,
+     "max_error_median": 0.03096414802085634,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0037584793564617905,
      "saturated": 0.0,
      "impact": null
     },
@@ -1709,18 +2351,41 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.7978929839102247,
-     0.7485870196332235,
-     0.8200274831767437
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "message_loss",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     1.002367709617149,
+     0.9990655251018064,
+     1.00587800009247
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.002367709617149,
+     0.9990655251018064,
+     1.00587800009247
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.013572573472185639,
+     "max_error_median": 0.026487679181769364,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0032650032068146937,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -1754,18 +2419,43 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     1.002367709617149,
-     0.9990655251018064,
-     1.00587800009247
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "weak_motor",
     "trials": 40,
     "p": 0.0078125,
+    "rmse_ratio": [
+     0.9958634197758162,
+     0.6892123508531689,
+     0.9999462008491843
+    ],
+    "p_guarded": 0.125,
+    "rmse_ratio_guarded": [
+     0.9958634197758162,
+     0.6892123508531689,
+     0.9999462008491843
+    ],
     "baseline": {
+     "success": 32,
+     "interval": [
+      0.6524269352437855,
+      0.8950001032811363
+     ],
+     "outcomes": {
+      "recovered": 32,
+      "failed": 7,
+      "off_target": 1
+     },
+     "rmse_median": 0.03430068388809259,
+     "max_error_median": 0.0586461025926965,
+     "falls": 7,
+     "recovery_time_median": 0.0,
+     "effort": 0.0844248134747791,
+     "saturated": 0.058685,
+     "impact": 0.0
+    },
+    "guarded": {
      "success": 32,
      "interval": [
       0.6524269352437855,
@@ -1801,18 +2491,42 @@
      "saturated": 0.000405,
      "impact": null
     },
-    "rmse_ratio": [
-     0.9958634197758162,
-     0.6892123508531689,
-     0.9999462008491843
-    ],
     "p_holm": 0.109375
    },
    {
     "scenario": "friction",
     "trials": 40,
     "p": 0.5,
+    "rmse_ratio": [
+     0.3248454867707626,
+     0.27357370028116623,
+     0.38301632036598166
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.3248454867707626,
+     0.27357370028116623,
+     0.38301632036598166
+    ],
     "baseline": {
+     "success": 38,
+     "interval": [
+      0.8349612250489412,
+      0.9861793327384413
+     ],
+     "outcomes": {
+      "recovered": 38,
+      "off_target": 2
+     },
+     "rmse_median": 0.052395979439076784,
+     "max_error_median": 0.09636439149429134,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.02781774866930114,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 38,
      "interval": [
       0.8349612250489412,
@@ -1847,18 +2561,42 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.3248454867707626,
-     0.27357370028116623,
-     0.38301632036598166
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "force_limit",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     1.0022797803468633,
+     1.0002489871814664,
+     1.0066773051828726
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0022797803468633,
+     1.0002489871814664,
+     1.0066773051828726
+    ],
     "baseline": {
+     "success": 35,
+     "interval": [
+      0.7388788003201472,
+      0.9454049978360051
+     ],
+     "outcomes": {
+      "recovered": 35,
+      "failed": 5
+     },
+     "rmse_median": 0.01620485128569623,
+     "max_error_median": 0.02799334436146378,
+     "falls": 5,
+     "recovery_time_median": 0.0,
+     "effort": 0.07674755015601123,
+     "saturated": 0.07222999999999999,
+     "impact": 0.0
+    },
+    "guarded": {
      "success": 35,
      "interval": [
       0.7388788003201472,
@@ -1894,18 +2632,41 @@
      "saturated": 0.00754,
      "impact": 0.0
     },
-    "rmse_ratio": [
-     1.0022797803468633,
-     1.0002489871814664,
-     1.0066773051828726
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "external_force",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.4300900497588539,
+     0.32720719037772283,
+     0.5177143092541654
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.4300900497588539,
+     0.32720719037772283,
+     0.5177143092541654
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.03605773639388021,
+     "max_error_median": 0.07836725680657908,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.05561211537249289,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -1939,18 +2700,41 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.4300900497588539,
-     0.32720719037772283,
-     0.5177143092541654
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "payload",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.9992146968974456,
+     0.9976523660552289,
+     1.0011232012399625
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.9992146968974456,
+     0.9976523660552289,
+     1.0011232012399625
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.013778792148555107,
+     "max_error_median": 0.025852151850307495,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.003214718084037635,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -1984,18 +2768,42 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.9992146968974456,
-     0.9976523660552289,
-     1.0011232012399625
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "push",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.969110181552367,
+     0.9637657346745407,
+     0.9786032974050478
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.969110181552367,
+     0.9637657346745407,
+     0.9786032974050478
+    ],
     "baseline": {
+     "success": 34,
+     "interval": [
+      0.7092767550401498,
+      0.9293881232389256
+     ],
+     "outcomes": {
+      "recovered": 34,
+      "failed": 6
+     },
+     "rmse_median": 0.1072570266369808,
+     "max_error_median": 0.38983202523415905,
+     "falls": 6,
+     "recovery_time_median": 1.952,
+     "effort": 0.1256010825240023,
+     "saturated": 0.11260500000000002,
+     "impact": 0.0
+    },
+    "guarded": {
      "success": 34,
      "interval": [
       0.7092767550401498,
@@ -2031,17 +2839,23 @@
      "saturated": 0.019145,
      "impact": 0.0
     },
-    "rmse_ratio": [
-     0.969110181552367,
-     0.9637657346745407,
-     0.9786032974050478
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "bias_and_weak_motor",
     "trials": 40,
     "p": 4.76837158203125e-07,
+    "rmse_ratio": [
+     0.1910647621848014,
+     0.12619703102925284,
+     0.28375113441701466
+    ],
+    "p_guarded": 8.58306884765625e-06,
+    "rmse_ratio_guarded": [
+     0.1909040022598289,
+     0.130119219631791,
+     0.28419127336982086
+    ],
     "baseline": {
      "success": 16,
      "interval": [
@@ -2059,6 +2873,25 @@
      "recovery_time_median": 1.98,
      "effort": 0.16931793223846947,
      "saturated": 0.14617,
+     "impact": 0.0
+    },
+    "guarded": {
+     "success": 16,
+     "interval": [
+      0.2634832559197014,
+      0.5540410645719913
+     ],
+     "outcomes": {
+      "failed": 10,
+      "off_target": 14,
+      "recovered": 16
+     },
+     "rmse_median": 0.15153617987175078,
+     "max_error_median": 0.29395377241766407,
+     "falls": 10,
+     "recovery_time_median": 2.0000000000000004,
+     "effort": 0.16985712508840617,
+     "saturated": 0.14738,
      "impact": 0.0
     },
     "fault_aware": {
@@ -2079,17 +2912,23 @@
      "saturated": 0.009949999999999999,
      "impact": 0.0
     },
-    "rmse_ratio": [
-     0.1910647621848014,
-     0.12619703102925284,
-     0.28375113441701466
-    ],
     "p_holm": 7.62939453125e-06
    },
    {
     "scenario": "temporary_bias",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.1220112379300873,
+     0.10191754654101429,
+     0.18864761656147533
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.12222586801378833,
+     0.10203582643401794,
+     0.18904823246896532
+    ],
     "baseline": {
      "success": 40,
      "interval": [
@@ -2104,6 +2943,23 @@
      "falls": 0,
      "recovery_time_median": 4.018,
      "effort": 0.005552616255837451,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.1103467941881319,
+     "max_error_median": 0.21132663126856233,
+     "falls": 0,
+     "recovery_time_median": 4.035,
+     "effort": 0.005499431181328386,
      "saturated": 0.0,
      "impact": null
     },
@@ -2124,18 +2980,33 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.1220112379300873,
-     0.10191754654101429,
-     0.18864761656147533
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "motor_nearly_dead",
     "trials": 40,
     "p": 0.5,
+    "rmse_ratio": null,
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": null,
     "baseline": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "failed": 40
+     },
+     "rmse_median": 3.865274167128206,
+     "max_error_median": 8.692294862905428,
+     "falls": 40,
+     "recovery_time_median": null,
+     "effort": 0.633733819722255,
+     "saturated": 0.61205,
+     "impact": 0.0
+    },
+    "guarded": {
      "success": 0,
      "interval": [
       0.0,
@@ -2170,13 +3041,23 @@
      "saturated": 0.10405500000000001,
      "impact": 0.0
     },
-    "rmse_ratio": null,
     "p_holm": 1.0
    },
    {
     "scenario": "delay_and_push",
     "trials": 40,
     "p": 0.125,
+    "rmse_ratio": [
+     1.000900868709471,
+     0.9921688918762713,
+     1.022127148744793
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.000900868709471,
+     0.9921688918762713,
+     1.022127148744793
+    ],
     "baseline": {
      "success": 36,
      "interval": [
@@ -2192,6 +3073,24 @@
      "falls": 4,
      "recovery_time_median": 2.9609999999999994,
      "effort": 0.08468271128101353,
+     "saturated": 0.070785,
+     "impact": 0.0
+    },
+    "guarded": {
+     "success": 36,
+     "interval": [
+      0.7694822464406407,
+      0.9604204715925885
+     ],
+     "outcomes": {
+      "recovered": 36,
+      "failed": 4
+     },
+     "rmse_median": 0.10184281144901078,
+     "max_error_median": 0.39262500197888317,
+     "falls": 4,
+     "recovery_time_median": 2.9609999999999994,
+     "effort": 0.08467148384708459,
      "saturated": 0.070785,
      "impact": 0.0
     },
@@ -2212,17 +3111,19 @@
      "saturated": 0.012614999999999998,
      "impact": null
     },
-    "rmse_ratio": [
-     1.000900868709471,
-     0.9921688918762713,
-     1.022127148744793
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "freeze_and_friction",
     "trials": 40,
     "p": 1.8189894035458565e-12,
+    "rmse_ratio": null,
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.4903695737730654,
+     0.4629266051870019,
+     0.6146204231111659
+    ],
     "baseline": {
      "success": 0,
      "interval": [
@@ -2239,6 +3140,24 @@
      "effort": 0.4115047931500371,
      "saturated": 0.37209499999999995,
      "impact": 0.0
+    },
+    "guarded": {
+     "success": 37,
+     "interval": [
+      0.8013576634835684,
+      0.9741639744267374
+     ],
+     "outcomes": {
+      "recovered": 37,
+      "off_target": 3
+     },
+     "rmse_median": 0.05223474157630843,
+     "max_error_median": 0.09206518903820662,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.02264150308274792,
+     "saturated": 0.0,
+     "impact": null
     },
     "fault_aware": {
      "success": 40,
@@ -2257,7 +3176,6 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": null,
     "p_holm": 3.637978807091713e-11
    }
   ],
@@ -2265,6 +3183,16 @@
    {
     "scenario": "angle_bias",
     "baseline": {
+     "held": [
+      0.02295493806178731,
+      0.0936880911732413
+     ],
+     "lost": [
+      0.10038943406271962,
+      0.1377916247671778
+     ]
+    },
+    "guarded": {
      "held": [
       0.02295493806178731,
       0.0936880911732413
@@ -2291,6 +3219,13 @@
       1.379234595198159
      ]
     },
+    "guarded": {
+     "held": null,
+     "lost": [
+      0.22837292365284964,
+      1.379234595198159
+     ]
+    },
     "fault_aware": {
      "held": [
       0.22837292365284964,
@@ -2302,6 +3237,16 @@
    {
     "scenario": "position_bias",
     "baseline": {
+     "held": [
+      0.040472973243628564,
+      0.10389774319277775
+     ],
+     "lost": [
+      0.10646566493588414,
+      0.29972517887263495
+     ]
+    },
+    "guarded": {
      "held": [
       0.040472973243628564,
       0.10389774319277775
@@ -2331,6 +3276,16 @@
       0.25192516745110866
      ]
     },
+    "guarded": {
+     "held": [
+      0.2597104324307289,
+      0.66568066090449
+     ],
+     "lost": [
+      0.1640810628025399,
+      0.25192516745110866
+     ]
+    },
     "fault_aware": {
      "held": [
       0.1640810628025399,
@@ -2351,6 +3306,16 @@
       3.9853147020995427
      ]
     },
+    "guarded": {
+     "held": [
+      0.8309342946619158,
+      3.8695758666626086
+     ],
+     "lost": [
+      3.613067244433518,
+      3.9853147020995427
+     ]
+    },
     "fault_aware": {
      "held": [
       0.8309342946619158,
@@ -2362,6 +3327,16 @@
    {
     "scenario": "force_limit",
     "baseline": {
+     "held": [
+      0.053190706803474236,
+      0.1472668557192616
+     ],
+     "lost": [
+      0.04718208836796929,
+      0.05807608932155259
+     ]
+    },
+    "guarded": {
      "held": [
       0.053190706803474236,
       0.1472668557192616
@@ -2394,6 +3369,16 @@
       3.99702408938274
      ]
     },
+    "guarded": {
+     "held": [
+      0.8789066815083697,
+      3.980568459363182
+     ],
+     "lost": [
+      2.9500965083272908,
+      3.99702408938274
+     ]
+    },
     "fault_aware": {
      "held": [
       0.8789066815083697,
@@ -2408,6 +3393,13 @@
    {
     "scenario": "motor_nearly_dead",
     "baseline": {
+     "held": null,
+     "lost": [
+      0.044203387378015144,
+      0.1667514709102749
+     ]
+    },
+    "guarded": {
      "held": null,
      "lost": [
       0.044203387378015144,
@@ -2860,7 +3852,35 @@
     "scenario": "nominal",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.9999513424837343,
+     0.9995851317915191,
+     1.0001189573451426
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.9999513424837343,
+     0.9995851317915191,
+     1.0001189573451426
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.001507773531332116,
+     "max_error_median": 0.0018446683821171641,
+     "falls": 0,
+     "recovery_time_median": null,
+     "effort": 0.0017852541319708377,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -2894,17 +3914,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.9999513424837343,
-     0.9995851317915191,
-     1.0001189573451426
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "push",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     1.0283816098466008,
+     1.0050719321664952,
+     1.051662795591321
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0283816098466008,
+     1.0050719321664952,
+     1.051662795591321
+    ],
     "baseline": {
      "success": 27,
      "interval": [
@@ -2922,6 +3948,24 @@
      "effort": 0.06558113327646654,
      "saturated": 0.15922142857142857,
      "impact": 2.8155927847343047
+    },
+    "guarded": {
+     "success": 27,
+     "interval": [
+      0.5201774606620777,
+      0.7991549784774601
+     ],
+     "outcomes": {
+      "failed": 13,
+      "recovered": 27
+     },
+     "rmse_median": 0.010454861397940373,
+     "max_error_median": 0.032027806950998314,
+     "falls": 13,
+     "recovery_time_median": 0.0,
+     "effort": 0.09662259654076069,
+     "saturated": 0.1811142857142857,
+     "impact": 2.7289880606306243
     },
     "fault_aware": {
      "success": 27,
@@ -2941,17 +3985,23 @@
      "saturated": 0.0,
      "impact": 2.384141515636809
     },
-    "rmse_ratio": [
-     1.0283816098466008,
-     1.0050719321664952,
-     1.051662795591321
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "encoder_bias",
     "trials": 40,
     "p": 0.015625,
+    "rmse_ratio": [
+     0.11709891673711766,
+     0.07513639901072816,
+     0.24063587384602655
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.000097179920162,
+     0.9999353008414182,
+     1.0002628506685496
+    ],
     "baseline": {
      "success": 33,
      "interval": [
@@ -2968,6 +4018,23 @@
      "recovery_time_median": 0.0,
      "effort": 0.0032313069427266487,
      "saturated": 0.0004285714285714286,
+     "impact": null
+    },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0015048336163740446,
+     "max_error_median": 0.0019288170410869095,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0018071676349388044,
+     "saturated": 0.0,
      "impact": null
     },
     "fault_aware": {
@@ -2987,17 +4054,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.11709891673711766,
-     0.07513639901072816,
-     0.24063587384602655
-    ],
     "p_holm": 0.1875
    },
    {
     "scenario": "encoder_noise",
     "trials": 40,
     "p": 0.001953125,
+    "rmse_ratio": [
+     0.4430084978680287,
+     0.15434340575700373,
+     0.8310032386642924
+    ],
+    "p_guarded": 0.234375,
+    "rmse_ratio_guarded": [
+     0.9995977519531343,
+     0.9972092338262897,
+     1.0012223521982158
+    ],
     "baseline": {
      "success": 30,
      "interval": [
@@ -3017,6 +4090,24 @@
      "saturated": 0.11562857142857141,
      "impact": 3.2993988323838117
     },
+    "guarded": {
+     "success": 33,
+     "interval": [
+      0.6805000953869541,
+      0.9125458630150444
+     ],
+     "outcomes": {
+      "recovered": 33,
+      "failed": 7
+     },
+     "rmse_median": 0.001843827463563819,
+     "max_error_median": 0.0022649810921812,
+     "falls": 7,
+     "recovery_time_median": 0.0,
+     "effort": 0.05480249445804547,
+     "saturated": 0.09507142857142857,
+     "impact": 3.5250754740984473
+    },
     "fault_aware": {
      "success": 40,
      "interval": [
@@ -3034,17 +4125,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.4430084978680287,
-     0.15434340575700373,
-     0.8310032386642924
-    ],
     "p_holm": 0.029296875
    },
    {
     "scenario": "encoder_freeze_and_push",
     "trials": 40,
     "p": 0.00390625,
+    "rmse_ratio": [
+     1.0466337123251646,
+     1.0238757245004928,
+     1.1033257290030989
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0170156012555682,
+     1.003502461812729,
+     1.0360884645311452
+    ],
     "baseline": {
      "success": 23,
      "interval": [
@@ -3062,6 +4159,25 @@
      "effort": 0.04461303467282537,
      "saturated": 0.11489285714285713,
      "impact": 3.0055502600407826
+    },
+    "guarded": {
+     "success": 31,
+     "interval": [
+      0.6249690312905765,
+      0.8768390873572685
+     ],
+     "outcomes": {
+      "recovered": 31,
+      "failed": 8,
+      "off_target": 1
+     },
+     "rmse_median": 0.0078200235716421,
+     "max_error_median": 0.029852398830081305,
+     "falls": 8,
+     "recovery_time_median": 0.0,
+     "effort": 0.04169881280622169,
+     "saturated": 0.0693,
+     "impact": 3.18332725426231
     },
     "fault_aware": {
      "success": 32,
@@ -3081,17 +4197,23 @@
      "saturated": 0.0,
      "impact": 2.5582876577467717
     },
-    "rmse_ratio": [
-     1.0466337123251646,
-     1.0238757245004928,
-     1.1033257290030989
-    ],
     "p_holm": 0.0546875
    },
    {
     "scenario": "tilt_bias",
     "trials": 40,
     "p": 1.1641532182693481e-10,
+    "rmse_ratio": [
+     0.030679106552151492,
+     0.024391665085126295,
+     0.04179251755192191
+    ],
+    "p_guarded": 2.0954757928848267e-09,
+    "rmse_ratio_guarded": [
+     0.030196514589464134,
+     0.023373790742664872,
+     0.03860152140399953
+    ],
     "baseline": {
      "success": 6,
      "interval": [
@@ -3111,6 +4233,25 @@
      "saturated": 0.15850714285714287,
      "impact": 3.3436474457893293
     },
+    "guarded": {
+     "success": 6,
+     "interval": [
+      0.07061187676107432,
+      0.29072324495985025
+     ],
+     "outcomes": {
+      "recovered": 6,
+      "failed": 14,
+      "off_target": 20
+     },
+     "rmse_median": 0.07690893473254293,
+     "max_error_median": 0.08476781905125062,
+     "falls": 14,
+     "recovery_time_median": 0.0,
+     "effort": 0.09444190113871279,
+     "saturated": 0.17495714285714287,
+     "impact": 2.9540860250258114
+    },
     "fault_aware": {
      "success": 40,
      "interval": [
@@ -3128,17 +4269,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.030679106552151492,
-     0.024391665085126295,
-     0.04179251755192191
-    ],
     "p_holm": 2.0954757928848267e-09
    },
    {
     "scenario": "message_delay",
     "trials": 40,
     "p": 5.960464477539063e-08,
+    "rmse_ratio": [
+     0.09683000077812771,
+     0.05738619395515542,
+     0.1271959791947303
+    ],
+    "p_guarded": 5.066394805908203e-07,
+    "rmse_ratio_guarded": [
+     1.0010526971284228,
+     0.9891947823731007,
+     1.011535763568264
+    ],
     "baseline": {
      "success": 7,
      "interval": [
@@ -3158,6 +4305,24 @@
      "saturated": 0.22549999999999998,
      "impact": 3.173010900281212
     },
+    "guarded": {
+     "success": 6,
+     "interval": [
+      0.07061187676107432,
+      0.29072324495985025
+     ],
+     "outcomes": {
+      "failed": 34,
+      "recovered": 6
+     },
+     "rmse_median": 0.3655135652348797,
+     "max_error_median": 0.6121246698146863,
+     "falls": 34,
+     "recovery_time_median": 0.0,
+     "effort": 0.3535704989787367,
+     "saturated": 0.52915,
+     "impact": 3.3691245955421287
+    },
     "fault_aware": {
      "success": 32,
      "interval": [
@@ -3176,17 +4341,23 @@
      "saturated": 0.00245,
      "impact": 2.8589348238323122
     },
-    "rmse_ratio": [
-     0.09683000077812771,
-     0.05738619395515542,
-     0.1271959791947303
-    ],
     "p_holm": 1.0132789611816406e-06
    },
    {
     "scenario": "message_loss",
     "trials": 40,
     "p": 0.0009765625,
+    "rmse_ratio": [
+     1.0220897036618195,
+     0.96442985006328,
+     1.0368416407960541
+    ],
+    "p_guarded": 0.015625,
+    "rmse_ratio_guarded": [
+     1.0218754349088564,
+     0.9847469942941943,
+     1.0399118066651556
+    ],
     "baseline": {
      "success": 17,
      "interval": [
@@ -3206,6 +4377,24 @@
      "saturated": 0.24942142857142854,
      "impact": 3.494588615586996
     },
+    "guarded": {
+     "success": 17,
+     "interval": [
+      0.2850939246378106,
+      0.5780493157309589
+     ],
+     "outcomes": {
+      "failed": 23,
+      "recovered": 17
+     },
+     "rmse_median": 0.28963620092499026,
+     "max_error_median": 0.5687354036071712,
+     "falls": 23,
+     "recovery_time_median": 0.0,
+     "effort": 0.2433391129372339,
+     "saturated": 0.34100714285714284,
+     "impact": 3.031551450424983
+    },
     "fault_aware": {
      "success": 28,
      "interval": [
@@ -3224,18 +4413,41 @@
      "saturated": 0.0071285714285714286,
      "impact": 3.1061265431863347
     },
-    "rmse_ratio": [
-     1.0220897036618195,
-     0.96442985006328,
-     1.0368416407960541
-    ],
     "p_holm": 0.015625
    },
    {
     "scenario": "weak_motor",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.9998823500891211,
+     0.9993505117795782,
+     1.0004728041943722
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.9998823500891211,
+     0.9993505117795782,
+     1.0004728041943722
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0014757804975511924,
+     "max_error_median": 0.0018583237697761537,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0018393481143929324,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -3269,17 +4481,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.9998823500891211,
-     0.9993505117795782,
-     1.0004728041943722
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "weak_motor_and_push",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     1.0387510846598664,
+     0.9970478853509469,
+     1.1270108728482402
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0458711191363534,
+     0.9991413151442381,
+     1.1270108728482402
+    ],
     "baseline": {
      "success": 23,
      "interval": [
@@ -3298,6 +4516,24 @@
      "effort": 0.027043227172879835,
      "saturated": 0.06401428571428572,
      "impact": 2.1166703026103066
+    },
+    "guarded": {
+     "success": 23,
+     "interval": [
+      0.42195068426904103,
+      0.7149060753621894
+     ],
+     "outcomes": {
+      "recovered": 23,
+      "failed": 17
+     },
+     "rmse_median": 0.015835184192284586,
+     "max_error_median": 0.05040775078617639,
+     "falls": 17,
+     "recovery_time_median": 0.0,
+     "effort": 0.052733175241734154,
+     "saturated": 0.09107142857142858,
+     "impact": 1.8075557490509906
     },
     "fault_aware": {
      "success": 24,
@@ -3318,18 +4554,41 @@
      "saturated": 3.571428571428572e-05,
      "impact": 2.3174882651368134
     },
-    "rmse_ratio": [
-     1.0387510846598664,
-     0.9970478853509469,
-     1.1270108728482402
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "torque_limit",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.9999660986617037,
+     0.9997927086162716,
+     1.0004299791951354
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.9999660986617037,
+     0.9997927086162716,
+     1.0004299791951354
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0016898468624632916,
+     "max_error_median": 0.002049577511295624,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0018803928092187318,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -3363,18 +4622,41 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.9999660986617037,
-     0.9997927086162716,
-     1.0004299791951354
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "friction",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.9999282941327597,
+     0.9996416623274172,
+     1.0000900533936596
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.9999282941327597,
+     0.9996416623274172,
+     1.0000900533936596
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0014803532757961277,
+     "max_error_median": 0.0018012326007702131,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.001770045649635144,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -3408,18 +4690,41 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.9999282941327597,
-     0.9996416623274172,
-     1.0000900533936596
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "payload",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     0.9999596476670557,
+     0.9999070231412528,
+     1.0000642450750623
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     0.9999596476670557,
+     0.9999070231412528,
+     1.0000642450750623
+    ],
     "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.012296075160368035,
+     "max_error_median": 0.012773259414173491,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0021965060657644217,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "guarded": {
      "success": 40,
      "interval": [
       0.9123783975415363,
@@ -3453,17 +4758,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.9999596476670557,
-     0.9999070231412528,
-     1.0000642450750623
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "lasting_force",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": [
+     1.0002174475906649,
+     0.9999943708677685,
+     1.0005954208966208
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0002174475906649,
+     0.9999943708677685,
+     1.0005954208966208
+    ],
     "baseline": {
      "success": 34,
      "interval": [
@@ -3481,6 +4792,24 @@
      "effort": 0.03102021362272427,
      "saturated": 0.07252142857142857,
      "impact": 3.4759293132879328
+    },
+    "guarded": {
+     "success": 34,
+     "interval": [
+      0.7092767550401498,
+      0.9293881232389256
+     ],
+     "outcomes": {
+      "recovered": 34,
+      "failed": 6
+     },
+     "rmse_median": 0.005322519456780063,
+     "max_error_median": 0.008892931763109449,
+     "falls": 6,
+     "recovery_time_median": 0.0,
+     "effort": 0.04528648166018713,
+     "saturated": 0.08139285714285713,
+     "impact": 3.447641504867518
     },
     "fault_aware": {
      "success": 33,
@@ -3500,17 +4829,23 @@
      "saturated": 0.0008285714285714285,
      "impact": 3.0990047269309455
     },
-    "rmse_ratio": [
-     1.0002174475906649,
-     0.9999943708677685,
-     1.0005954208966208
-    ],
     "p_holm": 1.0
    },
    {
     "scenario": "bias_and_weak_motor",
     "trials": 40,
     "p": 0.0078125,
+    "rmse_ratio": [
+     0.13375148469477588,
+     0.05845188615350911,
+     0.22786618073173007
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0002578275262193,
+     0.9998178344266385,
+     1.0005286399435862
+    ],
     "baseline": {
      "success": 32,
      "interval": [
@@ -3530,6 +4865,23 @@
      "saturated": 0.007328571428571429,
      "impact": 3.1423724846577796
     },
+    "guarded": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.001590585473267939,
+     "max_error_median": 0.0021527399047396745,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.00215230704187243,
+     "saturated": 0.0,
+     "impact": null
+    },
     "fault_aware": {
      "success": 40,
      "interval": [
@@ -3547,17 +4899,23 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.13375148469477588,
-     0.05845188615350911,
-     0.22786618073173007
-    ],
     "p_holm": 0.1015625
    },
    {
     "scenario": "motor_dead",
     "trials": 40,
     "p": 0.03125,
+    "rmse_ratio": [
+     1.9441773239131506,
+     1.0011117595763968,
+     4.113735673035774
+    ],
+    "p_guarded": 0.4375,
+    "rmse_ratio_guarded": [
+     1.9441773239131506,
+     1.0011117595763968,
+     4.113735673035774
+    ],
     "baseline": {
      "success": 30,
      "interval": [
@@ -3575,6 +4933,24 @@
      "effort": 0.05235400370207442,
      "saturated": 0.14827857142857143,
      "impact": 2.703337946474425
+    },
+    "guarded": {
+     "success": 30,
+     "interval": [
+      0.5980603845146479,
+      0.8581288142561201
+     ],
+     "outcomes": {
+      "recovered": 30,
+      "failed": 10
+     },
+     "rmse_median": 0.0021879710235052034,
+     "max_error_median": 0.003467619377859528,
+     "falls": 10,
+     "recovery_time_median": 0.0,
+     "effort": 0.0704037358288054,
+     "saturated": 0.14950714285714284,
+     "impact": 2.7288089911747777
     },
     "fault_aware": {
      "success": 36,
@@ -3594,17 +4970,15 @@
      "saturated": 0.005742857142857142,
      "impact": 2.8058190204460303
     },
-    "rmse_ratio": [
-     1.9441773239131506,
-     1.0011117595763968,
-     4.113735673035774
-    ],
     "p_holm": 0.34375
    },
    {
     "scenario": "hard_push",
     "trials": 40,
     "p": 1.0,
+    "rmse_ratio": null,
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": null,
     "baseline": {
      "success": 0,
      "interval": [
@@ -3621,6 +4995,23 @@
      "effort": 0.2258309114743668,
      "saturated": 0.5856928571428571,
      "impact": 3.5163566282089547
+    },
+    "guarded": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "failed": 40
+     },
+     "rmse_median": 0.41647110444567625,
+     "max_error_median": 0.6258756261301268,
+     "falls": 40,
+     "recovery_time_median": null,
+     "effort": 0.3572499770000111,
+     "saturated": 0.6674,
+     "impact": 3.382072007009886
     },
     "fault_aware": {
      "success": 0,
@@ -3639,13 +5030,23 @@
      "saturated": 0.006107142857142858,
      "impact": 3.2983365167624528
     },
-    "rmse_ratio": null,
     "p_holm": 1.0
    },
    {
     "scenario": "noise_and_push",
     "trials": 40,
     "p": 0.03125,
+    "rmse_ratio": [
+     0.8113854875368329,
+     0.49330663638896644,
+     0.8984956960484978
+    ],
+    "p_guarded": 1.0,
+    "rmse_ratio_guarded": [
+     1.0245292048045143,
+     0.9861589843768324,
+     1.06617972435428
+    ],
     "baseline": {
      "success": 26,
      "interval": [
@@ -3665,6 +5066,24 @@
      "saturated": 0.11409285714285715,
      "impact": 3.4370781396777135
     },
+    "guarded": {
+     "success": 27,
+     "interval": [
+      0.5201774606620777,
+      0.7991549784774601
+     ],
+     "outcomes": {
+      "recovered": 27,
+      "failed": 13
+     },
+     "rmse_median": 0.010139407839298124,
+     "max_error_median": 0.03620524690232016,
+     "falls": 13,
+     "recovery_time_median": 0.0,
+     "effort": 0.09036579258975172,
+     "saturated": 0.16407857142857143,
+     "impact": 3.4249092847007643
+    },
     "fault_aware": {
      "success": 32,
      "interval": [
@@ -3683,17 +5102,23 @@
      "saturated": 0.0,
      "impact": 2.550000902657028
     },
-    "rmse_ratio": [
-     0.8113854875368329,
-     0.49330663638896644,
-     0.8984956960484978
-    ],
     "p_holm": 0.34375
    },
    {
     "scenario": "tilt_bias_and_payload",
     "trials": 40,
     "p": 7.275957614183426e-12,
+    "rmse_ratio": [
+     0.2120260453432969,
+     0.1730659478570217,
+     0.25115242007149025
+    ],
+    "p_guarded": 1.382431946694851e-10,
+    "rmse_ratio_guarded": [
+     0.21297331281066015,
+     0.16621455410483016,
+     0.25276946755117824
+    ],
     "baseline": {
      "success": 2,
      "interval": [
@@ -3713,6 +5138,25 @@
      "saturated": 0.06653571428571428,
      "impact": 3.5197754357037487
     },
+    "guarded": {
+     "success": 2,
+     "interval": [
+      0.01382066726155863,
+      0.16503877495105868
+     ],
+     "outcomes": {
+      "off_target": 32,
+      "failed": 6,
+      "recovered": 2
+     },
+     "rmse_median": 0.05705186767651702,
+     "max_error_median": 0.0641452851746531,
+     "falls": 6,
+     "recovery_time_median": 1.3159999999999998,
+     "effort": 0.04162818708601502,
+     "saturated": 0.06747142857142857,
+     "impact": 3.118373042323414
+    },
     "fault_aware": {
      "success": 40,
      "interval": [
@@ -3730,11 +5174,6 @@
      "saturated": 0.0,
      "impact": null
     },
-    "rmse_ratio": [
-     0.2120260453432969,
-     0.1730659478570217,
-     0.25115242007149025
-    ],
     "p_holm": 1.382431946694851e-10
    }
   ],
@@ -3742,6 +5181,16 @@
    {
     "scenario": "push",
     "baseline": {
+     "held": [
+      31.972667037709243,
+      107.20865640147989
+     ],
+     "lost": [
+      75.38708124688301,
+      109.9256022345685
+     ]
+    },
+    "guarded": {
      "held": [
       31.972667037709243,
       107.20865640147989
@@ -3774,6 +5223,13 @@
       0.36308498705675885
      ]
     },
+    "guarded": {
+     "held": [
+      0.09506814216174775,
+      0.3891915659430055
+     ],
+     "lost": null
+    },
     "fault_aware": {
      "held": [
       0.09506814216174775,
@@ -3794,6 +5250,16 @@
       0.09926646594385154
      ]
     },
+    "guarded": {
+     "held": [
+      0.02227565304935848,
+      0.09926646594385154
+     ],
+     "lost": [
+      0.025141063656510948,
+      0.09149051729316872
+     ]
+    },
     "fault_aware": {
      "held": [
       0.02227565304935848,
@@ -3805,6 +5271,16 @@
    {
     "scenario": "tilt_bias",
     "baseline": {
+     "held": [
+      0.043724897025982534,
+      0.05722911427959836
+     ],
+     "lost": [
+      0.06356632215670566,
+      0.19853991669144191
+     ]
+    },
+    "guarded": {
      "held": [
       0.043724897025982534,
       0.05722911427959836
@@ -3834,6 +5310,16 @@
       0.015958034361786482
      ]
     },
+    "guarded": {
+     "held": [
+      0.005178517783530855,
+      0.006888531590631306
+     ],
+     "lost": [
+      0.007582858328397235,
+      0.015958034361786482
+     ]
+    },
     "fault_aware": {
      "held": [
       0.005178517783530855,
@@ -3857,6 +5343,16 @@
       0.9412481536152074
      ]
     },
+    "guarded": {
+     "held": [
+      0.4339240362005944,
+      0.6713124124572302
+     ],
+     "lost": [
+      0.6380024561247473,
+      0.9412481536152074
+     ]
+    },
     "fault_aware": {
      "held": [
       0.4339240362005944,
@@ -3871,6 +5367,16 @@
    {
     "scenario": "lasting_force",
     "baseline": {
+     "held": [
+      8.180097968811864,
+      22.02373204340725
+     ],
+     "lost": [
+      22.328460784354,
+      29.83419115683223
+     ]
+    },
+    "guarded": {
      "held": [
       8.180097968811864,
       22.02373204340725
@@ -3903,6 +5409,16 @@
       0.09956567319698563
      ]
     },
+    "guarded": {
+     "held": [
+      0.0005540655883882994,
+      0.11893733321850815
+     ],
+     "lost": [
+      0.008510230089742986,
+      0.09956567319698563
+     ]
+    },
     "fault_aware": {
      "held": [
       0.0005540655883882994,
@@ -3917,6 +5433,13 @@
    {
     "scenario": "hard_push",
     "baseline": {
+     "held": null,
+     "lost": [
+      131.70015248743036,
+      239.99552184176457
+     ]
+    },
+    "guarded": {
      "held": null,
      "lost": [
       131.70015248743036,

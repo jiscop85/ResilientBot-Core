@@ -1,6 +1,6 @@
 # Fault models
 
-A scenario file lists faults. The seed of a trial draws every open choice: severity, sign, place, start and duration. The same seed gives both controllers the same choices.
+A scenario file lists faults. The seed of a trial draws every open choice: severity, sign, place, start and duration. The same seed gives all controllers the same choices.
 
 | `kind` | Effect | Severity | Where it acts |
 | --- | --- | --- | --- |

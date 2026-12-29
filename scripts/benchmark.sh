@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The complete evaluation: development trials, training of the learned detector, held-out trials, report and figures.
-# About an hour and a half on two cores. TRIALS and JOBS can be set from outside.
+# About two hours on two cores. TRIALS and JOBS can be set from outside.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 RB=build/runtime-rust/release/resilientbot

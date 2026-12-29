@@ -26,7 +26,8 @@ MODELS = {"joint": "Smart joint", "cartpole": "Inverted pendulum", "biped": "Sta
 UNIT = {"joint": "rad", "cartpole": "m", "biped": "m"}
 DETECTORS = ["threshold", "residual", "statistical", "learned"]
 CAUSE_GROUP = {"sensor": "sensor", "comm": "link", "actuator": "drive", "friction": "drive", "saturation": "drive", "external": "load", "payload": "load"}
-INK, SOFT, GRID, BASE, AWARE = "#16202b", "#5b6b7b", "#dfe5ea", "#8494a4", "#d9640f"
+INK, SOFT, GRID, BASE, GUARD, AWARE = "#16202b", "#5b6b7b", "#dfe5ea", "#a3b0bd", "#2f6fb0", "#d9640f"
+KEYS = ["baseline", "guarded", "fault_aware"]
 COLOURS = {"threshold": "#8494a4", "residual": "#d9640f", "statistical": "#2f6fb0", "learned": "#2c8a5b"}
 plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans", "text.color": INK, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": INK,
                      "axes.edgecolor": GRID, "grid.color": GRID, "axes.spines.top": False, "axes.spines.right": False, "axes.titlelocation": "left",
@@ -46,16 +47,19 @@ def reports(model, split="test"):
 
 
 def compare(rows):
-    """One line per scenario: both controllers on the same seeds."""
+    """One line per scenario: all controllers on the same seeds, the fault-aware one tested against each of the others."""
     names, out = list(dict.fromkeys(r["scenario"] for r in rows)), []
     for name in names:
-        pair = [sorted((r for r in rows if r["scenario"] == name and r["controller"] == c), key=lambda r: r["seed"]) for c in ("baseline", "fault_aware")]
-        a, b = pair
-        if [r["seed"] for r in a] != [r["seed"] for r in b]:
+        by = {c: sorted((r for r in rows if r["scenario"] == name and r["controller"] == c), key=lambda r: r["seed"]) for c in KEYS}
+        if len({tuple(r["seed"] for r in rs) for rs in by.values()}) != 1:
             raise ValueError(f"{name}: the trials are not paired")
-        both = [i for i in range(len(a)) if a[i]["failed_at"] is None and b[i]["failed_at"] is None]
-        line = {"scenario": name, "trials": len(a), "p": mcnemar([r["success"] for r in a], [r["success"] for r in b])}
-        for key, rs in (("baseline", a), ("fault_aware", b)):
+        line = {"scenario": name, "trials": len(by["baseline"])}
+        aware = by["fault_aware"]
+        for other, p, ratio in (("baseline", "p", "rmse_ratio"), ("guarded", "p_guarded", "rmse_ratio_guarded")):
+            line[p] = mcnemar([r["success"] for r in by[other]], [r["success"] for r in aware])
+            both = [(x["rmse"], y["rmse"]) for x, y in zip(by[other], aware, strict=True) if x["failed_at"] is None and y["failed_at"] is None]
+            line[ratio] = median_ratio(*zip(*both, strict=True)) if len(both) >= 5 else None
+        for key, rs in by.items():
             times = [r["recovery_time"] for r in rs if r["recovery_time"] is not None]
             k = sum(r["success"] for r in rs)
             line[key] = {"success": k, "interval": wilson(k, len(rs)), "outcomes": dict(Counter(r["outcome"] for r in rs)),
@@ -63,10 +67,10 @@ def compare(rows):
                          "falls": sum(r["failed_at"] is not None for r in rs), "recovery_time_median": float(np.median(times)) if times else None,
                          "effort": float(np.mean([r["effort"] for r in rs])), "saturated": float(np.mean([r["saturated"] for r in rs])),
                          "impact": float(np.mean([r["impact"] for r in rs if r["failed_at"] is not None])) if any(r["failed_at"] is not None for r in rs) else None}
-        line["rmse_ratio"] = median_ratio([a[i]["rmse"] for i in both], [b[i]["rmse"] for i in both]) if len(both) >= 5 else None
         out.append(line)
-    for line, p in zip(out, holm([x["p"] for x in out]), strict=True):
-        line["p_holm"] = float(p)
+    for name, corrected in (("p", "p_holm"), ("p_guarded", "p_guarded")):
+        for line, p in zip(out, holm([x[name] for x in out]), strict=True):
+            line[corrected] = float(p)
     return out
 
 
@@ -133,15 +137,16 @@ def diagnosis(rows, judged):
 
 
 def success_figure(summary):
-    fig, axes = plt.subplots(1, 3, figsize=(15, 6.6), gridspec_kw={"wspace": 0.8})
+    fig, axes = plt.subplots(1, 3, figsize=(15, 8.6), gridspec_kw={"wspace": 0.8})
     for ax, (model, title) in zip(axes, MODELS.items(), strict=True):
         lines = summary[model]["scenarios"]
         for y, line in enumerate(lines):
-            for key, colour, shift in (("baseline", BASE, -0.17), ("fault_aware", AWARE, 0.17)):
+            for key, colour, shift in (("baseline", BASE, -0.24), ("guarded", GUARD, 0.0), ("fault_aware", AWARE, 0.24)):
                 k, (lo, hi) = line[key]["success"], line[key]["interval"]
                 ax.plot([100 * lo, 100 * hi], [y + shift] * 2, color=colour, lw=1.6, solid_capstyle="round")
                 ax.plot(100 * k / line["trials"], y + shift, "o", color=colour, ms=5.5)
-        ax.set_yticks(range(len(lines)), [x["scenario"].replace("_", " ") + (" *" if x["p_holm"] < 0.05 else "") for x in lines])
+        marks = [" *" * (x["p_holm"] < 0.05) + " +" * (x["p_guarded"] < 0.05) for x in lines]
+        ax.set_yticks(range(len(lines)), [x["scenario"].replace("_", " ") + m for x, m in zip(lines, marks, strict=True)])
         ax.set_ylim(len(lines) - 0.4, -0.6)
         ax.set_xlim(-4, 104)
         ax.set_xlabel("trials that recover (%)")
@@ -149,10 +154,11 @@ def success_figure(summary):
         ax.grid(axis="x", lw=0.7)
         ax.tick_params(length=0)
     axes[0].plot([], [], "o-", color=BASE, label="conventional controller")
+    axes[0].plot([], [], "o-", color=GUARD, label="with the usual sensor checks")
     axes[0].plot([], [], "o-", color=AWARE, label="with diagnosis and recovery")
     n = summary["joint"]["scenarios"][0]["trials"]
-    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.03, 1.0), ncol=2, frameon=False)
-    fig.text(0.97, 0.965, f"{n} paired held-out trials per scenario, 95 % intervals, * p < 0.05 after Holm's correction", ha="right", color=SOFT, fontsize=9)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.03, 1.0), ncol=3, frameon=False)
+    fig.text(0.97, 0.955, f"{n} paired held-out trials, 95 % intervals. Difference to conventional *, to guarded +: p < 0.05 (Holm)", ha="right", color=SOFT, fontsize=9)
     fig.savefig(MEDIA / "success.png", dpi=140, bbox_inches="tight", pad_inches=0.15)
     plt.close(fig)
 
@@ -213,6 +219,18 @@ def ratio(x):
     return "–" if x is None else f"{x[0]:.2f} ({x[1]:.2f}–{x[2]:.2f})"
 
 
+def guard_overview(summary):
+    """What remains of the gain when the conventional controller gets the usual sensor checks."""
+    lines = [(MODELS[m], x) for m in MODELS for x in summary[m]["scenarios"]]
+    better = [(m, x) for m, x in lines if x["p_guarded"] < 0.05 and x["fault_aware"]["success"] > x["guarded"]["success"]]
+    worse = [(m, x) for m, x in lines if x["p_guarded"] < 0.05 and x["fault_aware"]["success"] < x["guarded"]["success"]]
+    fewer = [(m, x) for m, x in lines if x["fault_aware"]["success"] < x["guarded"]["success"]]
+    names = lambda xs: "; ".join(f"{m.lower()} {x['scenario']} ({x['guarded']['success']} → {x['fault_aware']['success']} of {x['trials']})" for m, x in xs) or "none"  # noqa: E731
+    return ["Against the conventional controller with sensor checks (guarded):", "",
+            f"- Significantly better in {len(better)}: {names(better)}.", f"- Significantly worse in {len(worse)}: {names(worse)}.",
+            f"- Fewer successes, significant or not: {names(fewer)}.", ""]
+
+
 def p_value(p):
     return "< 0.001" if p < 0.001 else f"{p:.3f}"
 
@@ -222,11 +240,11 @@ def limits(rows):
     out = []
     for name in dict.fromkeys(r["scenario"] for r in rows):
         line = {"scenario": name}
-        for key in ("baseline", "fault_aware"):
+        for key in KEYS:
             rs = [r for r in rows if r["scenario"] == name and r["controller"] == key and len(r["faults"]) == 1 and r["faults"][0]["kind"] != "sensor_freeze"]
             good, bad = ([abs(r["faults"][0]["severity"]) for r in rs if r["success"] is won] for won in (True, False))
             line[key] = {"held": [min(good), max(good)] if good else None, "lost": [min(bad), max(bad)] if bad else None}
-        if any(line[k]["lost"] for k in ("baseline", "fault_aware")):
+        if any(line[k]["lost"] for k in KEYS):
             out.append(line)
     return out
 
@@ -261,18 +279,20 @@ def overview(summary):
 def write_report(summary):
     out = ["# Results of the held-out evaluation", "",
            "Written by `python -m resilientbot.analysis report`. Success criteria: `benchmarks/criteria.json`, fixed before this run. "
-           "Every line compares both controllers on the same robots, missions, faults and random numbers. p: exact McNemar test, Holm-corrected within each robot. "
-           "RMSE ratio: fault-aware / conventional, median over pairs in which neither fell, with a bootstrap interval; below 1 is better. "
+           "Every line compares three controllers on the same robots, missions, faults and random numbers: conventional, guarded (conventional with the usual sensor checks, "
+           "added later, see `benchmarks/README.md`) and fault-aware. p: exact McNemar test, fault-aware against the other one, Holm-corrected within each robot. "
+           "RMSE ratio: fault-aware / other controller, median over pairs in which neither fell, with a bootstrap interval; below 1 is better. "
            "A recovery time of 0 means that the error never left the allowed band. Falls: the pole or robot fell, or the joint or cart left its range.", "",
-           *overview(summary)]
+           *overview(summary), *guard_overview(summary)]
     for model, title in MODELS.items():
         s = summary[model]
         out += [f"## {title}", "", table(
-            ["Scenario", "Conventional", "Fault-aware", "p", "RMSE ratio", f"Largest error, {UNIT[model]}", "Recovery time, s", "Falls"],
-            [[x["scenario"], f"{x['baseline']['success']}/{x['trials']}", f"{x['fault_aware']['success']}/{x['trials']}", p_value(x["p_holm"]), ratio(x["rmse_ratio"]),
-              f"{x['baseline']['max_error_median']:.3f} / {x['fault_aware']['max_error_median']:.3f}",
-              " / ".join("–" if x[k]["recovery_time_median"] is None else f"{x[k]['recovery_time_median']:.2f}" for k in ("baseline", "fault_aware")),
-              f"{x['baseline']['falls']} / {x['fault_aware']['falls']}"] for x in s["scenarios"]]), "",
+            ["Scenario", "Conventional", "Guarded", "Fault-aware", "p, conventional", "p, guarded", "RMSE ratio, conventional", "RMSE ratio, guarded",
+             f"Largest error, {UNIT[model]}", "Recovery time, s", "Falls"],
+            [[x["scenario"], *(f"{x[k]['success']}/{x['trials']}" for k in KEYS), p_value(x["p_holm"]), p_value(x["p_guarded"]), ratio(x["rmse_ratio"]),
+              ratio(x["rmse_ratio_guarded"]), " / ".join(f"{x[k]['max_error_median']:.3f}" for k in KEYS),
+              " / ".join("–" if x[k]["recovery_time_median"] is None else f"{x[k]['recovery_time_median']:.2f}" for k in KEYS),
+              " / ".join(str(x[k]["falls"]) for k in KEYS)] for x in s["scenarios"]]), "",
             table(["Detector", "Recall", "Precision", "Trials with a false alarm", "Median delay, ms", "90 % within, ms"],
                   [[n, f"{100 * d['recall']:.1f} %", f"{100 * d['precision']:.1f} %", f"{d['false_alarm_trials']} of {d['trials']}", f"{1000 * d['delay_median']:.0f}",
                     f"{1000 * d['delay_p90']:.0f}"] for n, d in s["detection"].items()]), "",
@@ -285,8 +305,8 @@ def write_report(summary):
     out += ["## Where the limits are", "", "Severities of the held-out trials that each controller mastered and lost, for scenarios with one fault and at least one loss. "
             "Units: `docs/FAULT_MODELS.md`. Overlapping ranges mean that something else also decides, for example direction or moment. This table describes the "
             "trials afterwards, it was not part of the plan.", "",
-            table(["Robot", "Scenario", "Conventional: mastered", "lost", "Fault-aware: mastered", "lost"],
-                  [[MODELS[m], x["scenario"], *(spread(x[c][k]) for c in ("baseline", "fault_aware") for k in ("held", "lost"))]
+            table(["Robot", "Scenario", "Conventional: mastered", "lost", "Guarded: mastered", "lost", "Fault-aware: mastered", "lost"],
+                  [[MODELS[m], x["scenario"], *(spread(x[c][k]) for c in KEYS for k in ("held", "lost"))]
                    for m in MODELS for x in summary[m]["limits"]]), ""]
     r = summary["host"]
     out += ["## Cost on the host", "", f"{r['machine']}. Wall-clock times, no real-time guarantee.", "",

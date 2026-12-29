@@ -1,4 +1,4 @@
-"""Run one scenario with both controllers and plot what happens.
+"""Run one scenario with all controllers and plot what happens.
 
     python examples/compare.py examples/two_faults.json gyro_then_motor --seed 1001
     python examples/compare.py biped tilt_bias --seed 1004
@@ -32,7 +32,7 @@ def main():
     p.add_argument("--out", type=Path, default=Path("compare.png"))
     a = p.parse_args()
     fig, axes = plt.subplots(2, 1, figsize=(8, 5), sharex=True)
-    for controller, colour in (("baseline", "#8593a5"), ("fault_aware", "#d9630f")):
+    for controller, colour in (("baseline", "#a3b0bd"), ("guarded", "#2f6fb0"), ("fault_aware", "#d9630f")):
         print(f"--- {controller}")
         x, changes = trial(a.suite, a.scenario, a.seed, controller)
         position = [y[0] for y in x["y"]]

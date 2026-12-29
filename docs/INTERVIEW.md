@@ -4,7 +4,7 @@ For presenting and defending this project. The short answers are a start; the li
 
 ## In one minute
 
-"A robot that trusts a broken sensor can fall although its motors are fine. This project measures how much a robot gains when it diagnoses such faults and works around them. Rust runs the experiment and decides, C++ controls and diagnoses at 500 Hz, Python simulates in MuJoCo. I compare it with the same controller without diagnosis on 2280 held-out pairs of trials. It is significantly better in 15 of 57 scenarios, mostly sensor faults, and in none significantly worse. It hardly helps against pushes and torque limits, and it is simulation only."
+"A robot that trusts a broken sensor can fall although its motors are fine. This project measures how much a robot gains when it diagnoses such faults and works around them. Rust runs the experiment and decides, C++ controls and diagnoses at 500 Hz, Python simulates in MuJoCo. I compare three versions of one controller on 57 held-out scenarios. Against the unprotected one, diagnosis is significantly better in 15. Against one with the usual sensor checks it is still better in 8: offsets on sensors without a twin, and late or lost messages. With redundant encoders the simple checks are enough. It is simulation only."
 
 If asked about your part, say it as it is: goals, priorities, decisions and ownership are yours; method, code, experiments and text were developed together with Claude, an AI model. Everything on this page should be something you can explain without help. The exercises at the end are for that.
 
@@ -24,13 +24,15 @@ If asked about your part, say it as it is: goals, priorities, decisions and owne
 
 **Is a learned detector better?** For the joint equal, for the pendulum worse than residuals (71 against 88 %), for the biped slightly more recall (77 against 74 %) but slower. It is a small softmax regression on development data. A larger model was not tried.
 
-**Is the baseline fair?** Same gains, filters and limits. But it has no sensor voting. An engineer would add that first, so part of the gain over this baseline is cheap to get. That is the first criticism to expect, and it is right.
+**Is the baseline fair?** There are two. The conventional one trusts everything, which nobody should do, and it makes the gain look large. The guarded one adds the usual checks, and about half of the significant gains disappear. That comparison is the honest one. It was added after the first evaluation, which the documents say. A baseline with delay compensation is still missing.
+
+**So is the diagnosis worth its complexity?** For a joint with two encoders: hardly for staying safe, but for precision under load. For a pendulum or biped with one tilt sensor: yes, 6 against 40 of 40 trials with an offset.
 
 **What is guaranteed?** Nothing in the strict sense. The LQR is stable for the linearised healthy model. The start-state map is a sampled region, no proof. Switching between modes has no stability proof.
 
 **Why does the biped still fall?** A push of 0.1 to 0.15 s can move the capture point out of the feet; the first losses are at 75 N, the hardest push survived was 107 N. Beyond the feet only a step helps, and this robot cannot step. Foot forces are clipped and not optimised, which loses some margin before that.
 
-**What would you do next?** A baseline with voting, foot forces from a quadratic program, a step after strong pushes, slowly growing faults, then logs from a real joint. → [METHOD.md](METHOD.md)
+**What would you do next?** A baseline with delay compensation, foot forces from a quadratic program, a step after strong pushes, slowly growing faults, then logs from a real joint. → [METHOD.md](METHOD.md)
 
 **What went wrong on the way?** A frozen encoder first made the healthy one look faulty. The rule against the torque limit first did worse than no rule. The fall prediction first gave up on trials that could be saved. All three were found in development trials with paired seeds.
 
@@ -39,10 +41,10 @@ If asked about your part, say it as it is: goals, priorities, decisions and owne
 | | |
 | --- | --- |
 | Control rate | 500 Hz in simulated time |
-| Control answer, median | 43 / 46 / 86 µs (joint / pendulum / biped) |
-| Held-out trials | 4560, that is 40 pairs in 57 scenarios |
+| Control answer, median | 40 / 44 / 86 µs (joint / pendulum / biped) |
+| Held-out trials | 6840, that is 40 seeds in 57 scenarios with three controllers |
 | Observation loss the biped survives | up to 77 % in all trials, from 80 % on in none |
-| Observation delay the biped survives | up to 13 ms, conventional up to 7.6 ms |
+| Observation delay the biped survives | up to 13 ms, the other two up to about 7 ms |
 
 ## Exercises
 

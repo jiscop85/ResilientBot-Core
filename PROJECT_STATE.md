@@ -6,7 +6,7 @@ Version 0.1.0, 2026-12-29.
 
 - Runtime (Rust), control engine (C++) and simulation (Python, MuJoCo) as three processes, protocol version 1.
 - Joint, inverted pendulum, standing biped; 13 kinds of faults; recovery state machine and controlled stop.
-- Held-out evaluation, 40 pairs for each of 57 scenarios: [results/REPORT.md](results/REPORT.md). The code of runtime, control engine and simulation was fixed in commit `7e21d4e` before it ran.
+- Held-out evaluation of three controllers, 40 trials for each of 57 scenarios: [results/REPORT.md](results/REPORT.md). Conventional and fault-aware were fixed in commit `7e21d4e`, guarded in `05b75ff`, each before its run.
 - Figures, film, documents, tests, CI.
 
 ## Rules for the next version
@@ -16,7 +16,7 @@ Version 0.1.0, 2026-12-29.
 
 ## Next, by expected value
 
-1. A stronger baseline: voting between twin sensors and a disturbance observer without diagnosis.
+1. Delay compensation and a disturbance observer for the guarded baseline, to see what is left for diagnosis then.
 2. Biped: foot forces from a quadratic program with the limits inside, then one step after a strong push.
 3. Slowly growing faults.
 4. Observation delay above 13 ms and loss above 77 % on the biped: gains that depend on the measured age of the state.

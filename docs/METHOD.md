@@ -2,27 +2,29 @@
 
 ## Question
 
-Does a controller that diagnoses faults and compensates them complete more missions than the same controller without that ability, and what does it cost when nothing is wrong?
+Does a controller that diagnoses faults and compensates them complete more missions than the same controller without that ability? How much of the gain would simple sensor checks give already? And what does it cost when nothing is wrong?
 
 ## Design
 
-- **Pairs.** One seed defines a robot (true masses, friction, sensor offsets), a mission, all sensor noise and all fault properties. Both controllers face the same seed. A test checks that sensors, mission and faults are identical until the fault starts.
-- **Baseline.** The same C++ program with fault handling switched off: same gains, filters and limits. It fuses all sensors, including both encoders of the joint, but never rejects or corrects one. A baseline with simple voting or a fixed disturbance observer would be stronger. That comparison is missing.
-- **Two separate seed ranges.** Everything was tuned on seeds from 1000 on. The held-out trials use seeds from 900000 on, 40 pairs for each of 57 scenarios, 4560 trials in total.
+- **Pairs.** One seed defines a robot (true masses, friction, sensor offsets), a mission, all sensor noise and all fault properties. All controllers face the same seed. A test checks that sensors, mission and faults are identical until the fault starts.
+- **Conventional controller.** The same C++ program with fault handling switched off: same gains, filters and limits. It fuses all sensors, including both encoders of the joint, but never rejects or corrects one.
+- **Guarded controller.** The conventional one that ignores values more than 5 σ off and values that stand still. If no twin sensor supports the prediction, an ignored sensor is believed again after 24 ms. It was added after the evaluation of the other two, because the conventional controller alone made the gain look larger than an engineer would find it. It was tuned on development seeds only and committed before its held-out run ([benchmarks/README.md](../benchmarks/README.md)). It has no delay compensation and no disturbance observer.
+- **No change afterwards.** Adding the guarded controller did not change the other two: 342 repetitions of held-out trials gave identical numbers.
+- **Two separate seed ranges.** Everything was tuned on seeds from 1000 on. The held-out trials use seeds from 900000 on, 40 trials for each of 57 scenarios and three controllers, 6840 in total.
 - **Harder test.** Most held-out severities reach beyond the development ranges. Six scenarios with two faults at once were not run during development.
 - **Criteria first.** `benchmarks/criteria.json` was committed before the first held-out trial and has not changed. The same holds for the runtime, the control engine and the simulation. After the evaluation only a visible neck without mass was added to the biped, plus `--help` and support for own scenario files in the command line. A trial before and after gave identical numbers.
 
 ## What counts
 
-A trial succeeds when the robot never fell, did not end in a controlled stop, and follows the full mission again over the last 2 s ([limits](../benchmarks/criteria.json)). A controlled stop is a safe end but not a success. This is strict for the fault-aware system, because the baseline cannot stop.
+A trial succeeds when the robot never fell, did not end in a controlled stop, and follows the full mission again over the last 2 s ([limits](../benchmarks/criteria.json)). A controlled stop is a safe end but not a success. This is strict for the fault-aware system, because the others cannot stop.
 
 Also reported: RMSE and largest error, final error, time until the error is back in the allowed band, falls, impact speed, control effort, share of time at the limit, detection delay, latency and memory. `results/trials.csv` has one line per trial.
 
 ## Statistics
 
 - Share of successes: Wilson interval, 95 %.
-- Difference between controllers: exact McNemar test on the pairs, Holm correction over all scenarios of one robot.
-- Error: median of the paired ratios with a bootstrap interval, only over pairs in which neither controller fell. Pairs with a fall would compare a tracking error with a crash. This leaves out the cases in which the baseline does worst.
+- Difference between controllers: exact McNemar test on the pairs, fault-aware against each of the other two, Holm correction over all scenarios of one robot. The two comparisons are not corrected for each other.
+- Error: median of the paired ratios with a bootstrap interval, only over pairs in which neither controller fell. Pairs with a fall would compare a tracking error with a crash. This leaves out the cases in which the weaker controllers do worst.
 - With 40 pairs, a difference of less than about six discordant trials cannot become significant, and after correction it takes more. "Not significant" does not mean "equal".
 
 ## Detection
@@ -49,4 +51,4 @@ Nothing here has been run on hardware, certified, or tested for hard real time.
 
 ## Run it again
 
-`scripts/benchmark.sh` repeats everything and takes about an hour and a half on two cores. The compressed raw reports of the published run are in `results/raw/`. Results are identical only with the same versions and processor type, because floating-point libraries differ.
+`scripts/benchmark.sh` repeats everything and takes about two hours on two cores. The compressed raw reports of the published run are in `results/raw/`. Results are identical only with the same versions and processor type, because floating-point libraries differ.

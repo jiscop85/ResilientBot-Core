@@ -114,7 +114,8 @@ def test_help_and_the_example_with_its_own_scenario_file(tmp_path):
 
 @pytest.mark.parametrize("trial", [
     ("joint", "encoder_bias", 900000, "fault_aware"), ("joint", "friction", 900001, "baseline"), ("cartpole", "gyro_bias", 900002, "fault_aware"),
-    ("cartpole", "weak_motor", 900003, "fault_aware"), ("biped", "tilt_bias", 900004, "fault_aware"), ("biped", "message_delay", 900005, "fault_aware")])
+    ("cartpole", "weak_motor", 900003, "fault_aware"), ("biped", "tilt_bias", 900004, "fault_aware"), ("biped", "message_delay", 900005, "fault_aware"),
+    ("biped", "encoder_bias", 900006, "guarded")])
 def test_published_trials_can_be_repeated(runtime, trial):
     with (ROOT / "results/trials.csv").open(newline="") as f:
         row = next(r for r in csv.DictReader(f) if (r["model"], r["scenario"], int(r["seed"]), r["controller"]) == trial)

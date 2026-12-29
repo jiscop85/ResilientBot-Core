@@ -35,7 +35,7 @@ The three processes run in lockstep. A slow computer makes a trial longer but ne
 - **Lines of JSON over pipes, not sockets or shared memory.** A whole tick takes a fraction of a millisecond for the joint, most of it physics. In return every message can be read, stored and tested. For a robot this would be the first thing to replace.
 - **No Tokio.** Lockstep has one question open at a time. One reader thread per worker and a receive with a deadline are enough; an async runtime would add a dependency without a use for it.
 - **Diagnosis in C++, decisions in Rust.** Diagnosis needs the filters at full rate. The decision what to do about it is a small state machine that is tested without any robot.
-- **The baseline is the same code with fault handling switched off.** Both controllers share gains, filters and limits, so a difference cannot come from tuning one of them better.
+- **All controllers are the same code.** Conventional, guarded and fault-aware share gains, filters and limits, so a difference cannot come from tuning one of them better.
 - **The learned detector is not in the loop.** It is evaluated on the same trials. As long as it has not been shown to be better, nothing depends on it.
 
 ## Where to change what
