@@ -78,7 +78,7 @@ The three are separate processes with a [versioned protocol](protocol/PROTOCOL.m
 
 Tested on Ubuntu 24.04, x86_64, CPU only. On Windows, WSL 2 with Ubuntu 24.04 should work the same way but was not tested.
 
-Needed: Python 3.11 or newer, a C++20 compiler, CMake 3.22, and [Rust](https://rustup.rs) 1.82 or newer.
+Needed: Python 3.11 or newer, a C++20 compiler, CMake 3.22 or newer, and a recent stable [Rust](https://rustup.rs) (developed with 1.97, 1.82 is the declared minimum but was not tested).
 
 ```bash
 sudo apt-get install -y build-essential cmake libeigen3-dev nlohmann-json3-dev libgtest-dev
