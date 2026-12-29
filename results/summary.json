@@ -1,0 +1,4359 @@
+{
+ "host": {
+  "machine": "x86_64, Linux, Python 3.13.18",
+  "joint": {
+   "control_median": 42.6315,
+   "control_p99": 108.7385,
+   "tick_median": 138.4615,
+   "tick_p99": 323.504,
+   "memory": {
+    "runtime": 9.78515625,
+    "simulation": 66.81640625,
+    "control": 4.14453125
+   },
+   "cpu_seconds": {
+    "simulation": 601.5899999999999,
+    "control": 208.82
+   }
+  },
+  "cartpole": {
+   "control_median": 46.359500000000004,
+   "control_p99": 116.8545,
+   "tick_median": 152.6755,
+   "tick_p99": 355.7435,
+   "memory": {
+    "runtime": 11.28125,
+    "simulation": 66.65234375,
+    "control": 4.28125
+   },
+   "cpu_seconds": {
+    "simulation": 926.2,
+    "control": 331.53
+   }
+  },
+  "biped": {
+   "control_median": 86.0695,
+   "control_p99": 143.1705,
+   "tick_median": 581.981,
+   "tick_p99": 733.2239999999999,
+   "memory": {
+    "runtime": 11.28515625,
+    "simulation": 69.99609375,
+    "control": 4.09375
+   },
+   "cpu_seconds": {
+    "simulation": 2345.02,
+    "control": 368.85
+   }
+  }
+ },
+ "joint": {
+  "criterion": {
+   "final_rms": 0.05,
+   "final_tilt": 1.0,
+   "window": 2.0
+  },
+  "scenarios": [
+   {
+    "scenario": "nominal",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006418369277131557,
+     "max_error_median": 0.001323124758215461,
+     "falls": 0,
+     "recovery_time_median": null,
+     "effort": 0.02660504349420942,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006418369277131557,
+     "max_error_median": 0.001323124758215461,
+     "falls": 0,
+     "recovery_time_median": null,
+     "effort": 0.02660504349420942,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "encoder_bias",
+    "trials": 40,
+    "p": 2.9802322387695312e-08,
+    "baseline": {
+     "success": 14,
+     "interval": [
+      0.22134528789169125,
+      0.5049411928458477
+     ],
+     "outcomes": {
+      "recovered": 14,
+      "off_target": 26
+     },
+     "rmse_median": 0.08711225737464218,
+     "max_error_median": 0.09239665709840206,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.03145553312749633,
+     "saturated": 0.003025,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006863905530212246,
+     "max_error_median": 0.0016206289972895693,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.02663656668499569,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.007961077407951779,
+     0.005094086014091065,
+     0.01169517312358825
+    ],
+    "p_holm": 4.470348358154297e-07
+   },
+   {
+    "scenario": "encoder_noise",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.013653642299612256,
+     "max_error_median": 0.0382018823961603,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.2846972553958774,
+     "saturated": 0.1612125,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006835219216911486,
+     "max_error_median": 0.0016278060686667258,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.026640624856164235,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.052867840338709615,
+     0.04349400046389755,
+     0.07282509101890065
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "encoder_dropout",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006344894937730476,
+     "max_error_median": 0.0014685443465343034,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.026637830425947955,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006801432821686957,
+     "max_error_median": 0.001580460128242589,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.026636745160794017,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     1.0273039344030401,
+     1.0073400848892236,
+     1.066047561487153
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "encoder_freeze",
+    "trials": 40,
+    "p": 1.8189894035458565e-12,
+    "baseline": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "failed": 7,
+      "off_target": 33
+     },
+     "rmse_median": 0.6855179344958429,
+     "max_error_median": 1.1794885360722878,
+     "falls": 7,
+     "recovery_time_median": null,
+     "effort": 0.05033137960938026,
+     "saturated": 0.0,
+     "impact": 0.0
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006844186851156336,
+     "max_error_median": 0.001644240017934116,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.026671846976283803,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.0010053415533938872,
+     0.0008756402941268569,
+     0.0013435187320488256
+    ],
+    "p_holm": 3.2741809263825417e-11
+   },
+   {
+    "scenario": "message_delay",
+    "trials": 40,
+    "p": 0.0625,
+    "baseline": {
+     "success": 35,
+     "interval": [
+      0.7388788003201472,
+      0.9454049978360051
+     ],
+     "outcomes": {
+      "recovered": 35,
+      "off_target": 5
+     },
+     "rmse_median": 0.018089123138150174,
+     "max_error_median": 0.03467393802701623,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.09793327624575524,
+     "saturated": 0.042975,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0006722499792562761,
+     "max_error_median": 0.001762374939164979,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.027011516736308916,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.041225145744913795,
+     0.02751457719203389,
+     0.04829543330423499
+    ],
+    "p_holm": 0.875
+   },
+   {
+    "scenario": "message_loss",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0008680780128535594,
+     "max_error_median": 0.0022977790398616416,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.026744945066692127,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0008680780128535594,
+     "max_error_median": 0.0022977790398616416,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.026744945066692127,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "weak_motor",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.00833522811485202,
+     "max_error_median": 0.017054534229089036,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.054662055131136575,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0037263236359157273,
+     "max_error_median": 0.012654629326138783,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.055425657163621814,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.39737236887286986,
+     0.3140043536106582,
+     0.5666531869616342
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "friction",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.022959360940904186,
+     "max_error_median": 0.05740249316316315,
+     "falls": 0,
+     "recovery_time_median": 1.8800000000000001,
+     "effort": 0.056766283719522095,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.00586475580132542,
+     "max_error_median": 0.024911240597602705,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.057411526579001636,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.26794440409650305,
+     0.25811078060524534,
+     0.2803059234741185
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "torque_limit",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 35,
+     "interval": [
+      0.7388788003201472,
+      0.9454049978360051
+     ],
+     "outcomes": {
+      "recovered": 35,
+      "off_target": 5
+     },
+     "rmse_median": 0.0006790826188898817,
+     "max_error_median": 0.0013707647133865963,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.045587421195779174,
+     "saturated": 0.0124625,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 35,
+     "interval": [
+      0.7388788003201472,
+      0.9454049978360051
+     ],
+     "outcomes": {
+      "recovered": 35,
+      "off_target": 5
+     },
+     "rmse_median": 0.0006790826188898817,
+     "max_error_median": 0.0013707647133865963,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.03995953270444148,
+     "saturated": 0.009131249999999999,
+     "impact": null
+    },
+    "rmse_ratio": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "external_torque",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.008169326906448022,
+     "max_error_median": 0.02983177549919065,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.05709769005312883,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.003772121782567687,
+     "max_error_median": 0.025729723163559773,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.057460604512906265,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.456121466392231,
+     0.4482643866115878,
+     0.4637678959773499
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "payload",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.01341915372413649,
+     "max_error_median": 0.026508913218685315,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.07091594148179296,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.004015846380267224,
+     "max_error_median": 0.02023442458709873,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.07265807462134678,
+     "saturated": 0.0001125,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.3219361020465812,
+     0.2993181473174442,
+     0.3446085518105971
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "blow",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.028283053506749662,
+     "max_error_median": 0.1922379012724828,
+     "falls": 0,
+     "recovery_time_median": 0.21900000000000008,
+     "effort": 0.03917622049932484,
+     "saturated": 0.01040625,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.02327525409699182,
+     "max_error_median": 0.17415246173772111,
+     "falls": 0,
+     "recovery_time_median": 0.20199999999999996,
+     "effort": 0.04040191133507131,
+     "saturated": 0.01153125,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.8564455634726958,
+     0.824790452462635,
+     0.8768942319270545
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "bias_and_weak_motor",
+    "trials": 40,
+    "p": 2.9103830456733704e-11,
+    "baseline": {
+     "success": 4,
+     "interval": [
+      0.039579528407411566,
+      0.23051775355935938
+     ],
+     "outcomes": {
+      "off_target": 36,
+      "recovered": 4
+     },
+     "rmse_median": 0.09852162237587303,
+     "max_error_median": 0.12083950811060529,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.06339813099138894,
+     "saturated": 0.00331875,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0038336434498308118,
+     "max_error_median": 0.013568230409063797,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.05878939491670275,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.04294490418333386,
+     0.03292118163787463,
+     0.052606582992121245
+    ],
+    "p_holm": 4.656612873077393e-10
+   },
+   {
+    "scenario": "temporary_bias",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.051296918655940583,
+     "max_error_median": 0.08650882412085881,
+     "falls": 0,
+     "recovery_time_median": 1.871,
+     "effort": 0.03538380296093302,
+     "saturated": 0.0062375,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0005918778555317964,
+     "max_error_median": 0.0014016026688456196,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.026624483007382,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.01084282549453864,
+     0.009774526099725584,
+     0.013232537163921509
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "motor_nearly_dead",
+    "trials": 40,
+    "p": 0.25,
+    "baseline": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "off_target": 40
+     },
+     "rmse_median": 0.23777425823842563,
+     "max_error_median": 0.5108669593102311,
+     "falls": 0,
+     "recovery_time_median": null,
+     "effort": 0.43180899436553266,
+     "saturated": 0.318225,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 3,
+     "interval": [
+      0.025836025573262478,
+      0.19864233651643162
+     ],
+     "outcomes": {
+      "controlled_stop": 18,
+      "off_target": 19,
+      "recovered": 3
+     },
+     "rmse_median": 0.28150154586043563,
+     "max_error_median": 0.5858197452902212,
+     "falls": 0,
+     "recovery_time_median": 2.6480000000000006,
+     "effort": 0.35570259384874714,
+     "saturated": 0.25648125000000005,
+     "impact": null
+    },
+    "rmse_ratio": [
+     1.1377725747527316,
+     1.0527401068386748,
+     1.300452930938484
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "noise_and_payload",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.015587248491717292,
+     "max_error_median": 0.03458489651697888,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.1762533960465456,
+     "saturated": 0.049975,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0036516601220022717,
+     "max_error_median": 0.01568110013851061,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.06768185961911236,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.24601925207396638,
+     0.23335744590055102,
+     0.27416733190125947
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "freeze_and_friction",
+    "trials": 40,
+    "p": 1.8189894035458565e-12,
+    "baseline": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "off_target": 33,
+      "failed": 7
+     },
+     "rmse_median": 0.7546930661189373,
+     "max_error_median": 1.3718618817149462,
+     "falls": 7,
+     "recovery_time_median": null,
+     "effort": 0.0808494353533136,
+     "saturated": 0.0,
+     "impact": 0.0
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.005809032553714235,
+     "max_error_median": 0.022323139566210556,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.05445609653556012,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.008141418585756852,
+     0.007148329173117197,
+     0.0096305913911253
+    ],
+    "p_holm": 3.2741809263825417e-11
+   }
+  ],
+  "limits": [
+   {
+    "scenario": "encoder_bias",
+    "baseline": {
+     "held": [
+      0.05459726271919313,
+      0.09702301806980682
+     ],
+     "lost": [
+      0.11457653878355423,
+      0.3395293295072866
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.05459726271919313,
+      0.3395293295072866
+     ],
+     "lost": null
+    }
+   },
+   {
+    "scenario": "message_delay",
+    "baseline": {
+     "held": [
+      0.00851932446118067,
+      0.03501652864989632
+     ],
+     "lost": [
+      0.036414404609360754,
+      0.039877918143378856
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.00851932446118067,
+      0.039877918143378856
+     ],
+     "lost": null
+    }
+   },
+   {
+    "scenario": "torque_limit",
+    "baseline": {
+     "held": [
+      0.22081469050301203,
+      0.4937008473999931
+     ],
+     "lost": [
+      0.2202091333942395,
+      0.2389374926700032
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.22081469050301203,
+      0.4937008473999931
+     ],
+     "lost": [
+      0.2202091333942395,
+      0.2389374926700032
+     ]
+    }
+   },
+   {
+    "scenario": "motor_nearly_dead",
+    "baseline": {
+     "held": null,
+     "lost": [
+      0.054503629333587655,
+      0.185805147403866
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.15630239979824315,
+      0.185805147403866
+     ],
+     "lost": [
+      0.054503629333587655,
+      0.18343368893487672
+     ]
+    }
+   }
+  ],
+  "detection": {
+   "threshold": {
+    "recall": 0.5264705882352941,
+    "precision": 1.0,
+    "false_alarm_trials": 0,
+    "trials": 720,
+    "delay_median": 0.040999999999999925,
+    "delay_p90": 0.46560000000000035,
+    "per_scenario": {
+     "encoder_bias": [
+      40,
+      40
+     ],
+     "encoder_noise": [
+      40,
+      40
+     ],
+     "encoder_dropout": [
+      0,
+      40
+     ],
+     "encoder_freeze": [
+      40,
+      40
+     ],
+     "message_delay": [
+      0,
+      40
+     ],
+     "message_loss": [
+      0,
+      40
+     ],
+     "weak_motor": [
+      0,
+      40
+     ],
+     "friction": [
+      0,
+      40
+     ],
+     "torque_limit": [
+      5,
+      40
+     ],
+     "external_torque": [
+      0,
+      40
+     ],
+     "payload": [
+      0,
+      40
+     ],
+     "blow": [
+      33,
+      40
+     ],
+     "bias_and_weak_motor": [
+      40,
+      40
+     ],
+     "temporary_bias": [
+      40,
+      40
+     ],
+     "motor_nearly_dead": [
+      40,
+      40
+     ],
+     "noise_and_payload": [
+      40,
+      40
+     ],
+     "freeze_and_friction": [
+      40,
+      40
+     ]
+    },
+    "quiet_hours": 0.6537922222222222
+   },
+   "residual": {
+    "recall": 0.9455882352941176,
+    "precision": 1.0,
+    "false_alarm_trials": 0,
+    "trials": 720,
+    "delay_median": 0.029999999999999805,
+    "delay_p90": 0.092,
+    "per_scenario": {
+     "encoder_bias": [
+      40,
+      40
+     ],
+     "encoder_noise": [
+      40,
+      40
+     ],
+     "encoder_dropout": [
+      40,
+      40
+     ],
+     "encoder_freeze": [
+      40,
+      40
+     ],
+     "message_delay": [
+      40,
+      40
+     ],
+     "message_loss": [
+      40,
+      40
+     ],
+     "weak_motor": [
+      36,
+      40
+     ],
+     "friction": [
+      40,
+      40
+     ],
+     "torque_limit": [
+      7,
+      40
+     ],
+     "external_torque": [
+      40,
+      40
+     ],
+     "payload": [
+      40,
+      40
+     ],
+     "blow": [
+      40,
+      40
+     ],
+     "bias_and_weak_motor": [
+      40,
+      40
+     ],
+     "temporary_bias": [
+      40,
+      40
+     ],
+     "motor_nearly_dead": [
+      40,
+      40
+     ],
+     "noise_and_payload": [
+      40,
+      40
+     ],
+     "freeze_and_friction": [
+      40,
+      40
+     ]
+    },
+    "quiet_hours": 0.6537922222222222
+   },
+   "statistical": {
+    "recall": 0.7588235294117647,
+    "precision": 1.0,
+    "false_alarm_trials": 0,
+    "trials": 720,
+    "delay_median": 0.03600000000000003,
+    "delay_p90": 0.15600000000000014,
+    "per_scenario": {
+     "encoder_bias": [
+      40,
+      40
+     ],
+     "encoder_noise": [
+      40,
+      40
+     ],
+     "encoder_dropout": [
+      0,
+      40
+     ],
+     "encoder_freeze": [
+      40,
+      40
+     ],
+     "message_delay": [
+      0,
+      40
+     ],
+     "message_loss": [
+      0,
+      40
+     ],
+     "weak_motor": [
+      36,
+      40
+     ],
+     "friction": [
+      40,
+      40
+     ],
+     "torque_limit": [
+      0,
+      40
+     ],
+     "external_torque": [
+      40,
+      40
+     ],
+     "payload": [
+      40,
+      40
+     ],
+     "blow": [
+      40,
+      40
+     ],
+     "bias_and_weak_motor": [
+      40,
+      40
+     ],
+     "temporary_bias": [
+      40,
+      40
+     ],
+     "motor_nearly_dead": [
+      40,
+      40
+     ],
+     "noise_and_payload": [
+      40,
+      40
+     ],
+     "freeze_and_friction": [
+      40,
+      40
+     ]
+    },
+    "quiet_hours": 0.6537922222222222
+   },
+   "learned": {
+    "recall": 0.9514705882352941,
+    "precision": 1.0,
+    "false_alarm_trials": 0,
+    "trials": 720,
+    "delay_median": 0.02400000000000002,
+    "delay_p90": 0.07879999999999998,
+    "per_scenario": {
+     "encoder_bias": [
+      40,
+      40
+     ],
+     "encoder_noise": [
+      40,
+      40
+     ],
+     "encoder_dropout": [
+      40,
+      40
+     ],
+     "encoder_freeze": [
+      40,
+      40
+     ],
+     "message_delay": [
+      40,
+      40
+     ],
+     "message_loss": [
+      40,
+      40
+     ],
+     "weak_motor": [
+      40,
+      40
+     ],
+     "friction": [
+      40,
+      40
+     ],
+     "torque_limit": [
+      7,
+      40
+     ],
+     "external_torque": [
+      40,
+      40
+     ],
+     "payload": [
+      40,
+      40
+     ],
+     "blow": [
+      40,
+      40
+     ],
+     "bias_and_weak_motor": [
+      40,
+      40
+     ],
+     "temporary_bias": [
+      40,
+      40
+     ],
+     "motor_nearly_dead": [
+      40,
+      40
+     ],
+     "noise_and_payload": [
+      40,
+      40
+     ],
+     "freeze_and_friction": [
+      40,
+      40
+     ]
+    },
+    "quiet_hours": 0.6537922222222222
+   }
+  },
+  "diagnosis": {
+   "physics": {
+    "table": [
+     [
+      200,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      80,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      44,
+      1,
+      78
+     ],
+     [
+      1,
+      0,
+      21,
+      40,
+      58
+     ]
+    ],
+    "judged": 523,
+    "confident": 0.739961759082218,
+    "right_when_confident": 0.9405684754521964
+   },
+   "learned": {
+    "table": [
+     [
+      200,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      80,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      43,
+      2,
+      82
+     ],
+     [
+      0,
+      0,
+      39,
+      9,
+      72
+     ]
+    ],
+    "judged": 527,
+    "confident": 0.7077798861480076,
+    "right_when_confident": 0.8900804289544236
+   }
+  }
+ },
+ "cartpole": {
+  "criterion": {
+   "final_rms": 0.1,
+   "final_tilt": 0.2,
+   "window": 2.0
+  },
+  "scenarios": [
+   {
+    "scenario": "nominal",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.027233682767830763,
+     "max_error_median": 0.07986580265218299,
+     "falls": 0,
+     "recovery_time_median": null,
+     "effort": 0.00310746304868585,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.027275809782673667,
+     "max_error_median": 0.0800543058738456,
+     "falls": 0,
+     "recovery_time_median": null,
+     "effort": 0.0034185188568770742,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     1.000866803430995,
+     0.9992776344915679,
+     1.0015993744228866
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "angle_bias",
+    "trials": 40,
+    "p": 0.00048828125,
+    "baseline": {
+     "success": 28,
+     "interval": [
+      0.5456998105658182,
+      0.8192515484507963
+     ],
+     "outcomes": {
+      "off_target": 12,
+      "recovered": 28
+     },
+     "rmse_median": 0.09365015890587597,
+     "max_error_median": 0.20049944820307902,
+     "falls": 0,
+     "recovery_time_median": 2.118,
+     "effort": 0.004373065679204055,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.013408551536602323,
+     "max_error_median": 0.030109065503582937,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.003417821749070759,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.13535543768532476,
+     0.11612918155908428,
+     0.24220890122800165
+    ],
+    "p_holm": 0.00732421875
+   },
+   {
+    "scenario": "angle_noise",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.016752813219553703,
+     "max_error_median": 0.03509927173603961,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.004331200490363755,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0173413228980814,
+     "max_error_median": 0.03437535194778342,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0032333623186251077,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     1.1173991449434966,
+     1.0310472383185458,
+     1.2505124172992983
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "angle_dropout",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.013161230213651514,
+     "max_error_median": 0.026960697337342805,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.003107132314073701,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.01636157610316024,
+     "max_error_median": 0.03296075427579215,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0032375399358539475,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     1.1738886106949893,
+     1.072883083817501,
+     1.386349196708774
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "angle_freeze",
+    "trials": 40,
+    "p": 1.8189894035458565e-12,
+    "baseline": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "failed": 40
+     },
+     "rmse_median": 4.713394622364456,
+     "max_error_median": 18.458920579166055,
+     "falls": 40,
+     "recovery_time_median": null,
+     "effort": 0.30040645289341245,
+     "saturated": 0.26403999999999994,
+     "impact": 0.0
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.017342238991138566,
+     "max_error_median": 0.03483269217492233,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.003234531175567437,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": null,
+    "p_holm": 3.637978807091713e-11
+   },
+   {
+    "scenario": "gyro_bias",
+    "trials": 40,
+    "p": 1.8189894035458565e-12,
+    "baseline": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "off_target": 18,
+      "failed": 22
+     },
+     "rmse_median": 1.0169016420811396,
+     "max_error_median": 1.3971775601124632,
+     "falls": 22,
+     "recovery_time_median": null,
+     "effort": 0.05642332577065214,
+     "saturated": 0.041365,
+     "impact": 0.0
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.014259576163939292,
+     "max_error_median": 0.031044915302448576,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0034262409171565813,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.051883151955196515,
+     0.03210976691294562,
+     0.07852009379683687
+    ],
+    "p_holm": 3.637978807091713e-11
+   },
+   {
+    "scenario": "position_bias",
+    "trials": 40,
+    "p": 3.725290298461914e-09,
+    "baseline": {
+     "success": 11,
+     "interval": [
+      0.16108016177777446,
+      0.4283495593285342
+     ],
+     "outcomes": {
+      "recovered": 11,
+      "off_target": 29
+     },
+     "rmse_median": 0.18162758899124873,
+     "max_error_median": 0.2241393906871126,
+     "falls": 0,
+     "recovery_time_median": 0.782,
+     "effort": 0.014201828701949703,
+     "saturated": 0.008835,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.013501096802912435,
+     "max_error_median": 0.02773631883722183,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.003419759467248834,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.08401043440590733,
+     0.06935249233916704,
+     0.10428598371999732
+    ],
+    "p_holm": 6.332993507385254e-08
+   },
+   {
+    "scenario": "message_delay",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.01802522902560739,
+     "max_error_median": 0.03096414802085634,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0037641915368522697,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.01371798072870704,
+     "max_error_median": 0.027817432990952275,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.004130866758002967,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.7978929839102247,
+     0.7485870196332235,
+     0.8200274831767437
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "message_loss",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.013572573472185639,
+     "max_error_median": 0.026487679181769364,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0032650032068146937,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.013652848606267746,
+     "max_error_median": 0.02638644132817787,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0038442261988697636,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     1.002367709617149,
+     0.9990655251018064,
+     1.00587800009247
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "weak_motor",
+    "trials": 40,
+    "p": 0.0078125,
+    "baseline": {
+     "success": 32,
+     "interval": [
+      0.6524269352437855,
+      0.8950001032811363
+     ],
+     "outcomes": {
+      "recovered": 32,
+      "failed": 7,
+      "off_target": 1
+     },
+     "rmse_median": 0.03430068388809259,
+     "max_error_median": 0.0586461025926965,
+     "falls": 7,
+     "recovery_time_median": 0.0,
+     "effort": 0.0844248134747791,
+     "saturated": 0.058685,
+     "impact": 0.0
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.022324178710025837,
+     "max_error_median": 0.0388497206250262,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.030891052291130962,
+     "saturated": 0.000405,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.9958634197758162,
+     0.6892123508531689,
+     0.9999462008491843
+    ],
+    "p_holm": 0.109375
+   },
+   {
+    "scenario": "friction",
+    "trials": 40,
+    "p": 0.5,
+    "baseline": {
+     "success": 38,
+     "interval": [
+      0.8349612250489412,
+      0.9861793327384413
+     ],
+     "outcomes": {
+      "recovered": 38,
+      "off_target": 2
+     },
+     "rmse_median": 0.052395979439076784,
+     "max_error_median": 0.09636439149429134,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.02781774866930114,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.022520350284028788,
+     "max_error_median": 0.04008654651042199,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.028229964463197456,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.3248454867707626,
+     0.27357370028116623,
+     0.38301632036598166
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "force_limit",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 35,
+     "interval": [
+      0.7388788003201472,
+      0.9454049978360051
+     ],
+     "outcomes": {
+      "recovered": 35,
+      "failed": 5
+     },
+     "rmse_median": 0.01620485128569623,
+     "max_error_median": 0.02799334436146378,
+     "falls": 5,
+     "recovery_time_median": 0.0,
+     "effort": 0.07674755015601123,
+     "saturated": 0.07222999999999999,
+     "impact": 0.0
+    },
+    "fault_aware": {
+     "success": 35,
+     "interval": [
+      0.7388788003201472,
+      0.9454049978360051
+     ],
+     "outcomes": {
+      "recovered": 35,
+      "failed": 5
+     },
+     "rmse_median": 0.016235840457816165,
+     "max_error_median": 0.028000395912381182,
+     "falls": 5,
+     "recovery_time_median": 0.0,
+     "effort": 0.014073599955896163,
+     "saturated": 0.00754,
+     "impact": 0.0
+    },
+    "rmse_ratio": [
+     1.0022797803468633,
+     1.0002489871814664,
+     1.0066773051828726
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "external_force",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.03605773639388021,
+     "max_error_median": 0.07836725680657908,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.05561211537249289,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.015974787760730885,
+     "max_error_median": 0.03468703262540966,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.05574028098133747,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.4300900497588539,
+     0.32720719037772283,
+     0.5177143092541654
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "payload",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.013778792148555107,
+     "max_error_median": 0.025852151850307495,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.003214718084037635,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.013784430194001602,
+     "max_error_median": 0.026002978634670944,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0035207280811821546,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.9992146968974456,
+     0.9976523660552289,
+     1.0011232012399625
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "push",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 34,
+     "interval": [
+      0.7092767550401498,
+      0.9293881232389256
+     ],
+     "outcomes": {
+      "recovered": 34,
+      "failed": 6
+     },
+     "rmse_median": 0.1072570266369808,
+     "max_error_median": 0.38983202523415905,
+     "falls": 6,
+     "recovery_time_median": 1.952,
+     "effort": 0.1256010825240023,
+     "saturated": 0.11260500000000002,
+     "impact": 0.0
+    },
+    "fault_aware": {
+     "success": 34,
+     "interval": [
+      0.7092767550401498,
+      0.9293881232389256
+     ],
+     "outcomes": {
+      "recovered": 34,
+      "failed": 6
+     },
+     "rmse_median": 0.10533596182934728,
+     "max_error_median": 0.3807343174949706,
+     "falls": 6,
+     "recovery_time_median": 1.9429999999999998,
+     "effort": 0.03299567081481327,
+     "saturated": 0.019145,
+     "impact": 0.0
+    },
+    "rmse_ratio": [
+     0.969110181552367,
+     0.9637657346745407,
+     0.9786032974050478
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "bias_and_weak_motor",
+    "trials": 40,
+    "p": 4.76837158203125e-07,
+    "baseline": {
+     "success": 16,
+     "interval": [
+      0.2634832559197014,
+      0.5540410645719913
+     ],
+     "outcomes": {
+      "failed": 10,
+      "off_target": 14,
+      "recovered": 16
+     },
+     "rmse_median": 0.15163650125813488,
+     "max_error_median": 0.2940430850971978,
+     "falls": 10,
+     "recovery_time_median": 1.98,
+     "effort": 0.16931793223846947,
+     "saturated": 0.14617,
+     "impact": 0.0
+    },
+    "fault_aware": {
+     "success": 38,
+     "interval": [
+      0.8349612250489412,
+      0.9861793327384413
+     ],
+     "outcomes": {
+      "recovered": 38,
+      "failed": 2
+     },
+     "rmse_median": 0.02300141911988208,
+     "max_error_median": 0.04064778635201956,
+     "falls": 2,
+     "recovery_time_median": 0.0,
+     "effort": 0.05503553670584331,
+     "saturated": 0.009949999999999999,
+     "impact": 0.0
+    },
+    "rmse_ratio": [
+     0.1910647621848014,
+     0.12619703102925284,
+     0.28375113441701466
+    ],
+    "p_holm": 7.62939453125e-06
+   },
+   {
+    "scenario": "temporary_bias",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.11065418331295832,
+     "max_error_median": 0.21208947913697992,
+     "falls": 0,
+     "recovery_time_median": 4.018,
+     "effort": 0.005552616255837451,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.013123794396867748,
+     "max_error_median": 0.028044871957638957,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0034172876784119774,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.1220112379300873,
+     0.10191754654101429,
+     0.18864761656147533
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "motor_nearly_dead",
+    "trials": 40,
+    "p": 0.5,
+    "baseline": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "failed": 40
+     },
+     "rmse_median": 3.865274167128206,
+     "max_error_median": 8.692294862905428,
+     "falls": 40,
+     "recovery_time_median": null,
+     "effort": 0.633733819722255,
+     "saturated": 0.61205,
+     "impact": 0.0
+    },
+    "fault_aware": {
+     "success": 2,
+     "interval": [
+      0.01382066726155863,
+      0.16503877495105868
+     ],
+     "outcomes": {
+      "failed": 38,
+      "recovered": 2
+     },
+     "rmse_median": 0.33546033664549024,
+     "max_error_median": 0.6581959441708056,
+     "falls": 38,
+     "recovery_time_median": 0.0,
+     "effort": 0.1716814260040885,
+     "saturated": 0.10405500000000001,
+     "impact": 0.0
+    },
+    "rmse_ratio": null,
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "delay_and_push",
+    "trials": 40,
+    "p": 0.125,
+    "baseline": {
+     "success": 36,
+     "interval": [
+      0.7694822464406407,
+      0.9604204715925885
+     ],
+     "outcomes": {
+      "recovered": 36,
+      "failed": 4
+     },
+     "rmse_median": 0.10184281144901078,
+     "max_error_median": 0.39262500197888317,
+     "falls": 4,
+     "recovery_time_median": 2.9609999999999994,
+     "effort": 0.08468271128101353,
+     "saturated": 0.070785,
+     "impact": 0.0
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.10547522667220327,
+     "max_error_median": 0.38030929971827626,
+     "falls": 0,
+     "recovery_time_median": 3.3770000000000002,
+     "effort": 0.02873841584727872,
+     "saturated": 0.012614999999999998,
+     "impact": null
+    },
+    "rmse_ratio": [
+     1.000900868709471,
+     0.9921688918762713,
+     1.022127148744793
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "freeze_and_friction",
+    "trials": 40,
+    "p": 1.8189894035458565e-12,
+    "baseline": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "failed": 40
+     },
+     "rmse_median": 11.275001020372788,
+     "max_error_median": 34.20852801274579,
+     "falls": 40,
+     "recovery_time_median": null,
+     "effort": 0.4115047931500371,
+     "saturated": 0.37209499999999995,
+     "impact": 0.0
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.025747414236322985,
+     "max_error_median": 0.04693752417142289,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.023003402748211155,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": null,
+    "p_holm": 3.637978807091713e-11
+   }
+  ],
+  "limits": [
+   {
+    "scenario": "angle_bias",
+    "baseline": {
+     "held": [
+      0.02295493806178731,
+      0.0936880911732413
+     ],
+     "lost": [
+      0.10038943406271962,
+      0.1377916247671778
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.02295493806178731,
+      0.1377916247671778
+     ],
+     "lost": null
+    }
+   },
+   {
+    "scenario": "gyro_bias",
+    "baseline": {
+     "held": null,
+     "lost": [
+      0.22837292365284964,
+      1.379234595198159
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.22837292365284964,
+      1.379234595198159
+     ],
+     "lost": null
+    }
+   },
+   {
+    "scenario": "position_bias",
+    "baseline": {
+     "held": [
+      0.040472973243628564,
+      0.10389774319277775
+     ],
+     "lost": [
+      0.10646566493588414,
+      0.29972517887263495
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.040472973243628564,
+      0.29972517887263495
+     ],
+     "lost": null
+    }
+   },
+   {
+    "scenario": "weak_motor",
+    "baseline": {
+     "held": [
+      0.2597104324307289,
+      0.66568066090449
+     ],
+     "lost": [
+      0.1640810628025399,
+      0.25192516745110866
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.1640810628025399,
+      0.66568066090449
+     ],
+     "lost": null
+    }
+   },
+   {
+    "scenario": "friction",
+    "baseline": {
+     "held": [
+      0.8309342946619158,
+      3.8695758666626086
+     ],
+     "lost": [
+      3.613067244433518,
+      3.9853147020995427
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.8309342946619158,
+      3.9853147020995427
+     ],
+     "lost": null
+    }
+   },
+   {
+    "scenario": "force_limit",
+    "baseline": {
+     "held": [
+      0.053190706803474236,
+      0.1472668557192616
+     ],
+     "lost": [
+      0.04718208836796929,
+      0.05807608932155259
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.053190706803474236,
+      0.1472668557192616
+     ],
+     "lost": [
+      0.04718208836796929,
+      0.05807608932155259
+     ]
+    }
+   },
+   {
+    "scenario": "push",
+    "baseline": {
+     "held": [
+      0.8789066815083697,
+      3.980568459363182
+     ],
+     "lost": [
+      2.9500965083272908,
+      3.99702408938274
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.8789066815083697,
+      3.980568459363182
+     ],
+     "lost": [
+      2.9500965083272908,
+      3.99702408938274
+     ]
+    }
+   },
+   {
+    "scenario": "motor_nearly_dead",
+    "baseline": {
+     "held": null,
+     "lost": [
+      0.044203387378015144,
+      0.1667514709102749
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.16159349107358428,
+      0.1667514709102749
+     ],
+     "lost": [
+      0.044203387378015144,
+      0.16453810967255159
+     ]
+    }
+   }
+  ],
+  "detection": {
+   "threshold": {
+    "recall": 0.22631578947368422,
+    "precision": 1.0,
+    "false_alarm_trials": 0,
+    "trials": 800,
+    "delay_median": 1.1199999999999999,
+    "delay_p90": 2.5988,
+    "per_scenario": {
+     "angle_bias": [
+      2,
+      40
+     ],
+     "angle_noise": [
+      18,
+      40
+     ],
+     "angle_dropout": [
+      0,
+      40
+     ],
+     "angle_freeze": [
+      0,
+      40
+     ],
+     "gyro_bias": [
+      0,
+      40
+     ],
+     "position_bias": [
+      21,
+      40
+     ],
+     "message_delay": [
+      0,
+      40
+     ],
+     "message_loss": [
+      0,
+      40
+     ],
+     "weak_motor": [
+      0,
+      40
+     ],
+     "friction": [
+      0,
+      40
+     ],
+     "force_limit": [
+      5,
+      40
+     ],
+     "external_force": [
+      0,
+      40
+     ],
+     "payload": [
+      0,
+      40
+     ],
+     "push": [
+      36,
+      40
+     ],
+     "bias_and_weak_motor": [
+      13,
+      40
+     ],
+     "temporary_bias": [
+      2,
+      40
+     ],
+     "motor_nearly_dead": [
+      38,
+      40
+     ],
+     "delay_and_push": [
+      37,
+      40
+     ],
+     "freeze_and_friction": [
+      0,
+      40
+     ]
+    },
+    "quiet_hours": 0.7425622222222222
+   },
+   "residual": {
+    "recall": 0.8776315789473684,
+    "precision": 1.0,
+    "false_alarm_trials": 0,
+    "trials": 800,
+    "delay_median": 0.01399999999999979,
+    "delay_p90": 0.20799999999999974,
+    "per_scenario": {
+     "angle_bias": [
+      40,
+      40
+     ],
+     "angle_noise": [
+      40,
+      40
+     ],
+     "angle_dropout": [
+      40,
+      40
+     ],
+     "angle_freeze": [
+      40,
+      40
+     ],
+     "gyro_bias": [
+      40,
+      40
+     ],
+     "position_bias": [
+      40,
+      40
+     ],
+     "message_delay": [
+      40,
+      40
+     ],
+     "message_loss": [
+      40,
+      40
+     ],
+     "weak_motor": [
+      22,
+      40
+     ],
+     "friction": [
+      29,
+      40
+     ],
+     "force_limit": [
+      18,
+      40
+     ],
+     "external_force": [
+      40,
+      40
+     ],
+     "payload": [
+      0,
+      40
+     ],
+     "push": [
+      38,
+      40
+     ],
+     "bias_and_weak_motor": [
+      40,
+      40
+     ],
+     "temporary_bias": [
+      40,
+      40
+     ],
+     "motor_nearly_dead": [
+      40,
+      40
+     ],
+     "delay_and_push": [
+      40,
+      40
+     ],
+     "freeze_and_friction": [
+      40,
+      40
+     ]
+    },
+    "quiet_hours": 0.7425622222222222
+   },
+   "statistical": {
+    "recall": 0.6907894736842105,
+    "precision": 1.0,
+    "false_alarm_trials": 0,
+    "trials": 800,
+    "delay_median": 0.05600000000000005,
+    "delay_p90": 1.0064000000000008,
+    "per_scenario": {
+     "angle_bias": [
+      40,
+      40
+     ],
+     "angle_noise": [
+      40,
+      40
+     ],
+     "angle_dropout": [
+      23,
+      40
+     ],
+     "angle_freeze": [
+      40,
+      40
+     ],
+     "gyro_bias": [
+      40,
+      40
+     ],
+     "position_bias": [
+      40,
+      40
+     ],
+     "message_delay": [
+      0,
+      40
+     ],
+     "message_loss": [
+      0,
+      40
+     ],
+     "weak_motor": [
+      22,
+      40
+     ],
+     "friction": [
+      29,
+      40
+     ],
+     "force_limit": [
+      0,
+      40
+     ],
+     "external_force": [
+      40,
+      40
+     ],
+     "payload": [
+      0,
+      40
+     ],
+     "push": [
+      26,
+      40
+     ],
+     "bias_and_weak_motor": [
+      40,
+      40
+     ],
+     "temporary_bias": [
+      40,
+      40
+     ],
+     "motor_nearly_dead": [
+      40,
+      40
+     ],
+     "delay_and_push": [
+      25,
+      40
+     ],
+     "freeze_and_friction": [
+      40,
+      40
+     ]
+    },
+    "quiet_hours": 0.7425622222222222
+   },
+   "learned": {
+    "recall": 0.7131578947368421,
+    "precision": 1.0,
+    "false_alarm_trials": 0,
+    "trials": 800,
+    "delay_median": 0.16199999999999992,
+    "delay_p90": 0.7882000000000007,
+    "per_scenario": {
+     "angle_bias": [
+      14,
+      40
+     ],
+     "angle_noise": [
+      40,
+      40
+     ],
+     "angle_dropout": [
+      40,
+      40
+     ],
+     "angle_freeze": [
+      40,
+      40
+     ],
+     "gyro_bias": [
+      6,
+      40
+     ],
+     "position_bias": [
+      2,
+      40
+     ],
+     "message_delay": [
+      39,
+      40
+     ],
+     "message_loss": [
+      40,
+      40
+     ],
+     "weak_motor": [
+      27,
+      40
+     ],
+     "friction": [
+      40,
+      40
+     ],
+     "force_limit": [
+      17,
+      40
+     ],
+     "external_force": [
+      40,
+      40
+     ],
+     "payload": [
+      0,
+      40
+     ],
+     "push": [
+      15,
+      40
+     ],
+     "bias_and_weak_motor": [
+      31,
+      40
+     ],
+     "temporary_bias": [
+      31,
+      40
+     ],
+     "motor_nearly_dead": [
+      40,
+      40
+     ],
+     "delay_and_push": [
+      40,
+      40
+     ],
+     "freeze_and_friction": [
+      40,
+      40
+     ]
+    },
+    "quiet_hours": 0.7425622222222222
+   }
+  },
+  "diagnosis": {
+   "physics": {
+    "table": [
+     [
+      280,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      80,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      39,
+      28,
+      42
+     ],
+     [
+      0,
+      0,
+      0,
+      72,
+      6
+     ]
+    ],
+    "judged": 547,
+    "confident": 0.9122486288848263,
+    "right_when_confident": 0.9438877755511023
+   },
+   "learned": {
+    "table": [
+     [
+      173,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      79,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      52,
+      0,
+      72
+     ],
+     [
+      4,
+      0,
+      3,
+      1,
+      47
+     ]
+    ],
+    "judged": 431,
+    "confident": 0.7238979118329466,
+    "right_when_confident": 0.9775641025641025
+   }
+  }
+ },
+ "biped": {
+  "criterion": {
+   "final_rms": 0.04,
+   "final_tilt": 0.12,
+   "window": 2.0
+  },
+  "scenarios": [
+   {
+    "scenario": "nominal",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.001507773531332116,
+     "max_error_median": 0.0018446683821171641,
+     "falls": 0,
+     "recovery_time_median": null,
+     "effort": 0.0017852541319708377,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.001507812499813509,
+     "max_error_median": 0.0018446679829758781,
+     "falls": 0,
+     "recovery_time_median": null,
+     "effort": 0.001785349442640582,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.9999513424837343,
+     0.9995851317915191,
+     1.0001189573451426
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "push",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 27,
+     "interval": [
+      0.5201774606620777,
+      0.7991549784774601
+     ],
+     "outcomes": {
+      "failed": 13,
+      "recovered": 27
+     },
+     "rmse_median": 0.010454861397940373,
+     "max_error_median": 0.032027806950998314,
+     "falls": 13,
+     "recovery_time_median": 0.0,
+     "effort": 0.06558113327646654,
+     "saturated": 0.15922142857142857,
+     "impact": 2.8155927847343047
+    },
+    "fault_aware": {
+     "success": 27,
+     "interval": [
+      0.5201774606620777,
+      0.7991549784774601
+     ],
+     "outcomes": {
+      "failed": 13,
+      "recovered": 27
+     },
+     "rmse_median": 0.010926418942256242,
+     "max_error_median": 0.031712058624373096,
+     "falls": 13,
+     "recovery_time_median": 0.0,
+     "effort": 0.002460890205300677,
+     "saturated": 0.0,
+     "impact": 2.384141515636809
+    },
+    "rmse_ratio": [
+     1.0283816098466008,
+     1.0050719321664952,
+     1.051662795591321
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "encoder_bias",
+    "trials": 40,
+    "p": 0.015625,
+    "baseline": {
+     "success": 33,
+     "interval": [
+      0.6805000953869541,
+      0.9125458630150444
+     ],
+     "outcomes": {
+      "recovered": 33,
+      "off_target": 7
+     },
+     "rmse_median": 0.013662081950457802,
+     "max_error_median": 0.01477091846719353,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0032313069427266487,
+     "saturated": 0.0004285714285714286,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0015030921683958508,
+     "max_error_median": 0.0019291551310527393,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0018079045012625,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.11709891673711766,
+     0.07513639901072816,
+     0.24063587384602655
+    ],
+    "p_holm": 0.1875
+   },
+   {
+    "scenario": "encoder_noise",
+    "trials": 40,
+    "p": 0.001953125,
+    "baseline": {
+     "success": 30,
+     "interval": [
+      0.5980603845146479,
+      0.8581288142561201
+     ],
+     "outcomes": {
+      "failed": 8,
+      "off_target": 2,
+      "recovered": 30
+     },
+     "rmse_median": 0.011662810897738867,
+     "max_error_median": 0.021114815548609552,
+     "falls": 8,
+     "recovery_time_median": 0.0,
+     "effort": 0.0527297633445125,
+     "saturated": 0.11562857142857141,
+     "impact": 3.2993988323838117
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0015746004177481154,
+     "max_error_median": 0.0019048045869150408,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0018056296769477377,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.4430084978680287,
+     0.15434340575700373,
+     0.8310032386642924
+    ],
+    "p_holm": 0.029296875
+   },
+   {
+    "scenario": "encoder_freeze_and_push",
+    "trials": 40,
+    "p": 0.00390625,
+    "baseline": {
+     "success": 23,
+     "interval": [
+      0.42195068426904103,
+      0.7149060753621894
+     ],
+     "outcomes": {
+      "recovered": 23,
+      "failed": 17
+     },
+     "rmse_median": 0.014250486279779071,
+     "max_error_median": 0.04686759443170983,
+     "falls": 17,
+     "recovery_time_median": 0.0,
+     "effort": 0.04461303467282537,
+     "saturated": 0.11489285714285713,
+     "impact": 3.0055502600407826
+    },
+    "fault_aware": {
+     "success": 32,
+     "interval": [
+      0.6524269352437855,
+      0.8950001032811363
+     ],
+     "outcomes": {
+      "recovered": 32,
+      "failed": 8
+     },
+     "rmse_median": 0.00794046002444412,
+     "max_error_median": 0.030099950349832552,
+     "falls": 8,
+     "recovery_time_median": 0.0,
+     "effort": 0.0028899767728102457,
+     "saturated": 0.0,
+     "impact": 2.5582876577467717
+    },
+    "rmse_ratio": [
+     1.0466337123251646,
+     1.0238757245004928,
+     1.1033257290030989
+    ],
+    "p_holm": 0.0546875
+   },
+   {
+    "scenario": "tilt_bias",
+    "trials": 40,
+    "p": 1.1641532182693481e-10,
+    "baseline": {
+     "success": 6,
+     "interval": [
+      0.07061187676107432,
+      0.29072324495985025
+     ],
+     "outcomes": {
+      "recovered": 6,
+      "failed": 15,
+      "off_target": 19
+     },
+     "rmse_median": 0.07728586264443707,
+     "max_error_median": 0.08479028462070635,
+     "falls": 15,
+     "recovery_time_median": 0.0,
+     "effort": 0.062348930179912235,
+     "saturated": 0.15850714285714287,
+     "impact": 3.3436474457893293
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.001522671590368052,
+     "max_error_median": 0.0018597647969035346,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.001785463907702807,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.030679106552151492,
+     0.024391665085126295,
+     0.04179251755192191
+    ],
+    "p_holm": 2.0954757928848267e-09
+   },
+   {
+    "scenario": "message_delay",
+    "trials": 40,
+    "p": 5.960464477539063e-08,
+    "baseline": {
+     "success": 7,
+     "interval": [
+      0.08745413698495559,
+      0.3194999046130458
+     ],
+     "outcomes": {
+      "failed": 17,
+      "off_target": 16,
+      "recovered": 7
+     },
+     "rmse_median": 0.02805504919972126,
+     "max_error_median": 0.05732708435738198,
+     "falls": 17,
+     "recovery_time_median": 0.0,
+     "effort": 0.13384110042869263,
+     "saturated": 0.22549999999999998,
+     "impact": 3.173010900281212
+    },
+    "fault_aware": {
+     "success": 32,
+     "interval": [
+      0.6524269352437855,
+      0.8950001032811363
+     ],
+     "outcomes": {
+      "recovered": 32,
+      "failed": 8
+     },
+     "rmse_median": 0.0019670539547571196,
+     "max_error_median": 0.002291226888701991,
+     "falls": 8,
+     "recovery_time_median": 0.0,
+     "effort": 0.019138807986003877,
+     "saturated": 0.00245,
+     "impact": 2.8589348238323122
+    },
+    "rmse_ratio": [
+     0.09683000077812771,
+     0.05738619395515542,
+     0.1271959791947303
+    ],
+    "p_holm": 1.0132789611816406e-06
+   },
+   {
+    "scenario": "message_loss",
+    "trials": 40,
+    "p": 0.0009765625,
+    "baseline": {
+     "success": 17,
+     "interval": [
+      0.2850939246378106,
+      0.5780493157309589
+     ],
+     "outcomes": {
+      "failed": 22,
+      "recovered": 17,
+      "off_target": 1
+     },
+     "rmse_median": 0.28854659540891,
+     "max_error_median": 0.61556375085661,
+     "falls": 22,
+     "recovery_time_median": 0.0,
+     "effort": 0.13042833031703,
+     "saturated": 0.24942142857142854,
+     "impact": 3.494588615586996
+    },
+    "fault_aware": {
+     "success": 28,
+     "interval": [
+      0.5456998105658182,
+      0.8192515484507963
+     ],
+     "outcomes": {
+      "failed": 12,
+      "recovered": 28
+     },
+     "rmse_median": 0.0025801211831568173,
+     "max_error_median": 0.004331065051093907,
+     "falls": 12,
+     "recovery_time_median": 0.0,
+     "effort": 0.017005664495117333,
+     "saturated": 0.0071285714285714286,
+     "impact": 3.1061265431863347
+    },
+    "rmse_ratio": [
+     1.0220897036618195,
+     0.96442985006328,
+     1.0368416407960541
+    ],
+    "p_holm": 0.015625
+   },
+   {
+    "scenario": "weak_motor",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0014757804975511924,
+     "max_error_median": 0.0018583237697761537,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0018393481143929324,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0014561305203857258,
+     "max_error_median": 0.001913693220587001,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0020898595619500207,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.9998823500891211,
+     0.9993505117795782,
+     1.0004728041943722
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "weak_motor_and_push",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 23,
+     "interval": [
+      0.42195068426904103,
+      0.7149060753621894
+     ],
+     "outcomes": {
+      "recovered": 23,
+      "failed": 16,
+      "off_target": 1
+     },
+     "rmse_median": 0.015835184192284586,
+     "max_error_median": 0.05040775078617639,
+     "falls": 16,
+     "recovery_time_median": 0.0,
+     "effort": 0.027043227172879835,
+     "saturated": 0.06401428571428572,
+     "impact": 2.1166703026103066
+    },
+    "fault_aware": {
+     "success": 24,
+     "interval": [
+      0.44595893542800863,
+      0.7365167440802984
+     ],
+     "outcomes": {
+      "recovered": 24,
+      "failed": 15,
+      "off_target": 1
+     },
+     "rmse_median": 0.014249068642777701,
+     "max_error_median": 0.04242140028546093,
+     "falls": 15,
+     "recovery_time_median": 0.0,
+     "effort": 0.0037142604206817746,
+     "saturated": 3.571428571428572e-05,
+     "impact": 2.3174882651368134
+    },
+    "rmse_ratio": [
+     1.0387510846598664,
+     0.9970478853509469,
+     1.1270108728482402
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "torque_limit",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0016898468624632916,
+     "max_error_median": 0.002049577511295624,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0018803928092187318,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0016526589334747857,
+     "max_error_median": 0.0021688438630462015,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.001866914821968497,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.9999660986617037,
+     0.9997927086162716,
+     1.0004299791951354
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "friction",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0014803532757961277,
+     "max_error_median": 0.0018012326007702131,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.001770045649635144,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.0014807163321024406,
+     "max_error_median": 0.001801231661082455,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.001769624562406346,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.9999282941327597,
+     0.9996416623274172,
+     1.0000900533936596
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "payload",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.012296075160368035,
+     "max_error_median": 0.012773259414173491,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0021965060657644217,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.012294306225554039,
+     "max_error_median": 0.01277270395920728,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0021961278717602165,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.9999596476670557,
+     0.9999070231412528,
+     1.0000642450750623
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "lasting_force",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 34,
+     "interval": [
+      0.7092767550401498,
+      0.9293881232389256
+     ],
+     "outcomes": {
+      "recovered": 34,
+      "failed": 6
+     },
+     "rmse_median": 0.005322519456780063,
+     "max_error_median": 0.008892931763109449,
+     "falls": 6,
+     "recovery_time_median": 0.0,
+     "effort": 0.03102021362272427,
+     "saturated": 0.07252142857142857,
+     "impact": 3.4759293132879328
+    },
+    "fault_aware": {
+     "success": 33,
+     "interval": [
+      0.6805000953869541,
+      0.9125458630150444
+     ],
+     "outcomes": {
+      "recovered": 33,
+      "failed": 7
+     },
+     "rmse_median": 0.005322347397436197,
+     "max_error_median": 0.008892931855744048,
+     "falls": 7,
+     "recovery_time_median": 0.0,
+     "effort": 0.0036844552178079935,
+     "saturated": 0.0008285714285714285,
+     "impact": 3.0990047269309455
+    },
+    "rmse_ratio": [
+     1.0002174475906649,
+     0.9999943708677685,
+     1.0005954208966208
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "bias_and_weak_motor",
+    "trials": 40,
+    "p": 0.0078125,
+    "baseline": {
+     "success": 32,
+     "interval": [
+      0.6524269352437855,
+      0.8950001032811363
+     ],
+     "outcomes": {
+      "off_target": 7,
+      "recovered": 32,
+      "failed": 1
+     },
+     "rmse_median": 0.01933732115288119,
+     "max_error_median": 0.020906688944524417,
+     "falls": 1,
+     "recovery_time_median": 0.0,
+     "effort": 0.006500858924182042,
+     "saturated": 0.007328571428571429,
+     "impact": 3.1423724846577796
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.001575785586200348,
+     "max_error_median": 0.0021651861826412237,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.0025486742068910875,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.13375148469477588,
+     0.05845188615350911,
+     0.22786618073173007
+    ],
+    "p_holm": 0.1015625
+   },
+   {
+    "scenario": "motor_dead",
+    "trials": 40,
+    "p": 0.03125,
+    "baseline": {
+     "success": 30,
+     "interval": [
+      0.5980603845146479,
+      0.8581288142561201
+     ],
+     "outcomes": {
+      "recovered": 30,
+      "failed": 10
+     },
+     "rmse_median": 0.0021879710235052034,
+     "max_error_median": 0.003467619377859528,
+     "falls": 10,
+     "recovery_time_median": 0.0,
+     "effort": 0.05235400370207442,
+     "saturated": 0.14827857142857143,
+     "impact": 2.703337946474425
+    },
+    "fault_aware": {
+     "success": 36,
+     "interval": [
+      0.7694822464406407,
+      0.9604204715925885
+     ],
+     "outcomes": {
+      "recovered": 36,
+      "failed": 4
+     },
+     "rmse_median": 0.007735203483638358,
+     "max_error_median": 0.011073362958571285,
+     "falls": 4,
+     "recovery_time_median": 0.0,
+     "effort": 0.004248683911996577,
+     "saturated": 0.005742857142857142,
+     "impact": 2.8058190204460303
+    },
+    "rmse_ratio": [
+     1.9441773239131506,
+     1.0011117595763968,
+     4.113735673035774
+    ],
+    "p_holm": 0.34375
+   },
+   {
+    "scenario": "hard_push",
+    "trials": 40,
+    "p": 1.0,
+    "baseline": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "failed": 40
+     },
+     "rmse_median": 0.5383733435073421,
+     "max_error_median": 0.6318891504040225,
+     "falls": 40,
+     "recovery_time_median": null,
+     "effort": 0.2258309114743668,
+     "saturated": 0.5856928571428571,
+     "impact": 3.5163566282089547
+    },
+    "fault_aware": {
+     "success": 0,
+     "interval": [
+      0.0,
+      0.08762160245846368
+     ],
+     "outcomes": {
+      "failed": 40
+     },
+     "rmse_median": 0.5048113325138,
+     "max_error_median": 0.5491309426709265,
+     "falls": 40,
+     "recovery_time_median": null,
+     "effort": 0.006428466444583432,
+     "saturated": 0.006107142857142858,
+     "impact": 3.2983365167624528
+    },
+    "rmse_ratio": null,
+    "p_holm": 1.0
+   },
+   {
+    "scenario": "noise_and_push",
+    "trials": 40,
+    "p": 0.03125,
+    "baseline": {
+     "success": 26,
+     "interval": [
+      0.4950588071541522,
+      0.7786547121083087
+     ],
+     "outcomes": {
+      "recovered": 26,
+      "off_target": 4,
+      "failed": 10
+     },
+     "rmse_median": 0.016968017572616845,
+     "max_error_median": 0.05122184738142261,
+     "falls": 10,
+     "recovery_time_median": 0.0,
+     "effort": 0.04896187062575783,
+     "saturated": 0.11409285714285715,
+     "impact": 3.4370781396777135
+    },
+    "fault_aware": {
+     "success": 32,
+     "interval": [
+      0.6524269352437855,
+      0.8950001032811363
+     ],
+     "outcomes": {
+      "recovered": 32,
+      "failed": 8
+     },
+     "rmse_median": 0.009244560802586331,
+     "max_error_median": 0.03319586836386494,
+     "falls": 8,
+     "recovery_time_median": 0.0,
+     "effort": 0.0028034875284403678,
+     "saturated": 0.0,
+     "impact": 2.550000902657028
+    },
+    "rmse_ratio": [
+     0.8113854875368329,
+     0.49330663638896644,
+     0.8984956960484978
+    ],
+    "p_holm": 0.34375
+   },
+   {
+    "scenario": "tilt_bias_and_payload",
+    "trials": 40,
+    "p": 7.275957614183426e-12,
+    "baseline": {
+     "success": 2,
+     "interval": [
+      0.01382066726155863,
+      0.16503877495105868
+     ],
+     "outcomes": {
+      "off_target": 31,
+      "failed": 7,
+      "recovered": 2
+     },
+     "rmse_median": 0.05747741916556108,
+     "max_error_median": 0.06453003564051826,
+     "falls": 7,
+     "recovery_time_median": 1.279,
+     "effort": 0.027920540957196184,
+     "saturated": 0.06653571428571428,
+     "impact": 3.5197754357037487
+    },
+    "fault_aware": {
+     "success": 40,
+     "interval": [
+      0.9123783975415363,
+      1.0
+     ],
+     "outcomes": {
+      "recovered": 40
+     },
+     "rmse_median": 0.011494320115368174,
+     "max_error_median": 0.01204225604542267,
+     "falls": 0,
+     "recovery_time_median": 0.0,
+     "effort": 0.002144515898265676,
+     "saturated": 0.0,
+     "impact": null
+    },
+    "rmse_ratio": [
+     0.2120260453432969,
+     0.1730659478570217,
+     0.25115242007149025
+    ],
+    "p_holm": 1.382431946694851e-10
+   }
+  ],
+  "limits": [
+   {
+    "scenario": "push",
+    "baseline": {
+     "held": [
+      31.972667037709243,
+      107.20865640147989
+     ],
+     "lost": [
+      75.38708124688301,
+      109.9256022345685
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      31.972667037709243,
+      107.20865640147989
+     ],
+     "lost": [
+      75.38708124688301,
+      109.9256022345685
+     ]
+    }
+   },
+   {
+    "scenario": "encoder_bias",
+    "baseline": {
+     "held": [
+      0.09506814216174775,
+      0.3891915659430055
+     ],
+     "lost": [
+      0.33286943444429606,
+      0.36308498705675885
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.09506814216174775,
+      0.3891915659430055
+     ],
+     "lost": null
+    }
+   },
+   {
+    "scenario": "encoder_noise",
+    "baseline": {
+     "held": [
+      0.02227565304935848,
+      0.09761451997237158
+     ],
+     "lost": [
+      0.05659361325798648,
+      0.09926646594385154
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.02227565304935848,
+      0.09926646594385154
+     ],
+     "lost": null
+    }
+   },
+   {
+    "scenario": "tilt_bias",
+    "baseline": {
+     "held": [
+      0.043724897025982534,
+      0.05722911427959836
+     ],
+     "lost": [
+      0.06356632215670566,
+      0.19853991669144191
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.043724897025982534,
+      0.19853991669144191
+     ],
+     "lost": null
+    }
+   },
+   {
+    "scenario": "message_delay",
+    "baseline": {
+     "held": [
+      0.005178517783530855,
+      0.007582858328397235
+     ],
+     "lost": [
+      0.00793184605421664,
+      0.015958034361786482
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.005178517783530855,
+      0.014767451584467756
+     ],
+     "lost": [
+      0.013034929992749206,
+      0.015958034361786482
+     ]
+    }
+   },
+   {
+    "scenario": "message_loss",
+    "baseline": {
+     "held": [
+      0.4339240362005944,
+      0.7169992360397235
+     ],
+     "lost": [
+      0.6380024561247473,
+      0.9412481536152074
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.4339240362005944,
+      0.7687878118751675
+     ],
+     "lost": [
+      0.8042532561314082,
+      0.9412481536152074
+     ]
+    }
+   },
+   {
+    "scenario": "lasting_force",
+    "baseline": {
+     "held": [
+      8.180097968811864,
+      22.02373204340725
+     ],
+     "lost": [
+      22.328460784354,
+      29.83419115683223
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      8.180097968811864,
+      22.02373204340725
+     ],
+     "lost": [
+      18.09513978805854,
+      29.83419115683223
+     ]
+    }
+   },
+   {
+    "scenario": "motor_dead",
+    "baseline": {
+     "held": [
+      0.0005540655883882994,
+      0.11893733321850815
+     ],
+     "lost": [
+      0.008510230089742986,
+      0.09956567319698563
+     ]
+    },
+    "fault_aware": {
+     "held": [
+      0.0005540655883882994,
+      0.11893733321850815
+     ],
+     "lost": [
+      0.008510230089742986,
+      0.03987912290324723
+     ]
+    }
+   },
+   {
+    "scenario": "hard_push",
+    "baseline": {
+     "held": null,
+     "lost": [
+      131.70015248743036,
+      239.99552184176457
+     ]
+    },
+    "fault_aware": {
+     "held": null,
+     "lost": [
+      131.70015248743036,
+      239.99552184176457
+     ]
+    }
+   }
+  ],
+  "detection": {
+   "threshold": {
+    "recall": 0.4305555555555556,
+    "precision": 1.0,
+    "false_alarm_trials": 0,
+    "trials": 760,
+    "delay_median": 0.04700000000000015,
+    "delay_p90": 1.8008000000000004,
+    "per_scenario": {
+     "push": [
+      24,
+      40
+     ],
+     "encoder_bias": [
+      40,
+      40
+     ],
+     "encoder_noise": [
+      40,
+      40
+     ],
+     "encoder_freeze_and_push": [
+      27,
+      40
+     ],
+     "tilt_bias": [
+      0,
+      40
+     ],
+     "message_delay": [
+      8,
+      40
+     ],
+     "message_loss": [
+      12,
+      40
+     ],
+     "weak_motor": [
+      0,
+      40
+     ],
+     "weak_motor_and_push": [
+      26,
+      40
+     ],
+     "torque_limit": [
+      0,
+      40
+     ],
+     "friction": [
+      0,
+      40
+     ],
+     "payload": [
+      0,
+      40
+     ],
+     "lasting_force": [
+      7,
+      40
+     ],
+     "bias_and_weak_motor": [
+      40,
+      40
+     ],
+     "motor_dead": [
+      6,
+      40
+     ],
+     "hard_push": [
+      40,
+      40
+     ],
+     "noise_and_push": [
+      40,
+      40
+     ],
+     "tilt_bias_and_payload": [
+      0,
+      40
+     ]
+    },
+    "quiet_hours": 0.4753438888888889
+   },
+   "residual": {
+    "recall": 0.7430555555555556,
+    "precision": 1.0,
+    "false_alarm_trials": 0,
+    "trials": 760,
+    "delay_median": 0.010000000000000231,
+    "delay_p90": 0.192,
+    "per_scenario": {
+     "push": [
+      40,
+      40
+     ],
+     "encoder_bias": [
+      40,
+      40
+     ],
+     "encoder_noise": [
+      40,
+      40
+     ],
+     "encoder_freeze_and_push": [
+      40,
+      40
+     ],
+     "tilt_bias": [
+      40,
+      40
+     ],
+     "message_delay": [
+      40,
+      40
+     ],
+     "message_loss": [
+      40,
+      40
+     ],
+     "weak_motor": [
+      7,
+      40
+     ],
+     "weak_motor_and_push": [
+      40,
+      40
+     ],
+     "torque_limit": [
+      4,
+      40
+     ],
+     "friction": [
+      0,
+      40
+     ],
+     "payload": [
+      0,
+      40
+     ],
+     "lasting_force": [
+      16,
+      40
+     ],
+     "bias_and_weak_motor": [
+      40,
+      40
+     ],
+     "motor_dead": [
+      28,
+      40
+     ],
+     "hard_push": [
+      40,
+      40
+     ],
+     "noise_and_push": [
+      40,
+      40
+     ],
+     "tilt_bias_and_payload": [
+      40,
+      40
+     ]
+    },
+    "quiet_hours": 0.4753438888888889
+   },
+   "statistical": {
+    "recall": 0.6513888888888889,
+    "precision": 1.0,
+    "false_alarm_trials": 0,
+    "trials": 760,
+    "delay_median": 0.03400000000000003,
+    "delay_p90": 1.7252,
+    "per_scenario": {
+     "push": [
+      40,
+      40
+     ],
+     "encoder_bias": [
+      40,
+      40
+     ],
+     "encoder_noise": [
+      40,
+      40
+     ],
+     "encoder_freeze_and_push": [
+      40,
+      40
+     ],
+     "tilt_bias": [
+      40,
+      40
+     ],
+     "message_delay": [
+      8,
+      40
+     ],
+     "message_loss": [
+      16,
+      40
+     ],
+     "weak_motor": [
+      0,
+      40
+     ],
+     "weak_motor_and_push": [
+      40,
+      40
+     ],
+     "torque_limit": [
+      1,
+      40
+     ],
+     "friction": [
+      0,
+      40
+     ],
+     "payload": [
+      0,
+      40
+     ],
+     "lasting_force": [
+      16,
+      40
+     ],
+     "bias_and_weak_motor": [
+      40,
+      40
+     ],
+     "motor_dead": [
+      28,
+      40
+     ],
+     "hard_push": [
+      40,
+      40
+     ],
+     "noise_and_push": [
+      40,
+      40
+     ],
+     "tilt_bias_and_payload": [
+      40,
+      40
+     ]
+    },
+    "quiet_hours": 0.4753438888888889
+   },
+   "learned": {
+    "recall": 0.7736111111111111,
+    "precision": 0.9982078853046595,
+    "false_alarm_trials": 1,
+    "trials": 760,
+    "delay_median": 0.05600000000000005,
+    "delay_p90": 1.4896,
+    "per_scenario": {
+     "push": [
+      34,
+      40
+     ],
+     "encoder_bias": [
+      40,
+      40
+     ],
+     "encoder_noise": [
+      40,
+      40
+     ],
+     "encoder_freeze_and_push": [
+      40,
+      40
+     ],
+     "tilt_bias": [
+      3,
+      40
+     ],
+     "message_delay": [
+      40,
+      40
+     ],
+     "message_loss": [
+      40,
+      40
+     ],
+     "weak_motor": [
+      17,
+      40
+     ],
+     "weak_motor_and_push": [
+      40,
+      40
+     ],
+     "torque_limit": [
+      8,
+      40
+     ],
+     "friction": [
+      0,
+      40
+     ],
+     "payload": [
+      40,
+      40
+     ],
+     "lasting_force": [
+      40,
+      40
+     ],
+     "bias_and_weak_motor": [
+      40,
+      40
+     ],
+     "motor_dead": [
+      29,
+      40
+     ],
+     "hard_push": [
+      26,
+      40
+     ],
+     "noise_and_push": [
+      40,
+      40
+     ],
+     "tilt_bias_and_payload": [
+      40,
+      40
+     ]
+    },
+    "quiet_hours": 0.4753438888888889
+   }
+  },
+  "diagnosis": {
+   "physics": {
+    "table": [
+     [
+      120,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      65,
+      0,
+      0,
+      15
+     ],
+     [
+      0,
+      0,
+      16,
+      0,
+      23
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      94
+     ]
+    ],
+    "judged": 335,
+    "confident": 0.6059701492537314,
+    "right_when_confident": 0.9901477832512315
+   },
+   "learned": {
+    "table": [
+     [
+      82,
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      80,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      53,
+      1,
+      0
+     ],
+     [
+      4,
+      0,
+      0,
+      136,
+      0
+     ]
+    ],
+    "judged": 357,
+    "confident": 0.9971988795518207,
+    "right_when_confident": 0.9859550561797753
+   }
+  }
+ },
+ "stability": {
+  "nominal": {
+   "points": 225,
+   "baseline": 119,
+   "fault_aware": 119
+  },
+  "weak_motor": {
+   "points": 225,
+   "baseline": 28,
+   "fault_aware": 41
+  },
+  "angle_bias": {
+   "points": 225,
+   "baseline": 118,
+   "fault_aware": 119
+  }
+ }
+}

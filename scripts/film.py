@@ -24,13 +24,15 @@ W, H, FPS = 1280, 720, 25
 VIEW = (616, 386)
 INK, SOFT, LINE, PAPER, BASE, AWARE, FAULT = ((22, 32, 43), (91, 107, 123), (223, 229, 234), (255, 255, 255), (132, 148, 164), (217, 100, 15), (196, 43, 43))
 STATES = {"normal": (44, 138, 91), "degraded": (226, 168, 32), "recovery": (47, 111, 176), "controlled_stop": (130, 72, 160), "stopped": (130, 72, 160), "failed": FAULT}
-# model, scenario, seed, first and last second, title, what goes wrong, name of the plotted signal, camera
+# model, scenario, seed, first and last second, title, what goes wrong, plotted signal and its largest value, camera.
+# These are development trials, chosen because they show one effect clearly. How often each happens: results/REPORT.md.
+JOINT, CART, BIPED = (1.05, 90, -6, (0, 0, -0.10)), (2.35, 90, -8, (0, 0, 0.30)), (2.45, 128, -10, (0, 0, 0.60))
 SCENES = [
-    ("joint", "encoder_freeze", 1001, 1.6, 6.4, "Smart joint", "the encoder freezes", "joint angle, rad", (1.35, 90, -8, (0, 0, -0.1))),
-    ("cartpole", "gyro_bias", 1003, 1.8, 6.8, "Inverted pendulum", "the gyro gets an offset", "pole angle, rad", (3.3, 90, -10, (0, 0, 0.3))),
-    ("cartpole", "motor_nearly_dead", 1001, 2.4, 6.6, "Inverted pendulum", "the motor loses most of its force: recovery is impossible", "pole angle, rad", (3.3, 90, -10, (0, 0, 0.3))),
-    ("biped", "tilt_bias", 1004, 1.0, 5.6, "Standing biped", "the tilt sensor gets an offset", "tilt of the trunk, rad", (2.7, 128, -10, (0, 0, 0.62))),
-    ("biped", "encoder_freeze_and_push", 1002, 1.4, 6.4, "Standing biped", "a joint encoder freezes, later the robot is pushed", "tilt of the trunk, rad", (2.7, 128, -10, (0, 0, 0.62))),
+    ("joint", "encoder_freeze", 1001, 1.6, 6.4, "Smart joint", "the encoder freezes", ("joint angle, rad", 2.0), JOINT),
+    ("cartpole", "gyro_bias", 1000, 1.8, 6.8, "Inverted pendulum", "the gyro gets an offset", ("pole angle, rad", 0.3), CART),
+    ("biped", "tilt_bias", 1004, 1.0, 5.6, "Standing biped", "the tilt sensor gets an offset", ("tilt of the trunk, rad", 0.3), BIPED),
+    ("biped", "encoder_freeze_and_push", 1010, 1.4, 6.4, "Standing biped", "a joint encoder freezes, later the robot is pushed", ("tilt of the trunk, rad", 0.8), BIPED),
+    ("cartpole", "motor_nearly_dead", 1001, 2.4, 6.8, "Inverted pendulum", "the motor loses most of its force: both controllers fail", ("pole angle, rad", 1.0), CART),
 ]
 NAMES = {"baseline": "Conventional controller", "fault_aware": "With diagnosis and recovery"}
 
@@ -122,7 +124,7 @@ def curves(c, box, t, series, now, span, limits, title, marks):
 
 
 def scene_frames(spec, only=None):
-    model, scenario, seed, begin, end, title, trouble, signal, camera = spec
+    model, scenario, seed, begin, end, title, trouble, (signal, top), camera = spec
     runs = {k: trial(model, scenario, seed, k) for k in NAMES}
     stages = {k: Stage(model, seed, camera) for k in NAMES}
     t = np.array(runs["baseline"]["trace"]["t"])
@@ -134,7 +136,6 @@ def scene_frames(spec, only=None):
     values = {k: np.array(r["trace"]["y"])[:, 0] if model == "joint" else np.array(r["trace"]["tilt"]) for k, r in runs.items()}
     effort = {k: np.array(r["trace"]["u"]) for k, r in runs.items()}
     motor = {"joint": (0, 8, "motor torque, N m"), "cartpole": (0, 15, "motor force, N"), "biped": (3, 40, "torque of the left ankle, N m")}[model]
-    top = {"joint": 1.6, "cartpole": 0.8, "biped": 0.8}[model]
     frames = np.arange(begin, end, 1 / FPS) if only is None else only
     for now in frames:
         i = int(np.searchsorted(t, now))
@@ -194,6 +195,8 @@ def scene_frames(spec, only=None):
                 c.rectangle(px(a), y + 36, max(3.0, px(min(b, now)) - px(a)), 14)
                 c.fill()
         state = states[i].replace("_", " ")
+        if state == "normal" and runs["fault_aware"]["trace"]["causes"][i].get("none", 0) < 0.5:
+            state = "normal, the fault is being compensated"
         colour(c, STATES[states[i]])
         c.rectangle(16, 690, 14, 14)
         c.fill()

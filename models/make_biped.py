@@ -89,6 +89,7 @@ def main():
       <geom type="box" size="0.07 0.10 0.045" pos="0 0 0.02" material="dark" class="body"/>
       <geom name="chest" type="box" size="0.085 0.135 0.14" pos="0 0 0.24" material="light" class="body"/>
       <geom type="box" size="0.004 0.075 0.05" pos="0.086 0 0.27" material="accent" class="shell"/>
+      <geom type="cylinder" size="0.03 0.04" pos="0.005 0 0.40" material="dark" class="shell"/>
       <geom name="head" type="ellipsoid" size="0.075 0.07 0.085" pos="0.01 0 0.48" material="dark" class="body"/>
       <body name="payload" pos="0.12 0 0.24">
         <inertial pos="0 0 0" mass="1e-6" diaginertia="1e-9 1e-9 1e-9"/>

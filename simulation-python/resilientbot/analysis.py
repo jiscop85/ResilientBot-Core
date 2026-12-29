@@ -133,7 +133,7 @@ def diagnosis(rows, judged):
 
 
 def success_figure(summary):
-    fig, axes = plt.subplots(1, 3, figsize=(13.5, 6.6), gridspec_kw={"wspace": 0.62})
+    fig, axes = plt.subplots(1, 3, figsize=(15, 6.6), gridspec_kw={"wspace": 0.8})
     for ax, (model, title) in zip(axes, MODELS.items(), strict=True):
         lines = summary[model]["scenarios"]
         for y, line in enumerate(lines):
@@ -190,6 +190,7 @@ def stability_figure():
             ax.scatter(a, b, s=size, color=colour, lw=0)
         ax.set_title(title)
         ax.set_xlabel("start angle (rad)")
+        ax.set_xticks([-0.5, 0, 0.5])
         ax.tick_params(length=0)
         ax.text(0.98, 0.97, f"{counts[name]['baseline']} / {counts[name]['fault_aware']}", transform=ax.transAxes, ha="right", va="top", fontsize=9, color=SOFT)
     axes[0].set_ylabel("start speed (rad/s)")
@@ -212,24 +213,81 @@ def ratio(x):
     return "–" if x is None else f"{x[0]:.2f} ({x[1]:.2f}–{x[2]:.2f})"
 
 
+def p_value(p):
+    return "< 0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def limits(rows):
+    """For scenarios with one fault: up to which severity does each controller succeed, and from where does it fail?"""
+    out = []
+    for name in dict.fromkeys(r["scenario"] for r in rows):
+        line = {"scenario": name}
+        for key in ("baseline", "fault_aware"):
+            rs = [r for r in rows if r["scenario"] == name and r["controller"] == key and len(r["faults"]) == 1 and r["faults"][0]["kind"] != "sensor_freeze"]
+            good, bad = ([abs(r["faults"][0]["severity"]) for r in rs if r["success"] is won] for won in (True, False))
+            line[key] = {"held": [min(good), max(good)] if good else None, "lost": [min(bad), max(bad)] if bad else None}
+        if any(line[k]["lost"] for k in ("baseline", "fault_aware")):
+            out.append(line)
+    return out
+
+
+def missed(detection):
+    """Alarms of each detector in the scenarios where the residual detector finds fewer than 90 % of the faults."""
+    names = [n for n, (k, total) in detection["residual"]["per_scenario"].items() if k < 0.9 * total]
+    return table(["Scenario", *DETECTORS], [[n, *("{}/{}".format(*detection[d]["per_scenario"][n]) for d in DETECTORS)] for n in names])
+
+
+def overview(summary):
+    """The short version, including every scenario in which the fault-aware system does worse."""
+    lines = [(MODELS[m], x) for m in MODELS for x in summary[m]["scenarios"]]
+    better = [(m, x) for m, x in lines if x["p_holm"] < 0.05 and x["fault_aware"]["success"] > x["baseline"]["success"]]
+    worse = [(m, x) for m, x in lines if x["p_holm"] < 0.05 and x["fault_aware"]["success"] < x["baseline"]["success"]]
+    fewer = [(m, x) for m, x in lines if x["fault_aware"]["success"] < x["baseline"]["success"]]
+    larger = [(m, x) for m, x in lines if x["rmse_ratio"] and x["rmse_ratio"][1] > 1.005]
+    lost = [(m, x) for m, x in lines if x["fault_aware"]["success"] < 0.9 * x["trials"]]
+    names = lambda xs, f: "; ".join(f"{m.lower()} {x['scenario']} ({f(x)})" for m, x in xs) or "none"  # noqa: E731
+    count = lambda x: f"{x['baseline']['success']} → {x['fault_aware']['success']} of {x['trials']}"  # noqa: E731
+    aware = lambda x: f"{x['fault_aware']['success']} of {x['trials']}"  # noqa: E731
+    factor = lambda x: f"{x['rmse_ratio'][0]:.2f}"  # noqa: E731
+    return ["## Overview", "",
+            f"- {len(lines)} scenarios. Success differs significantly in {len(better) + len(worse)}: "
+            f"the fault-aware system is better in {len(better)} and worse in {len(worse)}.",
+            f"- Significantly better: {names(better, count)}.",
+            f"- Fewer successes than the conventional controller, significant or not: {names(fewer, count)}.",
+            f"- Larger tracking error (interval of the RMSE ratio above 1): {names(larger, factor)}.",
+            f"- Fewer than 90 % successes with fault handling: {names(lost, aware)}.", ""]
+
+
 def write_report(summary):
     out = ["# Results of the held-out evaluation", "",
            "Written by `python -m resilientbot.analysis report`. Success criteria: `benchmarks/criteria.json`, fixed before this run. "
            "Every line compares both controllers on the same robots, missions, faults and random numbers. p: exact McNemar test, Holm-corrected within each robot. "
-           "RMSE ratio: fault-aware / conventional, median over pairs in which neither fell, with a bootstrap interval; below 1 is better.", ""]
+           "RMSE ratio: fault-aware / conventional, median over pairs in which neither fell, with a bootstrap interval; below 1 is better. "
+           "A recovery time of 0 means that the error never left the allowed band. Falls: the pole or robot fell, or the joint or cart left its range.", "",
+           *overview(summary)]
     for model, title in MODELS.items():
         s = summary[model]
         out += [f"## {title}", "", table(
             ["Scenario", "Conventional", "Fault-aware", "p", "RMSE ratio", f"Largest error, {UNIT[model]}", "Recovery time, s", "Falls"],
-            [[x["scenario"], f"{x['baseline']['success']}/{x['trials']}", f"{x['fault_aware']['success']}/{x['trials']}", f"{x['p_holm']:.3f}", ratio(x["rmse_ratio"]),
+            [[x["scenario"], f"{x['baseline']['success']}/{x['trials']}", f"{x['fault_aware']['success']}/{x['trials']}", p_value(x["p_holm"]), ratio(x["rmse_ratio"]),
               f"{x['baseline']['max_error_median']:.3f} / {x['fault_aware']['max_error_median']:.3f}",
               " / ".join("–" if x[k]["recovery_time_median"] is None else f"{x[k]['recovery_time_median']:.2f}" for k in ("baseline", "fault_aware")),
               f"{x['baseline']['falls']} / {x['fault_aware']['falls']}"] for x in s["scenarios"]]), "",
             table(["Detector", "Recall", "Precision", "Trials with a false alarm", "Median delay, ms", "90 % within, ms"],
                   [[n, f"{100 * d['recall']:.1f} %", f"{100 * d['precision']:.1f} %", f"{d['false_alarm_trials']} of {d['trials']}", f"{1000 * d['delay_median']:.0f}",
                     f"{1000 * d['delay_p90']:.0f}"] for n, d in s["detection"].items()]), "",
+            "A false alarm is one before the fault or in a trial without a fault: {:.0f} minutes of robot time in total."
+            .format(60 * s["detection"]["residual"]["quiet_hours"]), "",
+            "Faults that are often missed (alarms / trials):", "", missed(s["detection"]), "",
             table(["Diagnosis of single faults", "Trials with an alarm", "Names a cause (≥ 0.7)", "Right when it does"],
                   [[n, d["judged"], f"{100 * d['confident']:.0f} %", f"{100 * d['right_when_confident']:.0f} %"] for n, d in s["diagnosis"].items()]), ""]
+    spread = lambda x: "–" if x is None else f"{x[0]:.3g} to {x[1]:.3g}"  # noqa: E731
+    out += ["## Where the limits are", "", "Severities of the held-out trials that each controller mastered and lost, for scenarios with one fault and at least one loss. "
+            "Units: `docs/FAULT_MODELS.md`. Overlapping ranges mean that something else also decides, for example direction or moment. This table describes the "
+            "trials afterwards, it was not part of the plan.", "",
+            table(["Robot", "Scenario", "Conventional: mastered", "lost", "Fault-aware: mastered", "lost"],
+                  [[MODELS[m], x["scenario"], *(spread(x[c][k]) for c in ("baseline", "fault_aware") for k in ("held", "lost"))]
+                   for m in MODELS for x in summary[m]["limits"]]), ""]
     r = summary["host"]
     out += ["## Cost on the host", "", f"{r['machine']}. Wall-clock times, no real-time guarantee.", "",
             table(["Robot", "Control, median / 99 %, µs", "Whole tick, median / 99 %, µs", "Peak memory: runtime, simulation, control, MB"],
@@ -250,7 +308,7 @@ def report():
             data = reports(model)
             rows = data["reports"]
             detected, judged = detection(model, rows)
-            summary[model] = {"criterion": data["criterion"], "scenarios": compare(rows), "detection": detected, "diagnosis": diagnosis(rows, judged)}
+            summary[model] = {"criterion": data["criterion"], "scenarios": compare(rows), "limits": limits(rows), "detection": detected, "diagnosis": diagnosis(rows, judged)}
             latency = {k: float(np.median([r["latency_us"][k] for r in rows])) for k in rows[0]["latency_us"]}
             summary["host"][model] = latency | {"memory": {k: max(u["peak_megabytes"] for n, u in data["usage"] if n == k) for k in ("runtime", "simulation", "control")},
                                                 "cpu_seconds": {k: sum(u["cpu_seconds"] for n, u in data["usage"] if n == k) for k in ("simulation", "control")}}
