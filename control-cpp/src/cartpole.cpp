@@ -16,9 +16,10 @@ using Filter = Ekf<6>;  // position, angle, speed, angular speed, unexplained fo
 
 class CartPole final : public Controller {
  public:
-  CartPole(double dt, bool aware)
+  CartPole(double dt, Handling handling)
       : dt_(dt),
-        aware_(aware),
+        aware_(handling == Handling::full),
+        guarded_(handling == Handling::guarded),
         link_(dt),
         finder_({{"actuator", -1.0, 0.0}, {"friction", -10.0, 0.0}, {"external", -15.0, 15.0}}, 0.6, 0.05) {
     filter_.P.diagonal() << 1e-2, 1e-2, 1e-2, 1e-2, 1e-4, 1e-4;
@@ -102,7 +103,8 @@ class CartPole final : public Controller {
     if (aware_ && common) filter_.P.diagonal() += (Filter::State() << 0, 0, 0.02, 0.1, 0.5, 5.0).finished();
     for (int i = 0; i < 3; ++i) {
       const bool use = watch_[i].use(common);
-      if (aware_ ? use : s[i].has_value()) filter_.update(direction(i), *s[i] - (aware_ ? watch_[i].offset() : 0), kVariance[i]);
+      if (aware_ ? use : guarded_ ? watch_[i].plausible(false) : s[i].has_value())
+        filter_.update(direction(i), *s[i] - (aware_ ? watch_[i].offset() : 0), kVariance[i]);
     }
   }
 
@@ -135,9 +137,21 @@ class CartPole final : public Controller {
     h.statistical = false;
     for (int i = 0; i < 3; ++i) h.statistical |= cusum_[i].add(std::abs(watch_[i].z()));
     h.statistical |= cusum_[3].add(std::abs(x(4)) / 0.7);
-    h.features = {std::clamp(watch_[0].z(), -20., 20.), std::clamp(watch_[1].z(), -20., 20.), std::clamp(watch_[2].z(), -20., 20.),
-                  std::min(watch_[0].energy(), 50.), std::min(watch_[1].energy(), 50.), std::min(watch_[2].energy(), 50.),
-                  x(4), x(5), command_, x(2), angle, error, missing, link_.age(), in.measured ? 0. : 1.,
+    h.features = {std::clamp(watch_[0].z(), -20., 20.),
+                  std::clamp(watch_[1].z(), -20., 20.),
+                  std::clamp(watch_[2].z(), -20., 20.),
+                  std::min(watch_[0].energy(), 50.),
+                  std::min(watch_[1].energy(), 50.),
+                  std::min(watch_[2].energy(), 50.),
+                  x(4),
+                  x(5),
+                  command_,
+                  x(2),
+                  angle,
+                  error,
+                  missing,
+                  link_.age(),
+                  in.measured ? 0. : 1.,
                   s[0] && s[1] && s[2] ? 0. : 1.};
     h.estimate = {x(0), x(1), x(2), x(3), x(4)};
   }
@@ -165,7 +179,7 @@ class CartPole final : public Controller {
   }
 
   double dt_;
-  bool aware_;
+  bool aware_, guarded_;
   Link link_;
   Filter filter_;
   Filter::Dynamics dynamics_ = [](const Filter::State& x, double u) -> Filter::State {
@@ -184,6 +198,6 @@ class CartPole final : public Controller {
 
 }  // namespace
 
-std::unique_ptr<Controller> make_cartpole(double dt, bool aware) { return std::make_unique<CartPole>(dt, aware); }
+std::unique_ptr<Controller> make_cartpole(double dt, Handling handling) { return std::make_unique<CartPole>(dt, handling); }
 
 }  // namespace rb

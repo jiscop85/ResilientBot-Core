@@ -51,7 +51,7 @@ pub struct Trial<'a> {
     pub scenario: &'a Scenario,
     pub split: Split,
     pub seed: u64,
-    /// `baseline` or `fault_aware`.
+    /// `baseline`, `guarded` or `fault_aware`.
     pub controller: &'a str,
     /// Start state for stability studies; empty for the usual start.
     pub initial: Vec<f64>,

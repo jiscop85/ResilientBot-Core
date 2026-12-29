@@ -53,10 +53,11 @@ class Controller {
   virtual Json info() const { return Json::object(); }
 };
 
-// `aware` false gives the conventional controller: same gains and filter, no fault handling.
-std::unique_ptr<Controller> make_joint(double dt, bool aware);
-std::unique_ptr<Controller> make_cartpole(double dt, bool aware);
-std::unique_ptr<Controller> make_biped(double dt, bool aware);
+// All three share gains and filter. `none` trusts every sensor, `guarded` ignores implausible values, `full` handles faults.
+enum class Handling { none, guarded, full };
+std::unique_ptr<Controller> make_joint(double dt, Handling handling);
+std::unique_ptr<Controller> make_cartpole(double dt, Handling handling);
+std::unique_ptr<Controller> make_biped(double dt, Handling handling);
 
 // Tells late and lost messages from single sensors that are silent.
 class Link {

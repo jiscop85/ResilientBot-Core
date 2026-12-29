@@ -104,6 +104,18 @@ TEST(Watch, TellsFrozenAndSilentSensorsAndIgnoresACommonBlow) {
   EXPECT_FALSE(moved.failed());
 }
 
+TEST(Watch, SimpleGuardIgnoresFrozenAndWrongValuesButNotForever) {
+  Watch alone, twin, frozen;
+  int ignored = 0;
+  for (int i = 0; i < 40; ++i) {
+    alone.look(1.0 + 1e-3 * (i % 2), 0.0, 0.01), twin.look(1.0 + 1e-3 * (i % 2), 0.0, 0.01), frozen.look(0.5, 0.5, 0.01);
+    ignored += !alone.plausible(false);
+    EXPECT_FALSE(twin.plausible(true));  // its twin fits: this one is wrong
+    EXPECT_EQ(frozen.plausible(false), i < 15);
+  }
+  EXPECT_EQ(ignored, 12);
+}
+
 TEST(Watch, MeasuresAConstantOffset) {
   std::mt19937 rng(2);
   std::normal_distribution<double> n(0, 1e-3);
@@ -139,7 +151,8 @@ TEST(Biped, KinematicsAndVelocityAgree) {
   q << 0.1, -0.3, 0.6, -0.2, -0.05, -0.1, -0.2, 0.4, -0.25, 0.08;
   v << 0.3, -0.2, 0.5, 0.1, -0.4, 0.2, 0.3, -0.6, 0.2, 0.1;
   const Eigen::Vector3d spin(0.3, -0.2, 0.1);
-  const Eigen::Matrix3d R = (Eigen::AngleAxisd(0.1, Eigen::Vector3d::UnitY()) * Eigen::AngleAxisd(-0.05, Eigen::Vector3d::UnitX())).matrix();
+  const Eigen::Matrix3d R =
+      (Eigen::AngleAxisd(0.1, Eigen::Vector3d::UnitY()) * Eigen::AngleAxisd(-0.05, Eigen::Vector3d::UnitX())).matrix();
   const double h = 1e-6;
   const auto at = [&](double s) {
     const Eigen::Matrix3d turned = Eigen::AngleAxisd(s * spin.norm(), spin.normalized()).matrix() * R;
@@ -153,7 +166,8 @@ TEST(Biped, KinematicsAndVelocityAgree) {
 
 namespace {
 
-std::string observation(double q, const std::string& mode = R"({"state":"normal","accommodate":[],"scale":1,"stop":false})", double t = 0) {
+std::string observation(double q, const std::string& mode = R"({"state":"normal","accommodate":[],"scale":1,"stop":false})",
+                        double t = 0) {
   return R"({"v":1,"type":"observation","seq":0,"t":)" + std::to_string(t) + R"(,"t_measured":)" + std::to_string(t) +
          R"(,"channels":{"q_link":[)" + std::to_string(q) + R"(],"q_motor":[)" + std::to_string(q) +
          R"(],"torque":[0]},"reference":[0,0,0],"mode":)" + mode + "}";
@@ -180,6 +194,7 @@ TEST(Session, StoppingAJointStillCarriesTheLink) {
   Session s;
   s.answer(kConfigure);
   // A link that is held out at 1.2 rad: letting go would drop it.
-  const Json m = Json::parse(*s.answer(observation(1.2, R"({"state":"controlled_stop","accommodate":[],"scale":1,"stop":true})")));
+  const Json m =
+      Json::parse(*s.answer(observation(1.2, R"({"state":"controlled_stop","accommodate":[],"scale":1,"stop":true})")));
   EXPECT_NEAR(m.at("u")[0].get<double>(), joint::kGravity * std::sin(1.2), 0.5);
 }

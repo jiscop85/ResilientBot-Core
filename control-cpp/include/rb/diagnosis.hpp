@@ -37,16 +37,23 @@ class Watch {
   bool certain() const { return same_ >= kSame || missing_ >= kMissing; }
   // Another sensor turned out to have misled the prediction: start again.
   void reinstate() { failed_ = false, bad_ = 0, energy_ = 1, offset_ = 0; }
+  bool good() const { return present_ && !outlier_ && same_ < kSame; }
+  // The usual protection without a diagnosis: ignore values that stand still or are far off. Without a good twin
+  // a value that stays far off is believed again after a while, because then the prediction may be the wrong one.
+  bool plausible(bool twin) {
+    waited_ = present_ && outlier_ && !twin ? waited_ + 1 : 0;
+    return good() || (waited_ > kPatience && same_ < kSame);
+  }
   double z() const { return z_; }
   double energy() const { return energy_; }
 
  private:
   static constexpr double kBad = 8, kMissing = 10;
-  static constexpr int kSame = 15, kHeal = 150;
+  static constexpr int kSame = 15, kHeal = 150, kPatience = 12;
   bool present_ = false, outlier_ = false, failed_ = false;
   double z_ = 0, last_ = 0, energy_ = 1;
   double bad_ = 0, missing_ = 0;
-  int same_ = 0, good_ = 0;
+  int same_ = 0, good_ = 0, waited_ = 0;
   bool correct_;
   double offset_ = 0, sigma_ = 1;
   std::vector<double> deviations_;

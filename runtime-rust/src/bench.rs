@@ -1,4 +1,4 @@
-//! Many paired trials: the same seed gives both controllers the same robot, mission and faults.
+//! Many paired trials: the same seed gives all controllers the same robot, mission and faults.
 
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -10,7 +10,7 @@ use crate::child::Usage;
 use crate::scenario::{Split, Suite};
 use crate::trial::{resources, run, Criterion, Report, Rig, Trial};
 
-pub const CONTROLLERS: [&str; 2] = ["baseline", "fault_aware"];
+pub const CONTROLLERS: [&str; 3] = ["baseline", "guarded", "fault_aware"];
 
 /// Development and held-out seeds never overlap.
 pub fn first_seed(split: Split) -> u64 {
@@ -28,6 +28,7 @@ pub struct Plan<'a> {
     pub trials: u64,
     pub jobs: usize,
     pub only: Option<&'a str>,
+    pub controllers: &'a [&'a str],
     /// Folder for a thinned trace of every trial, for the learned detector.
     pub traces: Option<PathBuf>,
 }
@@ -42,7 +43,7 @@ pub fn bench(plan: &Plan) -> Result<Outcome, String> {
     let mut work = vec![];
     for s in plan.suite.scenarios.iter().filter(|s| plan.only.is_none_or(|o| o == s.name) && (plan.split == Split::Test || !s.held_out)) {
         for i in 0..plan.trials {
-            for c in CONTROLLERS {
+            for &c in plan.controllers {
                 work.push((s, first_seed(plan.split) + i, c));
             }
         }

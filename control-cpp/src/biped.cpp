@@ -26,14 +26,16 @@ constexpr double kG = 9.81;
 // Angle and speed of one joint from two encoders. The motion itself is unknown: white acceleration.
 class JointFilter {
  public:
-  void step(Reading a, Reading b, double dt, bool aware) {
+  void step(Reading a, Reading b, double dt, Handling handling) {
+    const bool aware = handling == Handling::full, guarded = handling == Handling::guarded;
     const auto still = [](const Ekf<2>::State& x, double) -> Ekf<2>::State { return {x(1), 0}; };
     filter_.predict(still, 0, dt, {1e-10, 30.0});
     const Ekf<2>::State h(1, 0);
     const double sigma = filter_.sigma(h, kVariance);
     a_.look(a, filter_.x(0), sigma);
     b_.look(b, filter_.x(0), sigma);
-    const bool same_way = (a_.outlier() || b_.outlier()) && a_.z() * b_.z() > 0 && std::min(std::abs(a_.z()), std::abs(b_.z())) > 2;
+    const bool same_way =
+        (a_.outlier() || b_.outlier()) && a_.z() * b_.z() > 0 && std::min(std::abs(a_.z()), std::abs(b_.z())) > 2;
     const bool alone = (a_.outlier() && (b_.failed() || !b)) || (b_.outlier() && (a_.failed() || !a));
     bool use_a = a_.use(same_way || alone), use_b = b_.use(same_way || alone);
     if (a_.failed() && b_.failed() && a_.certain() != b_.certain()) {
@@ -42,8 +44,8 @@ class JointFilter {
       if (aware) filter_.P(0, 0) += 0.01, filter_.P(1, 1) += 1;
     }
     if (aware && (same_way || alone)) filter_.P(1, 1) += 0.5;
-    if (aware ? use_a : a.has_value()) filter_.update(h, *a, kVariance);
-    if (aware ? use_b : b.has_value()) filter_.update(h, *b, kVariance);
+    if (aware ? use_a : guarded ? a_.plausible(b_.good()) : a.has_value()) filter_.update(h, *a, kVariance);
+    if (aware ? use_b : guarded ? b_.plausible(a_.good()) : b.has_value()) filter_.update(h, *b, kVariance);
   }
   void coast(double dt) {
     filter_.predict([](const Ekf<2>::State& x, double) -> Ekf<2>::State { return {x(1), 0}; }, 0, dt, {1e-10, 30.0});
@@ -67,7 +69,8 @@ class JointFilter {
 // Tilt about one axis from the inclinometer, the gyro and the legs of a robot that stands on flat soles.
 class TiltFilter {
  public:
-  void step(Reading tilt, Reading gyro, double legs, double dt, bool aware) {
+  void step(Reading tilt, Reading gyro, double legs, double dt, Handling handling) {
+    const bool aware = handling == Handling::full, guarded = handling == Handling::guarded;
     const auto still = [](const Ekf<2>::State& x, double) -> Ekf<2>::State { return {x(1), 0}; };
     filter_.predict(still, 0, dt, {1e-10, 20.0});
     const Ekf<2>::State ha(1, 0), hr(0, 1);
@@ -76,8 +79,10 @@ class TiltFilter {
     const bool common = tilt_.outlier() && gyro_.outlier();
     const bool use_tilt = tilt_.use(common), use_gyro = gyro_.use(common);
     if (aware && common) filter_.P(1, 1) += 0.5;
-    if (aware ? use_tilt : tilt.has_value()) filter_.update(ha, *tilt - (aware ? tilt_.offset() : 0), kTilt);
-    if (aware ? use_gyro : gyro.has_value()) filter_.update(hr, *gyro - (aware ? gyro_.offset() : 0), kGyro);
+    if (aware ? use_tilt : guarded ? tilt_.plausible(false) : tilt.has_value())
+      filter_.update(ha, *tilt - (aware ? tilt_.offset() : 0), kTilt);
+    if (aware ? use_gyro : guarded ? gyro_.plausible(false) : gyro.has_value())
+      filter_.update(hr, *gyro - (aware ? gyro_.offset() : 0), kGyro);
     // The legs only take over when the inclinometer cannot be trusted; a lifted sole would mislead them.
     if (aware && tilt_.failed()) filter_.update(ha, legs, 4e-4);
   }
@@ -129,7 +134,7 @@ class DriveWatch {
 
 class Biped final : public Controller {
  public:
-  Biped(double dt, bool aware) : dt_(dt), aware_(aware), link_(dt) {
+  Biped(double dt, Handling handling) : dt_(dt), handling_(handling), aware_(handling == Handling::full), link_(dt) {
     for (int i = 0; i < kJoints; ++i) stand_(i) = kStand[i % 5], limit_(i) = kLimit[i % 5];
     const Pose p = forward(Matrix3d::Identity(), stand_);
     home_ = p.com - p.support;
@@ -138,7 +143,9 @@ class Biped final : public Controller {
   Json info() const override {
     // Linear pendulum with the balance law: c'' = -Kp c - Kd c' (integral left out).
     const double root = kStiffness - kDamper * kDamper / 4;
-    return {{"mass", mass()}, {"com_height", home_.z()}, {"natural_frequency", std::sqrt(kG / home_.z())},
+    return {{"mass", mass()},
+            {"com_height", home_.z()},
+            {"natural_frequency", std::sqrt(kG / home_.z())},
             {"com_poles", {{-kDamper / 2, std::sqrt(std::max(0.0, root))}, {-kDamper / 2, -std::sqrt(std::max(0.0, root))}}}};
   }
 
@@ -149,7 +156,8 @@ class Biped final : public Controller {
     // Look ahead over the age of the newest message; the conventional controller takes it as new.
     const double age = aware_ ? std::min(link_.age(), 0.1) : 0;
     for (int k = 0; k < 2; ++k) angle_[k] = tilt_[k].angle() + age * tilt_[k].rate();
-    const Matrix3d R = (Eigen::AngleAxisd(angle_[1], Vector3d::UnitY()) * Eigen::AngleAxisd(angle_[0], Vector3d::UnitX())).matrix();
+    const Matrix3d R =
+        (Eigen::AngleAxisd(angle_[1], Vector3d::UnitY()) * Eigen::AngleAxisd(angle_[0], Vector3d::UnitX())).matrix();
     VectorXd q(kJoints), v(kJoints);
     for (int i = 0; i < kJoints; ++i) q(i) = joints_[i].q(), v(i) = joints_[i].v();
     q += age * v;
@@ -165,8 +173,8 @@ class Biped final : public Controller {
 
  private:
   static constexpr double kStiffness = 45, kDamper = 12, kIntegral = 25;  // CoM, per kg
-  static constexpr double kUpright = 700, kUprightDamper = 70;              // trunk, N m/rad and N m s/rad
-  static constexpr double kPosture = 40, kPostureDamper = 2;                // joints, N m/rad and N m s/rad
+  static constexpr double kUpright = 700, kUprightDamper = 70;            // trunk, N m/rad and N m s/rad
+  static constexpr double kPosture = 40, kPostureDamper = 2;              // joints, N m/rad and N m s/rad
 
   void estimate(const Input& in) {
     if (in.t == 0) {
@@ -181,13 +189,13 @@ class Biped final : public Controller {
     }
     const double dt = aware_ && newest_ >= 0 ? *in.measured - newest_ : dt_;
     newest_ = *in.measured;
-    for (int i = 0; i < kJoints; ++i) joints_[i].step(in.get("q_link", i), in.get("q_motor", i), dt, aware_);
+    for (int i = 0; i < kJoints; ++i) joints_[i].step(in.get("q_link", i), in.get("q_motor", i), dt, handling_);
     double legs[2] = {0, 0};
     for (int s = 0; s < 2; ++s) {
       legs[0] -= 0.5 * (joints_[5 * s].q() + joints_[5 * s + 4].q());
       legs[1] -= 0.5 * (joints_[5 * s + 1].q() + joints_[5 * s + 2].q() + joints_[5 * s + 3].q());
     }
-    for (int k = 0; k < 2; ++k) tilt_[k].step(in.get("tilt", k), in.get("gyro", k), legs[k], dt, aware_);
+    for (int k = 0; k < 2; ++k) tilt_[k].step(in.get("tilt", k), in.get("gyro", k), legs[k], dt, handling_);
     if (aware_ && link_.age() > 0.5 * dt_) return;  // command and torque would not belong together
     for (int i = 0; i < kJoints; ++i) drives_[i].step(command_(i), in.get("torque", i), dt_);
   }
@@ -235,17 +243,31 @@ class Biped final : public Controller {
     for (int i = 0; i < kJoints; ++i) {
       const Reading a = in.get("q_link", i), b = in.get("q_motor", i), m = in.get("torque", i);
       if (a && b) split_encoders = std::max(split_encoders, std::abs(*a - *b));
-      if (m && link_.age() < 0.5 * dt_) gap = std::max(gap, std::abs(std::clamp(command_(i), -limit_(i), limit_(i)) - *m) / limit_(i));
-      for (const Watch* w : {&joints_[i].a(), &joints_[i].b()}) energy = std::max(energy, w->energy()), z = std::max(z, std::abs(w->z()));
+      if (m && link_.age() < 0.5 * dt_)
+        gap = std::max(gap, std::abs(std::clamp(command_(i), -limit_(i), limit_(i)) - *m) / limit_(i));
+      for (const Watch* w : {&joints_[i].a(), &joints_[i].b()})
+        energy = std::max(energy, w->energy()), z = std::max(z, std::abs(w->z()));
       h.statistical |= sums_[i].add(std::max(std::abs(joints_[i].a().z()), std::abs(joints_[i].b().z())));
     }
-    for (int k = 0; k < 2; ++k) h.statistical |= sums_[kJoints + k].add(std::max(std::abs(tilt_[k].tilt().z()), std::abs(tilt_[k].gyro().z())));
+    for (int k = 0; k < 2; ++k)
+      h.statistical |= sums_[kJoints + k].add(std::max(std::abs(tilt_[k].tilt().z()), std::abs(tilt_[k].gyro().z())));
     h.statistical |= sums_[kJoints + 2].add(force_.norm() / 8);
     h.statistical |= sums_[kJoints + 3].add(gap / 0.02);
     const double lean = std::hypot(tilt_[0].angle(), tilt_[1].angle()), off = (com - home_).head<2>().norm();
     h.threshold = off > 0.05 || lean > 0.10 || split_encoders > 0.03;
-    h.features = {std::min(z, 20.), std::min(energy, 50.), split_encoders, gap, force_(0), force_(1), off, lean,
-                  std::abs(tilt_[0].tilt().z()), std::abs(tilt_[1].tilt().z()), link_.age(), in.measured ? 0. : 1., drift.head<2>().norm()};
+    h.features = {std::min(z, 20.),
+                  std::min(energy, 50.),
+                  split_encoders,
+                  gap,
+                  force_(0),
+                  force_(1),
+                  off,
+                  lean,
+                  std::abs(tilt_[0].tilt().z()),
+                  std::abs(tilt_[1].tilt().z()),
+                  link_.age(),
+                  in.measured ? 0. : 1.,
+                  drift.head<2>().norm()};
     h.estimate = {com.x() - home_.x(), com.y() - home_.y(), com.z(), tilt_[0].angle(), tilt_[1].angle()};
 
     // Capture point: where a foot would have to stand to stop the motion.
@@ -256,8 +278,8 @@ class Biped final : public Controller {
     (void)p;
   }
 
-  VectorXd balance(const Input& in, const Pose& p, const VectorXd& q, const VectorXd& v, const Vector3d& com, const Vector3d& drift,
-                   const Vector3d& spin, Health& h) {
+  VectorXd balance(const Input& in, const Pose& p, const VectorXd& q, const VectorXd& v, const Vector3d& com,
+                   const Vector3d& drift, const Vector3d& spin, Health& h) {
     Vector3d goal = home_;
     if (in.mode.stop) crouch_ = std::min(crouch_ + 0.10 * dt_, 0.12);  // sink slowly: a lower robot falls less far
     goal.z() -= crouch_;
@@ -275,7 +297,8 @@ class Biped final : public Controller {
     Vector3d force = m * (soft * kStiffness * e - soft * kDamper * drift);
     force.head<2>() += m * kIntegral * sum_;
     force.z() = m * (kG + soft * (150 * e.z() - 25 * drift.z()));
-    const Vector3d moment = -soft * Vector3d(kUpright * angle_[0] + kUprightDamper * spin.x(), kUpright * angle_[1] + kUprightDamper * spin.y(), 0);
+    const Vector3d moment =
+        -soft * Vector3d(kUpright * angle_[0] + kUprightDamper * spin.x(), kUpright * angle_[1] + kUprightDamper * spin.y(), 0);
 
     // Weak legs should carry less.
     std::array<double, 2> burden{1, 1};
@@ -321,8 +344,8 @@ class Biped final : public Controller {
   }
 
   // Smallest foot forces (weighted) that give the wanted force and moment, then the limits of the soles.
-  std::array<Eigen::Matrix<double, 6, 1>, 2> distribute(const Pose& p, const Vector3d& com, const Vector3d& force, const Vector3d& moment,
-                                                        const std::array<double, 2>& burden) const {
+  std::array<Eigen::Matrix<double, 6, 1>, 2> distribute(const Pose& p, const Vector3d& com, const Vector3d& force,
+                                                        const Vector3d& moment, const std::array<double, 2>& burden) const {
     Eigen::Matrix<double, 6, 12> A = Eigen::Matrix<double, 6, 12>::Zero();
     Eigen::Matrix<double, 12, 1> inverse;
     for (int s = 0; s < 2; ++s) {
@@ -359,6 +382,7 @@ class Biped final : public Controller {
   }
 
   double dt_;
+  Handling handling_;
   bool aware_;
   Link link_;
   VectorXd stand_{kJoints}, limit_{kJoints}, command_ = VectorXd::Zero(kJoints);
@@ -377,6 +401,6 @@ class Biped final : public Controller {
 
 }  // namespace
 
-std::unique_ptr<Controller> make_biped(double dt, bool aware) { return std::make_unique<Biped>(dt, aware); }
+std::unique_ptr<Controller> make_biped(double dt, Handling handling) { return std::make_unique<Biped>(dt, handling); }
 
 }  // namespace rb

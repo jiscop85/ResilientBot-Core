@@ -2,15 +2,15 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use resilientbot::bench::{bench, first_seed, Plan};
+use resilientbot::bench::{bench, first_seed, Plan, CONTROLLERS};
 use resilientbot::scenario::{Split, Suite};
 use resilientbot::trial::{describe, run, Criterion, Rig, Trial};
 
 const USAGE: &str = "\
 resilientbot <command> <model> [options]      models: joint, cartpole, biped, or a scenario file of your own (.json)
 
-  run    one trial                --scenario NAME [--seed N] [--controller baseline|fault_aware] [--trace FILE] [--initial a,b,..]
-  bench  many paired trials       [--split dev|test] [--trials N] [--jobs N] [--scenario NAME] [--out FILE] [--traces FOLDER]
+  run    one trial                --scenario NAME [--seed N] [--controller baseline|guarded|fault_aware] [--trace FILE] [--initial a,b,..]
+  bench  many paired trials       [--split dev|test] [--trials N] [--jobs N] [--scenario NAME] [--controllers a,b,..] [--out FILE] [--traces FOLDER]
   sweep  start states on a grid   --scenario NAME [--controller ..] --grid i:from:to:steps,j:from:to:steps --out FILE
   info   gains and linear analysis of the control engine
 
@@ -83,7 +83,7 @@ fn work() -> Result<(), String> {
         return Ok(());
     }
     let args = Args::parse()?;
-    let known = ["root", "scenario", "seed", "controller", "trace", "initial", "split", "trials", "jobs", "out", "traces", "grid"];
+    let known = ["root", "scenario", "seed", "controller", "trace", "initial", "split", "trials", "jobs", "out", "traces", "grid", "controllers"];
     if let Some(x) = args.options.keys().find(|k| !known.contains(&k.as_str())) {
         return Err(format!("unknown option --{x}\n\n{USAGE}"));
     }
@@ -163,6 +163,7 @@ fn work() -> Result<(), String> {
             if let Some(t) = &traces {
                 std::fs::create_dir_all(t).map_err(|e| e.to_string())?;
             }
+            let controllers: Vec<&str> = args.get("controllers").map_or(CONTROLLERS.to_vec(), |x| x.split(',').collect());
             let plan = Plan {
                 root: &root,
                 suite: &suite,
@@ -171,6 +172,7 @@ fn work() -> Result<(), String> {
                 trials: args.number("trials", 30)?,
                 jobs: args.number("jobs", 1)? as usize,
                 only: args.get("scenario"),
+                controllers: &controllers,
                 traces,
             };
             let done = bench(&plan)?;
@@ -179,9 +181,10 @@ fn work() -> Result<(), String> {
                     let r: Vec<_> = done.reports.iter().filter(|r| r.scenario == s.name && r.controller == c).collect();
                     (r.iter().filter(|r| r.success).count(), r.len(), r.iter().map(|r| r.rmse).sum::<f64>() / r.len().max(1) as f64)
                 };
-                let (b, f) = (count("baseline"), count("fault_aware"));
-                if b.1 > 0 {
-                    println!("{:26} baseline {:3}/{} rmse {:.4}   fault-aware {:3}/{} rmse {:.4}", s.name, b.0, b.1, b.2, f.0, f.1, f.2);
+                let parts: Vec<_> = controllers.iter().map(|&c| (c, count(c))).filter(|(_, n)| n.1 > 0).collect();
+                if !parts.is_empty() {
+                    let text: Vec<_> = parts.iter().map(|(c, (k, n, e))| format!("{c} {k:3}/{n} rmse {e:.4}")).collect();
+                    println!("{:26} {}", s.name, text.join("   "));
                 }
             }
             if let Some(out) = args.get("out") {

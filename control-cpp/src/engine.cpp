@@ -72,11 +72,11 @@ std::optional<std::string> Session::answer(const std::string& line) {
       const auto model = m.at("model").get<std::string>(), kind = m.at("controller").get<std::string>();
       const double dt = finite(m.at("control_dt"));
       if (dt <= 0 || dt > 0.02) throw std::runtime_error("control_dt must be in (0, 0.02]");
-      if (kind != "baseline" && kind != "fault_aware") throw std::runtime_error("no controller " + kind);
-      const bool aware = kind == "fault_aware";
-      controller_ = model == "joint"      ? make_joint(dt, aware)
-                    : model == "cartpole" ? make_cartpole(dt, aware)
-                    : model == "biped"    ? make_biped(dt, aware)
+      if (kind != "baseline" && kind != "guarded" && kind != "fault_aware") throw std::runtime_error("no controller " + kind);
+      const Handling handling = kind == "baseline" ? Handling::none : kind == "guarded" ? Handling::guarded : Handling::full;
+      controller_ = model == "joint"      ? make_joint(dt, handling)
+                    : model == "cartpole" ? make_cartpole(dt, handling)
+                    : model == "biped"    ? make_biped(dt, handling)
                                           : throw std::runtime_error("no model " + model);
       out["type"] = "ready";
       out["info"] = controller_->info();
@@ -87,15 +87,16 @@ std::optional<std::string> Session::answer(const std::string& line) {
       out["type"] = "command";
       out["seq"] = m.at("seq");
       out["u"] = o.u;
-      out["health"] = {{"findings", h.findings},
-                       {"alarms", {{"threshold", h.threshold}, {"residual", !h.findings.empty()}, {"statistical", h.statistical}}},
-                       {"causes", h.causes},
-                       {"capable", h.capable},
-                       {"on_target", h.on_target},
-                       {"fall_predicted", h.fall_predicted},
-                       {"at_rest", h.at_rest},
-                       {"estimate", h.estimate},
-                       {"features", h.features}};
+      out["health"] = {
+          {"findings", h.findings},
+          {"alarms", {{"threshold", h.threshold}, {"residual", !h.findings.empty()}, {"statistical", h.statistical}}},
+          {"causes", h.causes},
+          {"capable", h.capable},
+          {"on_target", h.on_target},
+          {"fall_predicted", h.fall_predicted},
+          {"at_rest", h.at_rest},
+          {"estimate", h.estimate},
+          {"features", h.features}};
     } else {
       throw std::runtime_error("unknown message " + type);
     }
