@@ -55,9 +55,9 @@ class Controller {
 
 // All share gains and filter. `none` trusts every sensor, `guarded` ignores implausible values, `full` handles faults.
 // Two more show what each part contributes: `timed` is guarded, but uses each message for the moment of its measurement;
-// `untimed` is full without that.
-enum class Handling { none, guarded, timed, untimed, full };
-inline bool checks_only(Handling h) { return h == Handling::guarded || h == Handling::timed; }
+// `untimed` is full without that. `soft` is guarded with low gains all the time and exists for the biped only.
+enum class Handling { none, guarded, soft, timed, untimed, full };
+inline bool checks_only(Handling h) { return h == Handling::guarded || h == Handling::soft || h == Handling::timed; }
 inline bool handles_faults(Handling h) { return h == Handling::untimed || h == Handling::full; }
 inline bool on_time(Handling h) { return h == Handling::timed || h == Handling::full; }
 std::unique_ptr<Controller> make_joint(double dt, Handling handling);

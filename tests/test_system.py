@@ -130,3 +130,10 @@ def test_measurement_times_reduce_the_error_of_late_messages(runtime):
     error = {c: runtime("joint", "message_delay", c, 1001)["report"]["rmse"] for c in ("guarded", "timed", "untimed", "fault_aware")}
     assert error["timed"] < 0.2 * error["guarded"]
     assert error["fault_aware"] < 0.2 * error["untimed"]
+
+
+def test_low_gains_all_the_time_survive_late_messages_but_exist_for_the_biped_only(runtime):
+    assert runtime("biped", "message_delay", "guarded", 1001)["report"]["outcome"] != "recovered"
+    assert runtime("biped", "message_delay", "soft", 1001)["report"]["outcome"] == "recovered"
+    with pytest.raises(Exception, match="soft|returned non-zero"):
+        runtime("joint", "nominal", "soft", 1001)

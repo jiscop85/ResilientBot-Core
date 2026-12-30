@@ -72,10 +72,12 @@ std::optional<std::string> Session::answer(const std::string& line) {
       const auto model = m.at("model").get<std::string>(), kind = m.at("controller").get<std::string>();
       const double dt = finite(m.at("control_dt"));
       if (dt <= 0 || dt > 0.02) throw std::runtime_error("control_dt must be in (0, 0.02]");
-      if (kind != "baseline" && kind != "guarded" && kind != "timed" && kind != "untimed" && kind != "fault_aware")
+      if (kind != "baseline" && kind != "guarded" && !(kind == "soft" && model == "biped") && kind != "timed" &&
+          kind != "untimed" && kind != "fault_aware")
         throw std::runtime_error("no controller " + kind);
       const Handling handling = kind == "baseline"  ? Handling::none
                                 : kind == "guarded" ? Handling::guarded
+                                : kind == "soft"    ? Handling::soft
                                 : kind == "timed"   ? Handling::timed
                                 : kind == "untimed" ? Handling::untimed
                                                     : Handling::full;

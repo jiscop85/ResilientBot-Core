@@ -22,7 +22,7 @@ Step 0 returns the start state without moving. `plant` holds, per actuator, `eff
 
 | Message | Fields |
 | --- | --- |
-| `configure` | `model`, `controller` (`baseline`, `guarded`, `timed`, `untimed` or `fault_aware`), `control_dt` |
+| `configure` | `model`, `controller` (`baseline`, `guarded`, `soft` (biped only), `timed`, `untimed` or `fault_aware`), `control_dt` |
 | → `ready` | `info`: gains and poles |
 | `observation` | `seq`, `t`, `t_measured` (null when nothing arrived), `channels`, `reference` (position, speed, acceleration), `mode` |
 | → `command` | `seq`, `u`, `health` |

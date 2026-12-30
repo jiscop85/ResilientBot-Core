@@ -1,0 +1,697 @@
+[
+ {
+  "model": "biped",
+  "scenario": "nominal",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 40,
+   "soft": 40,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.9972769898564435,
+     0.9955786102208058,
+     0.9998302837970279
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0027906215175286,
+     1.000141609471018,
+     1.0039348190667114
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "push",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 28,
+   "soft": 27,
+   "fault_aware": 28
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.1351784720209688,
+     1.0429708067692451,
+     1.281943468036345
+    ],
+    "pairs_without_fall": 26,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.916736008068091,
+     0.8244339611423639,
+     0.9947512283566116
+    ],
+    "pairs_without_fall": 26,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "encoder_bias",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 40,
+   "soft": 40,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.9931207689622888,
+     0.9920937960077617,
+     0.9947135324286057
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0068703088342212,
+     1.0055199101401808,
+     1.0076720593390334
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "encoder_noise",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 31,
+   "soft": 38,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 0.015625,
+    "rmse_ratio": [
+     0.9928019621240567,
+     0.9899371629215286,
+     0.9957612146947928
+    ],
+    "pairs_without_fall": 33,
+    "p_holm": 0.515625
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 0.5,
+    "rmse_ratio": [
+     1.0072468546721112,
+     1.0045208524575122,
+     1.0101661358937672
+    ],
+    "pairs_without_fall": 39,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "encoder_freeze_and_push",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 27,
+   "soft": 30,
+   "fault_aware": 29
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 0.375,
+    "rmse_ratio": [
+     1.1333129072730326,
+     0.9545900874595403,
+     1.2464979570166312
+    ],
+    "pairs_without_fall": 28,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.9220429087390871,
+     0.8249313990372674,
+     1.016046796693223
+    ],
+    "pairs_without_fall": 30,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "tilt_bias",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 6,
+   "soft": 6,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0079135343066352,
+     1.0039431568506478,
+     1.0094246642564453
+    ],
+    "pairs_without_fall": 24,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.1641532182693481e-10,
+    "rmse_ratio": [
+     0.034354359455463376,
+     0.018212472880436145,
+     0.04411676123372793
+    ],
+    "pairs_without_fall": 24,
+    "p_holm": 4.307366907596588e-09
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "message_delay",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 13,
+   "soft": 38,
+   "fault_aware": 33
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 5.960464477539063e-08,
+    "rmse_ratio": [
+     0.9929683670343703,
+     0.9898283206713245,
+     0.9952050484155605
+    ],
+    "pairs_without_fall": 13,
+    "p_holm": 2.1457672119140625e-06
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 0.0625,
+    "rmse_ratio": [
+     1.008644673617957,
+     1.0061897578106322,
+     1.0102167824115917
+    ],
+    "pairs_without_fall": 33,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "message_loss",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 14,
+   "soft": 29,
+   "fault_aware": 25
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 6.103515625e-05,
+    "rmse_ratio": [
+     0.9896137691755064,
+     0.946837494450675,
+     0.9961299819328819
+    ],
+    "pairs_without_fall": 14,
+    "p_holm": 0.00213623046875
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 0.125,
+    "rmse_ratio": [
+     1.0404878970500886,
+     1.0193158339004866,
+     1.1096468869077867
+    ],
+    "pairs_without_fall": 26,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "weak_motor",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 40,
+   "soft": 40,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.9942046148924018,
+     0.9897161301086892,
+     1.0146581507406782
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0075341406604832,
+     1.0037373540625987,
+     1.0126502649479736
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "weak_motor_and_push",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 26,
+   "soft": 25,
+   "fault_aware": 29
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.1015586725767164,
+     1.006080336037239,
+     1.335698242259426
+    ],
+    "pairs_without_fall": 24,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 0.125,
+    "rmse_ratio": [
+     0.9180747224102487,
+     0.7471103939651179,
+     1.101878529869869
+    ],
+    "pairs_without_fall": 25,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "torque_limit",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 40,
+   "soft": 40,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.9929684067531414,
+     0.9896303805324528,
+     0.9946092956700676
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0070139487993777,
+     1.0053211299851974,
+     1.0103602442158752
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "friction",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 40,
+   "soft": 40,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.9934666560899665,
+     0.9893805495938981,
+     0.9947274576952003
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0072282199691769,
+     1.0051132122417974,
+     1.010482232683643
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "payload",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 40,
+   "soft": 40,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0155172600133286,
+     1.0146141852315596,
+     1.0163901888227387
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.9847423668243412,
+     0.9837495750046477,
+     0.985658231220365
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "lasting_force",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 22,
+   "soft": 18,
+   "fault_aware": 22
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 0.125,
+    "rmse_ratio": [
+     1.2916130672810724,
+     1.217417421124367,
+     1.3293968532790188
+    ],
+    "pairs_without_fall": 18,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 0.125,
+    "rmse_ratio": [
+     0.8214342623131738,
+     0.7653708513427545,
+     0.8751537727931724
+    ],
+    "pairs_without_fall": 18,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "bias_and_weak_motor",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 40,
+   "soft": 40,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.9959992990844275,
+     0.9926736589996717,
+     0.9990347213745981
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0055338013951622,
+     1.003000086730703,
+     1.0104551238903745
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "motor_dead",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 25,
+   "soft": 23,
+   "fault_aware": 35
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 0.5,
+    "rmse_ratio": [
+     0.9993328442298329,
+     0.9935636169520978,
+     1.1956652088032222
+    ],
+    "pairs_without_fall": 23,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 0.00048828125,
+    "rmse_ratio": [
+     1.0238538836659143,
+     1.0106131877335645,
+     1.858300370232153
+    ],
+    "pairs_without_fall": 23,
+    "p_holm": 0.0166015625
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "hard_push",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 0,
+   "soft": 0,
+   "fault_aware": 0
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 1.0,
+    "rmse_ratio": null,
+    "pairs_without_fall": 0,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": null,
+    "pairs_without_fall": 0,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "noise_and_push",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 30,
+   "soft": 34,
+   "fault_aware": 34
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 0.125,
+    "rmse_ratio": [
+     1.0636039265257238,
+     0.9745727401745705,
+     1.2953986005757505
+    ],
+    "pairs_without_fall": 30,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.9124089810060979,
+     0.836055447582454,
+     1.108726799869933
+    ],
+    "pairs_without_fall": 34,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "tilt_bias_and_payload",
+  "trials": 40,
+  "first_seed": 2700000,
+  "success": {
+   "guarded": 0,
+   "soft": 0,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "soft",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.013786185883532,
+     1.010185388574335,
+     1.0152431719162112
+    ],
+    "pairs_without_fall": 18,
+    "p_holm": 1.0
+   },
+   {
+    "from": "soft",
+    "to": "fault_aware",
+    "p": 1.8189894035458565e-12,
+    "rmse_ratio": [
+     0.20124421484698587,
+     0.15725935383525866,
+     0.22539502213227736
+    ],
+    "pairs_without_fall": 18,
+    "p_holm": 6.912159733474255e-11
+   }
+  ]
+ }
+]

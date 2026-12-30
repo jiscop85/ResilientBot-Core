@@ -316,20 +316,18 @@ def write_report(summary):
     (RESULTS / "REPORT.md").write_text("\n".join(out))
 
 
-def timing():
-    """Late and lost messages: the effect of measurement times and that of the reaction, as planned in benchmarks/README.md."""
-    controllers = ["guarded", "timed", "untimed", "fault_aware"]
-    pairs = [("guarded", "timed"), ("untimed", "fault_aware"), ("guarded", "untimed")]
+def experiment(files, controllers, pairs, name, head):
+    """A planned comparison of a few controllers: every pair (from, to, title) is tested in every scenario, with one Holm correction."""
     lines = []
-    for model in MODELS:
-        for file in sorted((ROOT / "runs/timing").glob(f"{model}-*.json")):
-            rows = json.loads(file.read_text())["reports"]
-            by = {c: sorted((r for r in rows if r["controller"] == c), key=lambda r: r["seed"]) for c in controllers}
+    for model, rows in files:
+        for scenario in dict.fromkeys(r["scenario"] for r in rows):
+            by = {c: sorted((r for r in rows if r["scenario"] == scenario and r["controller"] == c), key=lambda r: r["seed"]) for c in controllers}
             if len({tuple(r["seed"] for r in rs) for rs in by.values()}) != 1:
-                raise ValueError(f"{file.name}: the trials are not paired")
-            line = {"model": model, "scenario": rows[0]["scenario"], "trials": len(by["guarded"]), "first_seed": by["guarded"][0]["seed"],
+                raise ValueError(f"{model} {scenario}: the trials are not paired")
+            first = by[controllers[0]]
+            line = {"model": model, "scenario": scenario, "trials": len(first), "first_seed": first[0]["seed"],
                     "success": {c: sum(r["success"] for r in rs) for c, rs in by.items()}, "comparisons": []}
-            for a, b in pairs:
+            for a, b, _ in pairs:
                 both = [(x["rmse"], y["rmse"]) for x, y in zip(by[a], by[b], strict=True) if x["failed_at"] is None and y["failed_at"] is None]
                 line["comparisons"].append({"from": a, "to": b, "p": mcnemar([r["success"] for r in by[a]], [r["success"] for r in by[b]]),
                                             "rmse_ratio": median_ratio(*zip(*both, strict=True)) if len(both) >= 5 else None, "pairs_without_fall": len(both)})
@@ -337,22 +335,32 @@ def timing():
     every = [c for line in lines for c in line["comparisons"]]
     for c, p in zip(every, holm([c["p"] for c in every]), strict=True):
         c["p_holm"] = float(p)
-    (ROOT / "results/timing.json").write_text(json.dumps(lines, indent=1) + "\n")
-    title = {("guarded", "timed"): "Measurement times without a reaction", ("untimed", "fault_aware"): "Measurement times with a reaction",
-             ("guarded", "untimed"): "Reaction without measurement times"}
-    out = ["# Late and lost messages: which part helps?", "",
-           "Written by `scripts/timing.sh`. The question, the controllers and the comparisons were fixed beforehand in `benchmarks/README.md`. "
-           f"Seeds from {lines[0]['first_seed']} on, {lines[0]['trials']} trials for each line and controller. Simulation only.", "",
-           "Recovered trials:", "",
-           table(["Robot", "Scenario", "guarded", "timed", "untimed", "fault-aware"],
+    (RESULTS / f"{name}.json").write_text(json.dumps(lines, indent=1) + "\n")
+    out = [*head, "", "The question, the controllers and the comparisons were fixed beforehand in `benchmarks/README.md`. "
+           f"Seeds from {lines[0]['first_seed']} on, {lines[0]['trials']} trials for each line and controller. Simulation only.", "", "Recovered trials:", "",
+           table(["Robot", "Scenario", *(c.replace("_", "-") for c in controllers)],
                  [[MODELS[x["model"]], x["scenario"], *(x["success"][c] for c in controllers)] for x in lines]), ""]
-    for i, pair in enumerate(pairs):
-        out += [f"## {title[pair]}", "", f"`{pair[1]}` against `{pair[0]}`. RMSE ratio below 1: smaller error, only pairs in which neither fell.", "",
+    for i, (a, b, title) in enumerate(pairs):
+        out += [f"## {title}", "", f"`{b}` against `{a}`. RMSE ratio below 1: smaller error, only pairs in which neither fell.", "",
                 table(["Robot", "Scenario", "p (Holm)", "RMSE ratio", "Pairs without a fall"],
                       [[MODELS[x["model"]], x["scenario"], p_value(x["comparisons"][i]["p_holm"]), ratio(x["comparisons"][i]["rmse_ratio"]),
                         x["comparisons"][i]["pairs_without_fall"]] for x in lines]), ""]
-    (ROOT / "results/TIMING.md").write_text("\n".join(out))
+    (RESULTS / f"{name.upper()}.md").write_text("\n".join(out))
     print("\n".join(out))
+
+
+def timing():
+    files = [(m, json.loads(f.read_text())["reports"]) for m in MODELS for f in sorted((ROOT / "runs/timing").glob(f"{m}-*.json"))]
+    experiment(files, ["guarded", "timed", "untimed", "fault_aware"],
+               [("guarded", "timed", "Measurement times without a reaction"), ("untimed", "fault_aware", "Measurement times with a reaction"),
+                ("guarded", "untimed", "Reaction without measurement times")],
+               "timing", ["# Late and lost messages: which part helps?", "", "Written by `scripts/timing.sh`."])
+
+
+def soft():
+    experiment([("biped", json.loads((ROOT / "runs/soft/biped.json").read_text())["reports"])], ["guarded", "soft", "fault_aware"],
+               [("guarded", "soft", "What low gains bring and cost"), ("soft", "fault_aware", "What is left for the diagnosis")],
+               "soft", ["# Would low gains all the time be enough?", "", "Written by `scripts/soft.sh`."])
 
 
 def report():
@@ -387,7 +395,7 @@ def report():
 
 
 if __name__ == "__main__":
-    commands = {"train": train, "report": report, "timing": timing}
+    commands = {"train": train, "report": report, "timing": timing, "soft": soft}
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
         sys.exit(__doc__)
     commands[sys.argv[1]]()
