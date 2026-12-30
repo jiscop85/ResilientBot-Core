@@ -21,3 +21,13 @@ Planned on 2026-12-31, before the run. The fault-aware controller does two thing
 - **Known before:** 20 development trials for each scenario suggested that the reaction decides on the biped and that measurement times alone do not help there. That contradicts what the README said until now.
 
 Run it with `scripts/timing.sh`.
+
+## Would low gains all the time be enough?
+
+Planned on 2026-12-31, before the run. The experiment above showed that lower gains save the biped from late and lost messages. Then a controller could simply use them always and needs no diagnosis for it. `soft` is the guarded controller with these gains, 60 % of the usual ones, from the first moment on.
+
+- **Trials:** all 19 scenarios of the biped, 40 trials each, on seeds from 2700000 on, which nothing has used before. Held-out severities and success criteria stay as they are.
+- **Comparisons:** `soft` against `guarded`: what low gains bring and cost. `fault_aware` against `soft`: what is left for diagnosis. Exact McNemar tests, Holm correction over all 38, and the median ratio of the errors.
+- **Known before:** 16 development trials in each of eight scenarios. Low gains solved late messages and looked slightly worse against pushes.
+
+Run it with `scripts/soft.sh`.

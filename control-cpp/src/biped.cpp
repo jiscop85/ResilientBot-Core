@@ -290,7 +290,7 @@ class Biped final : public Controller {
     for (int k = 0; k < 2; ++k)
       lean_(k) += dt_ / 1.0 * ((compensate ? std::clamp(-force_(k) / (mass() * w2), -0.03, 0.03) : 0.0) - lean_(k));
     // Late or missing messages cost phase margin. Softer gains give some of it back.
-    const double soft = aware_ && in.mode.has("comm") ? 0.6 : 1.0;
+    const double soft = (aware_ && in.mode.has("comm")) || handling_ == Handling::soft ? 0.6 : 1.0;
     goal.head<2>() += lean_;
     const Vector3d e = goal - com;
     sum_ = (sum_ + dt_ * e.head<2>()).cwiseMax(-0.02).cwiseMin(0.02);

@@ -1,6 +1,8 @@
 # Late and lost messages: which part helps?
 
-Written by `scripts/timing.sh`. The question, the controllers and the comparisons were fixed beforehand in `benchmarks/README.md`. Seeds from 1800000 on, 40 trials for each line and controller. Simulation only.
+Written by `scripts/timing.sh`.
+
+The question, the controllers and the comparisons were fixed beforehand in `benchmarks/README.md`. Seeds from 1800000 on, 40 trials for each line and controller. Simulation only.
 
 Recovered trials:
 
