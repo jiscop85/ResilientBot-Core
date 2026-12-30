@@ -4,7 +4,7 @@ For presenting and defending this project. The short answers are a start; the li
 
 ## In one minute
 
-"A robot that trusts a broken sensor can fall although its motors are fine. This project measures how much a robot gains when it diagnoses such faults and works around them. Rust runs the experiment and decides, C++ controls and diagnoses at 500 Hz, Python simulates in MuJoCo. I compare three versions of one controller on 57 held-out scenarios. Against the unprotected one, diagnosis is significantly better in 15. Against one with the usual sensor checks it is still better in 8: offsets on sensors without a twin, and late or lost messages. With redundant encoders the simple checks are enough. It is simulation only."
+"A robot that trusts a broken sensor can fall although its motors are fine. This project measures how much a robot gains when it diagnoses such faults and works around them. Rust runs the experiment and decides, C++ controls and diagnoses at 500 Hz, Python simulates in MuJoCo. I compare three versions of one controller on 57 held-out scenarios. Against the unprotected one, diagnosis is significantly better in 15. Against one with the usual sensor checks it is still better in 8: offsets on sensors without a twin, and late or lost messages. For late messages, low gains all the time do the same without any diagnosis, and with redundant encoders the simple checks are enough. What remains is mainly the sensor without a twin. It is simulation only."
 
 If asked about your part, say it as it is: goals, priorities, decisions and ownership are yours; method, code, experiments and text were developed together with Claude, an AI model. Everything on this page should be something you can explain without help. The exercises at the end are for that.
 
@@ -24,7 +24,7 @@ If asked about your part, say it as it is: goals, priorities, decisions and owne
 
 **Is a learned detector better?** For the joint equal, for the pendulum worse than residuals (71 against 88 %), for the biped slightly more recall (77 against 74 %) but slower. It is a small softmax regression on development data. A larger model was not tried.
 
-**Is the baseline fair?** There are two. The conventional one trusts everything, which nobody should do, and it makes the gain look large. The guarded one adds the usual checks, and about half of the significant gains disappear. That comparison is the honest one. It was added after the first evaluation, which the documents say. A baseline with low gains all the time is still missing.
+**Is the baseline fair?** There are two. The conventional one trusts everything, which nobody should do, and it makes the gain look large. The guarded one adds the usual checks, and about half of the significant gains disappear. That comparison is the honest one. It was added after the first evaluation, which the documents say. A third, with low gains all the time, needs no diagnosis for late messages: 38 of 40, the fault-aware system 33 ([SOFT.md](../results/SOFT.md)).
 
 **So is the diagnosis worth its complexity?** For a joint with two encoders: hardly for staying safe, but for precision under load. For a pendulum or biped with one tilt sensor: yes, 6 against 40 of 40 trials with an offset.
 
@@ -34,7 +34,7 @@ If asked about your part, say it as it is: goals, priorities, decisions and owne
 
 **What did you get wrong?** I first explained the biped's gain under late messages by the measurement times in the filter. An experiment with one remedy at a time, planned beforehand and run on new seeds, showed that the lower gains do it: 5 of 40 trials with neither, 5 with measurement times only, 37 with lower gains only, 32 with both. A likely reason is that a delay takes phase away from a stiff loop, and lower gains give the margin back. That reason has not been tested. → [TIMING.md](../results/TIMING.md)
 
-**What would you do next?** A baseline with low gains all the time, foot forces from a quadratic program, a step after strong pushes, slowly growing faults, then logs from a real joint. → [METHOD.md](METHOD.md)
+**What would you do next?** A disturbance observer for the baseline, foot forces from a quadratic program, a step after strong pushes, slowly growing faults, then logs from a real joint. → [METHOD.md](METHOD.md)
 
 **What went wrong on the way?** A frozen encoder first made the healthy one look faulty. The rule against the torque limit first did worse than no rule. The fall prediction first gave up on trials that could be saved. All three were found in development trials with paired seeds.
 
