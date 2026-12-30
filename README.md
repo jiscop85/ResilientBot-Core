@@ -38,7 +38,7 @@ What this means:
 
 - **With two encoders, simple checks are enough.** The guarded joint completes nearly as many missions as the fault-aware one (670 and 678 of 720). Diagnosis then only makes it more precise: with a weak motor, friction or a payload the error falls to 27 to 40 %.
 - **An offset on a sensor without a twin needs diagnosis.** A check can only ignore the sensor or believe it. Measuring the offset and subtracting it keeps the sensor.
-- **Late and lost messages need the time of measurement.** Up to 13 ms of delay and 77 % loss, every biped trial succeeded.
+- **Late and lost messages: the biped is saved by lower gains, not by better timing.** A [separate experiment](results/TIMING.md) on new seeds took the two remedies apart. Using each message for the moment of its measurement left the biped at 5 of 40 trials with late messages. Lowering the gains once the fault is noticed raised that to 37, and both together gave 32. For the joint it is the other way round: measurement times cut the error to 4 %. An earlier version of this page credited the biped's gain to the timing, which was wrong.
 - **It does not help** against plain pushes, torque limits and nearly dead motors.
 - **It costs a little** in some cases. Compared with the guarded version, the error is 17 % larger when values of the pendulum's angle sensor go missing, 14 % larger with a nearly dead joint motor, and 3 % larger in two other scenarios. With a dead motor in the biped more robots stay up (36 instead of 30), but their error is about twice as large (interval 1.0 to 4.1).
 
@@ -115,6 +115,7 @@ python examples/compare.py examples/two_faults.json gyro_then_motor     # a scen
 ```bash
 scripts/test.sh             # all tests, about a minute
 scripts/benchmark.sh        # everything from development trials to figures, about 2 hours on two cores
+scripts/timing.sh           # late and lost messages, about 10 minutes
 MUJOCO_GL=egl python scripts/film.py       # the film, needs FFmpeg and cairocffi
 ```
 
@@ -123,7 +124,7 @@ The tests cover the state machine, all kinds of faults, filters and control laws
 ## Limits
 
 - **Simulation only.** No hardware, no safety certification, no hard real time. The delays are simulated time, the latencies come from a desktop Linux.
-- **The guarded baseline came later.** It was tuned on development seeds and committed before its held-out run, but the results of the other two were already known. It has no delay compensation and no disturbance observer. Adding those would narrow the gap further.
+- **The guarded baseline came later.** It was tuned on development seeds and committed before its held-out run, but the results of the other two were already known. It has no disturbance observer, and gains that are low all the time were not tried as a baseline. Both could narrow the gap further.
 - **The biped stands.** It neither steps nor walks. Its foot forces are clipped, not optimised.
 - **Faults start suddenly.** Offsets that grow slowly are not tested and would probably not be found.
 - **Weak motor and payload** often cannot be told apart. The system then says so.
