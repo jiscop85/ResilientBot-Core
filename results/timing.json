@@ -1,0 +1,352 @@
+[
+ {
+  "model": "joint",
+  "scenario": "message_delay",
+  "trials": 40,
+  "first_seed": 1800000,
+  "success": {
+   "guarded": 34,
+   "timed": 40,
+   "untimed": 34,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "timed",
+    "p": 0.03125,
+    "rmse_ratio": [
+     0.039553190012310835,
+     0.030735715916323743,
+     0.04685918268138992
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 0.59375
+   },
+   {
+    "from": "untimed",
+    "to": "fault_aware",
+    "p": 0.03125,
+    "rmse_ratio": [
+     0.039827602061015974,
+     0.0307021234671117,
+     0.046489320078872465
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 0.59375
+   },
+   {
+    "from": "guarded",
+    "to": "untimed",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0,
+     0.9993530285057377,
+     1.0
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "joint",
+  "scenario": "message_loss",
+  "trials": 40,
+  "first_seed": 1800000,
+  "success": {
+   "guarded": 40,
+   "timed": 40,
+   "untimed": 40,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "timed",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "untimed",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "guarded",
+    "to": "untimed",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "cartpole",
+  "scenario": "delay_and_push",
+  "trials": 40,
+  "first_seed": 1800000,
+  "success": {
+   "guarded": 32,
+   "timed": 36,
+   "untimed": 32,
+   "fault_aware": 36
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "timed",
+    "p": 0.125,
+    "rmse_ratio": [
+     1.0399186556064268,
+     1.0289672686025517,
+     1.058791806619083
+    ],
+    "pairs_without_fall": 32,
+    "p_holm": 1.0
+   },
+   {
+    "from": "untimed",
+    "to": "fault_aware",
+    "p": 0.125,
+    "rmse_ratio": [
+     1.0304211763493616,
+     1.0088232175031961,
+     1.0408836352209874
+    ],
+    "pairs_without_fall": 32,
+    "p_holm": 1.0
+   },
+   {
+    "from": "guarded",
+    "to": "untimed",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.9787580540924743,
+     0.9703549845059523,
+     0.980495203077119
+    ],
+    "pairs_without_fall": 32,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "cartpole",
+  "scenario": "message_delay",
+  "trials": 40,
+  "first_seed": 1800000,
+  "success": {
+   "guarded": 40,
+   "timed": 40,
+   "untimed": 40,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "timed",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.7637194421455463,
+     0.7438820218661087,
+     0.7960350912304323
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "untimed",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.7648096843027286,
+     0.7444031450794463,
+     0.7998124323657014
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "guarded",
+    "to": "untimed",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.9974381631736596,
+     0.9961191739275584,
+     0.9987094607227557
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "cartpole",
+  "scenario": "message_loss",
+  "trials": 40,
+  "first_seed": 1800000,
+  "success": {
+   "guarded": 40,
+   "timed": 40,
+   "untimed": 40,
+   "fault_aware": 40
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "timed",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "untimed",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   },
+   {
+    "from": "guarded",
+    "to": "untimed",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.0008484468509597,
+     0.9973550795010788,
+     1.0042848148098997
+    ],
+    "pairs_without_fall": 40,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "message_delay",
+  "trials": 40,
+  "first_seed": 1800000,
+  "success": {
+   "guarded": 5,
+   "timed": 5,
+   "untimed": 37,
+   "fault_aware": 32
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "timed",
+    "p": 1.0,
+    "rmse_ratio": [
+     0.9988599597865709,
+     0.9986319479904329,
+     1.0005799959893853
+    ],
+    "pairs_without_fall": 5,
+    "p_holm": 1.0
+   },
+   {
+    "from": "untimed",
+    "to": "fault_aware",
+    "p": 0.0625,
+    "rmse_ratio": [
+     0.9998622684772555,
+     0.9991503092353101,
+     1.0004708889946319
+    ],
+    "pairs_without_fall": 32,
+    "p_holm": 1.0
+   },
+   {
+    "from": "guarded",
+    "to": "untimed",
+    "p": 4.656612873077393e-10,
+    "rmse_ratio": [
+     1.0040041582414345,
+     1.001281036247746,
+     1.0098951762650588
+    ],
+    "pairs_without_fall": 5,
+    "p_holm": 9.778887033462524e-09
+   }
+  ]
+ },
+ {
+  "model": "biped",
+  "scenario": "message_loss",
+  "trials": 40,
+  "first_seed": 1800000,
+  "success": {
+   "guarded": 13,
+   "timed": 9,
+   "untimed": 28,
+   "fault_aware": 27
+  },
+  "comparisons": [
+   {
+    "from": "guarded",
+    "to": "timed",
+    "p": 0.21875,
+    "rmse_ratio": [
+     1.0629971964578047,
+     0.9712919845835205,
+     1.0941401728921896
+    ],
+    "pairs_without_fall": 8,
+    "p_holm": 1.0
+   },
+   {
+    "from": "untimed",
+    "to": "fault_aware",
+    "p": 1.0,
+    "rmse_ratio": [
+     1.050237377175743,
+     1.0224744777202268,
+     1.0951167497762138
+    ],
+    "pairs_without_fall": 28,
+    "p_holm": 1.0
+   },
+   {
+    "from": "guarded",
+    "to": "untimed",
+    "p": 6.103515625e-05,
+    "rmse_ratio": [
+     0.9791015902496182,
+     0.8974369964116399,
+     0.9954416937367777
+    ],
+    "pairs_without_fall": 14,
+    "p_holm": 0.001220703125
+   }
+  ]
+ }
+]
