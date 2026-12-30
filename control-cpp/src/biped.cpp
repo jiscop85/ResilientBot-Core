@@ -27,7 +27,7 @@ constexpr double kG = 9.81;
 class JointFilter {
  public:
   void step(Reading a, Reading b, double dt, Handling handling) {
-    const bool aware = handling == Handling::full, guarded = handling == Handling::guarded;
+    const bool aware = handles_faults(handling), guarded = checks_only(handling);
     const auto still = [](const Ekf<2>::State& x, double) -> Ekf<2>::State { return {x(1), 0}; };
     filter_.predict(still, 0, dt, {1e-10, 30.0});
     const Ekf<2>::State h(1, 0);
@@ -70,7 +70,7 @@ class JointFilter {
 class TiltFilter {
  public:
   void step(Reading tilt, Reading gyro, double legs, double dt, Handling handling) {
-    const bool aware = handling == Handling::full, guarded = handling == Handling::guarded;
+    const bool aware = handles_faults(handling), guarded = checks_only(handling);
     const auto still = [](const Ekf<2>::State& x, double) -> Ekf<2>::State { return {x(1), 0}; };
     filter_.predict(still, 0, dt, {1e-10, 20.0});
     const Ekf<2>::State ha(1, 0), hr(0, 1);
@@ -134,7 +134,8 @@ class DriveWatch {
 
 class Biped final : public Controller {
  public:
-  Biped(double dt, Handling handling) : dt_(dt), handling_(handling), aware_(handling == Handling::full), link_(dt) {
+  Biped(double dt, Handling handling)
+      : dt_(dt), handling_(handling), aware_(handles_faults(handling)), timed_(on_time(handling)), link_(dt) {
     for (int i = 0; i < kJoints; ++i) stand_(i) = kStand[i % 5], limit_(i) = kLimit[i % 5];
     const Pose p = forward(Matrix3d::Identity(), stand_);
     home_ = p.com - p.support;
@@ -153,8 +154,8 @@ class Biped final : public Controller {
     link_.look(in);
     estimate(in);
     Output out;
-    // Look ahead over the age of the newest message; the conventional controller takes it as new.
-    const double age = aware_ ? std::min(link_.age(), 0.1) : 0;
+    // Look ahead over the age of the newest message; without `timed_` it is taken as new.
+    const double age = timed_ ? std::min(link_.age(), 0.1) : 0;
     for (int k = 0; k < 2; ++k) angle_[k] = tilt_[k].angle() + age * tilt_[k].rate();
     const Matrix3d R =
         (Eigen::AngleAxisd(angle_[1], Vector3d::UnitY()) * Eigen::AngleAxisd(angle_[0], Vector3d::UnitX())).matrix();
@@ -182,12 +183,12 @@ class Biped final : public Controller {
       for (int k = 0; k < 2; ++k) tilt_[k].start(in.get("tilt", k).value_or(0));
       return;
     }
-    if (!in.measured || (aware_ && *in.measured <= newest_)) {
-      if (!aware_ || in.t - newest_ > 1.5 * dt_)
-        for (auto& j : joints_) j.coast(aware_ ? 0 : dt_);
+    if (!in.measured || (timed_ && *in.measured <= newest_)) {
+      if (!timed_ || in.t - newest_ > 1.5 * dt_)
+        for (auto& j : joints_) j.coast(timed_ ? 0 : dt_);
       return;
     }
-    const double dt = aware_ && newest_ >= 0 ? *in.measured - newest_ : dt_;
+    const double dt = timed_ && newest_ >= 0 ? *in.measured - newest_ : dt_;
     newest_ = *in.measured;
     for (int i = 0; i < kJoints; ++i) joints_[i].step(in.get("q_link", i), in.get("q_motor", i), dt, handling_);
     double legs[2] = {0, 0};
@@ -383,7 +384,7 @@ class Biped final : public Controller {
 
   double dt_;
   Handling handling_;
-  bool aware_;
+  bool aware_, timed_;
   Link link_;
   VectorXd stand_{kJoints}, limit_{kJoints}, command_ = VectorXd::Zero(kJoints);
   Vector3d home_;

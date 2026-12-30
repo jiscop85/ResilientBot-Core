@@ -18,8 +18,9 @@ class CartPole final : public Controller {
  public:
   CartPole(double dt, Handling handling)
       : dt_(dt),
-        aware_(handling == Handling::full),
-        guarded_(handling == Handling::guarded),
+        aware_(handles_faults(handling)),
+        guarded_(checks_only(handling)),
+        timed_(on_time(handling)),
         link_(dt),
         finder_({{"actuator", -1.0, 0.0}, {"friction", -10.0, 0.0}, {"external", -15.0, 15.0}}, 0.6, 0.05) {
     filter_.P.diagonal() << 1e-2, 1e-2, 1e-2, 1e-2, 1e-4, 1e-4;
@@ -58,7 +59,7 @@ class CartPole final : public Controller {
       filter_.x << s[0].value_or(0), s[1].value_or(0), 0, s[2].value_or(0), 0, 0;
     }
     Filter::State x = filter_.x;
-    if (aware_)
+    if (timed_)
       for (double t = time_; t < in.t - 0.5 * dt_; t += dt_) x = Filter::advance(dynamics_, x, history_.at(t), dt_);
 
     Output out;
@@ -82,12 +83,12 @@ class CartPole final : public Controller {
     // Without the angle sensor an unexplained force and a tilt look alike; the force then keeps its value.
     const double load_noise = aware_ && watch_[1].failed() ? 0.0 : 60.0;
     noise << 1e-9, 1e-9, 0.02, 0.05, load_noise, aware_ ? 300.0 : 0.0;
-    const double until = aware_ ? in.measured.value_or(time_) : in.t;
+    const double until = timed_ ? in.measured.value_or(time_) : in.t;
     for (; time_ < until - 0.5 * dt_; time_ += dt_) {
       const bool newest = time_ > until - 1.5 * dt_;
       filter_.predict(dynamics_, newest && in.measured && current ? *current : history_.at(time_), dt_, noise);
     }
-    if (!in.measured || (aware_ && *in.measured <= newest_)) {
+    if (!in.measured || (timed_ && *in.measured <= newest_)) {
       for (auto& w : watch_) w.skip();
       return;
     }
@@ -179,7 +180,7 @@ class CartPole final : public Controller {
   }
 
   double dt_;
-  bool aware_, guarded_;
+  bool aware_, guarded_, timed_;
   Link link_;
   Filter filter_;
   Filter::Dynamics dynamics_ = [](const Filter::State& x, double u) -> Filter::State {

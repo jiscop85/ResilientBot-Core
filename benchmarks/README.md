@@ -11,3 +11,13 @@ Development used the seeds from 1000 on, the held-out trials those from 900000 o
 ## The third controller
 
 `guarded` was added on 2026-12-29, after the evaluation of the other two, because a baseline without any sensor check is too weak. It is the conventional controller plus the checks that engineers usually add: values more than 5 σ off and values that stand still are ignored; without an agreeing twin, an ignored sensor is believed again after 24 ms. That time was chosen on development seeds among 10, 24, 50 and 100 ms, which made little difference. It was committed before its held-out run, on the same trials and with the same criteria. The other two controllers did not change; repeated trials gave identical numbers.
+
+## Which part helps with late and lost messages?
+
+Planned on 2026-12-31, before the run. The fault-aware controller does two things about late or lost messages: it uses each message for the moment of its measurement, and it reacts to the finding, on the biped with softer gains. Two more controllers separate them: `timed` is the guarded one with measurement times, `untimed` is the fault-aware one without them.
+
+- **Trials:** the seven scenarios with late or lost messages, 40 trials each, on seeds from 1800000 on, which nothing has used before. The held-out severities and the success criteria stay as they are.
+- **Comparisons:** `timed` against `guarded`, and `fault_aware` against `untimed`: the effect of measurement times without and with a reaction. `untimed` against `guarded`: the effect of the reaction. Exact McNemar tests, Holm correction over all 21, and the median ratio of the errors.
+- **Known before:** 20 development trials for each scenario suggested that the reaction decides on the biped and that measurement times alone do not help there. That contradicts what the README said until now.
+
+Run it with `scripts/timing.sh`.

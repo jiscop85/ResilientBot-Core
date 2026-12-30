@@ -124,3 +124,9 @@ def test_published_trials_can_be_repeated(runtime, trial):
     assert report["outcome"] == row["outcome"]
     # Another processor or mathematical library may change the last digits, which contact and feedback pass on.
     assert report["rmse"] == pytest.approx(float(row["rmse"]), rel=0.02)
+
+
+def test_measurement_times_reduce_the_error_of_late_messages(runtime):
+    error = {c: runtime("joint", "message_delay", c, 1001)["report"]["rmse"] for c in ("guarded", "timed", "untimed", "fault_aware")}
+    assert error["timed"] < 0.2 * error["guarded"]
+    assert error["fault_aware"] < 0.2 * error["untimed"]

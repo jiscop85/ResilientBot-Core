@@ -29,6 +29,8 @@ pub struct Plan<'a> {
     pub jobs: usize,
     pub only: Option<&'a str>,
     pub controllers: &'a [&'a str],
+    /// First seed; the default depends on the split.
+    pub first_seed: Option<u64>,
     /// Folder for a thinned trace of every trial, for the learned detector.
     pub traces: Option<PathBuf>,
 }
@@ -44,7 +46,7 @@ pub fn bench(plan: &Plan) -> Result<Outcome, String> {
     for s in plan.suite.scenarios.iter().filter(|s| plan.only.is_none_or(|o| o == s.name) && (plan.split == Split::Test || !s.held_out)) {
         for i in 0..plan.trials {
             for &c in plan.controllers {
-                work.push((s, first_seed(plan.split) + i, c));
+                work.push((s, plan.first_seed.unwrap_or(first_seed(plan.split)) + i, c));
             }
         }
     }

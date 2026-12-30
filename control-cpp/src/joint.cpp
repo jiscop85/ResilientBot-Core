@@ -16,8 +16,9 @@ class Joint final : public Controller {
  public:
   Joint(double dt, Handling handling)
       : dt_(dt),
-        aware_(handling == Handling::full),
-        guarded_(handling == Handling::guarded),
+        aware_(handles_faults(handling)),
+        guarded_(checks_only(handling)),
+        timed_(on_time(handling)),
         link_(dt),
         finder_({{"actuator", -1.0, 0.0}, {"friction", -4.0, 0.0}, {"external", -8.0, 8.0}, {"payload", 0.0, 3.0}}, 0.15, 0.05) {
     filter_.P.diagonal() << 1e-2, 1e-2, 1e-4;
@@ -41,7 +42,7 @@ class Joint final : public Controller {
     else
       start(in, qa, qb);
     Filter::State x = filter_.x;
-    if (aware_)  // look ahead over the age of the newest message
+    if (timed_)  // look ahead over the age of the newest message
       for (double s = time_; s < in.t - 0.5 * dt_; s += dt_) x = Filter::advance(dynamics_, x, history_.at(s), dt_);
 
     Output out;
@@ -67,14 +68,14 @@ class Joint final : public Controller {
   void estimate(const Input& in, Reading qa, Reading qb, Reading current) {
     const Filter::State noise(1e-9, 0.05, 6.0);
     const Filter::State h(1, 0, 0);
-    // The conventional filter takes every message as new. The other one works at the time of the measurement.
-    const double until = aware_ ? in.measured.value_or(time_) : in.t;
+    // Without `timed_` every message is taken as new. Otherwise the filter works at the time of the measurement.
+    const double until = timed_ ? in.measured.value_or(time_) : in.t;
     for (; time_ < until - 0.5 * dt_; time_ += dt_) {
       const bool newest = time_ > until - 1.5 * dt_;
       const double u = newest && in.measured && current ? *current : history_.at(time_);
       filter_.predict(dynamics_, u, dt_, noise);
     }
-    if (!in.measured || (aware_ && *in.measured <= newest_)) {
+    if (!in.measured || (timed_ && *in.measured <= newest_)) {
       a_.skip(), b_.skip();
       return;
     }
@@ -179,7 +180,7 @@ class Joint final : public Controller {
   }
 
   double dt_;
-  bool aware_, guarded_;
+  bool aware_, guarded_, timed_;
   Link link_;
   Filter filter_;
   Filter::Dynamics dynamics_ = [](const Filter::State& x, double u) -> Filter::State {

@@ -9,8 +9,8 @@ use resilientbot::trial::{describe, run, Criterion, Rig, Trial};
 const USAGE: &str = "\
 resilientbot <command> <model> [options]      models: joint, cartpole, biped, or a scenario file of your own (.json)
 
-  run    one trial                --scenario NAME [--seed N] [--controller baseline|guarded|fault_aware] [--trace FILE] [--initial a,b,..]
-  bench  many paired trials       [--split dev|test] [--trials N] [--jobs N] [--scenario NAME] [--controllers a,b,..] [--out FILE] [--traces FOLDER]
+  run    one trial                --scenario NAME [--seed N] [--controller baseline|guarded|timed|untimed|fault_aware] [--trace FILE] [--initial a,b,..]
+  bench  many paired trials       [--split dev|test] [--trials N] [--jobs N] [--scenario NAME] [--seed FIRST] [--controllers a,b,..] [--out FILE] [--traces FOLDER]
   sweep  start states on a grid   --scenario NAME [--controller ..] --grid i:from:to:steps,j:from:to:steps --out FILE
   info   gains and linear analysis of the control engine
 
@@ -173,6 +173,7 @@ fn work() -> Result<(), String> {
                 jobs: args.number("jobs", 1)? as usize,
                 only: args.get("scenario"),
                 controllers: &controllers,
+                first_seed: args.get("seed").map(str::parse).transpose().map_err(|_| "--seed needs a number")?,
                 traces,
             };
             let done = bench(&plan)?;

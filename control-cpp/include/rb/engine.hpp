@@ -1,4 +1,4 @@
-// What the three controllers have in common, and the message loop.
+// What the robots have in common, and the message loop.
 #pragma once
 
 #include <deque>
@@ -53,8 +53,13 @@ class Controller {
   virtual Json info() const { return Json::object(); }
 };
 
-// All three share gains and filter. `none` trusts every sensor, `guarded` ignores implausible values, `full` handles faults.
-enum class Handling { none, guarded, full };
+// All share gains and filter. `none` trusts every sensor, `guarded` ignores implausible values, `full` handles faults.
+// Two more show what each part contributes: `timed` is guarded, but uses each message for the moment of its measurement;
+// `untimed` is full without that.
+enum class Handling { none, guarded, timed, untimed, full };
+inline bool checks_only(Handling h) { return h == Handling::guarded || h == Handling::timed; }
+inline bool handles_faults(Handling h) { return h == Handling::untimed || h == Handling::full; }
+inline bool on_time(Handling h) { return h == Handling::timed || h == Handling::full; }
 std::unique_ptr<Controller> make_joint(double dt, Handling handling);
 std::unique_ptr<Controller> make_cartpole(double dt, Handling handling);
 std::unique_ptr<Controller> make_biped(double dt, Handling handling);

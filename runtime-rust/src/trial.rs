@@ -51,7 +51,7 @@ pub struct Trial<'a> {
     pub scenario: &'a Scenario,
     pub split: Split,
     pub seed: u64,
-    /// `baseline`, `guarded` or `fault_aware`.
+    /// `baseline`, `guarded`, `timed`, `untimed` or `fault_aware`.
     pub controller: &'a str,
     /// Start state for stability studies; empty for the usual start.
     pub initial: Vec<f64>,
@@ -231,7 +231,7 @@ pub fn run(rig: &mut Rig, trial: &Trial, criterion: &Criterion) -> Result<Report
         return Err(LinkError::Malformed(format!("actuator {} does not exist", f.index)));
     }
     let mut injector = Injector::new(&faults, n, dt);
-    let mut supervisor = Supervisor::new(Policy::default(), dt, trial.controller == "fault_aware");
+    let mut supervisor = Supervisor::new(Policy::default(), dt, matches!(trial.controller, "fault_aware" | "untimed"));
     let wanted = mission(&suite.model, trial.seed);
     let mut u = vec![0.0; n];
     let mut health = Health { capable: true, ..Health::default() };
